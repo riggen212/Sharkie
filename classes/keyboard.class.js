@@ -4,24 +4,4 @@ class Keyboard {
     UP = false;
     DOWN = false;
     SPACE = false;
-
-    characterMoveLeft() {
-
-    }
-
-    characterMoveRight() {
-        
-    }
-
-    characterMoveUp() {
-        
-    }
-
-    characterMoveDown() {
-        
-    }
-
-    characterAttack() {
-        
-    }
 }

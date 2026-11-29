@@ -4,10 +4,12 @@ class Character extends MovableObject {
     height = 300;
     width = 300;
     speed = 4;
+    collisionOffsetX = 60;
+    collisionOffsetY = 140;
+    collisionOffsetWidth = 120;
+    collisionOffseHeight = 200;
 
-    moveUp = false;
-
-    CHARACTER_WALKING_IMAGES = [
+    CHARACTER_IDLE_IMAGES = [
         "img/1_sharkie/1_idle/1.png",
         "img/1_sharkie/1_idle/2.png",
         "img/1_sharkie/1_idle/3.png",
@@ -27,41 +29,51 @@ class Character extends MovableObject {
         "img/1_sharkie/1_idle/17.png",
         "img/1_sharkie/1_idle/18.png",
     ];
+
+    CHARACTER_SWIM_IMAGES = [
+        'img/1_sharkie/3_swim/1.png',
+        'img/1_sharkie/3_swim/2.png',
+        'img/1_sharkie/3_swim/3.png',
+        'img/1_sharkie/3_swim/4.png',
+        'img/1_sharkie/3_swim/5.png',
+        'img/1_sharkie/3_swim/6.png'
+    ]
     world;
 
     constructor() {
         super().loadImage("img/1_sharkie/1_idle/1.png");
-        this.loadImages(this.CHARACTER_WALKING_IMAGES);
+        this.loadImages(this.CHARACTER_IDLE_IMAGES);
+        this.loadImages(this.CHARACTER_SWIM_IMAGES);
         this.animate();
     }
 
     animate() {
         setInterval(() => {
             if (this.world.keyboard.RIGHT && this.x + this.speed <= levelOne.levelWidth * 1800 - (this.world.canvas.width - 100)) {
-                this.x += this.speed;
                 this.otherDirection = false;
-                this.world.cameraOffsetX = -this.x + 100;
+                this.moveRight();
             }
 
             if (this.world.keyboard.LEFT && this.x - this.speed >= 100) {
-                this.x -= this.speed;
-                this.otherDirection = true;
-                this.world.cameraOffsetX = -this.x + 100;
+                this.otherDirection = true
+                this.moveLeft(false);
             }
 
             if (this.world.keyboard.UP && this.y + this.speed >= 0 - 130) {
-                this.y -= this.speed;
+                this.moveUp();
             }
 
             if (this.world.keyboard.DOWN && this.y + this.speed <= this.world.canvas.height - this.height + 60) {
-                this.y += this.speed;
+                this.moveDown();
             }
         }, 1000 / 60);
 
         setInterval(() => {
             if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT || this.world.keyboard.UP || this.world.keyboard.DOWN) {
-                this.animateObject(this.CHARACTER_WALKING_IMAGES);
+                this.animateObject(this.CHARACTER_SWIM_IMAGES);
+            } else {
+                this.animateObject(this.CHARACTER_IDLE_IMAGES);
             }
-        }, 100);
+        }, 120);
     }
 }

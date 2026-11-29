@@ -13,13 +13,54 @@ class MovableObject {
     speedY = 0;
     acceleration = 0.04;
 
+    hp = 100;
+
+    draw(ctx) {
+        ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
+    }
+
+    drawFrame(ctx) {
+        if (this instanceof Character || this instanceof Fish) {
+            ctx.beginPath();
+            ctx.lineWidth = "10";
+            ctx.strokeStyle = "blue";
+            ctx.rect(this.x + this.collisionOffsetX, this.y + this.collisionOffsetY, this.width - this.collisionOffsetWidth, this.height - this.collisionOffseHeight);
+            ctx.stroke();
+        }
+    }
+
+    moveLeft(isFish) {
+        this.x -= this.speed;
+        if (!isFish) this.world.cameraOffsetX = -this.x + 100;
+    }
+
+    moveRight() {
+        this.x += this.speed;
+        this.world.cameraOffsetX = -this.x + 100;
+    }
+
+    moveUp() {
+        this.y -= this.speed;
+    }
+
+    moveDown() {
+        this.y += this.speed;
+    }
+
+    iaColliding(e) {
+        return (this.x + this.collisionOffsetX + this.width) - this.collisionOffsetWidth > e.x + e.collisionOffsetX &&
+            (this.y + this.collisionOffsetY + this.height) - this.collisionOffseHeight > e.y &&
+            this.x + this.collisionOffsetX < e.x + e.collisionOffsetX &&
+            this.y + this.collisionOffsetY < (e.y + e.collisionOffsetY) + (e.height - e.collisionOffseHeight);
+    }
+
     applyGravity(world) {
         setInterval(() => {
             if (this.y < 200 && !world.keyboard.UP) {
                 this.y -= this.speedY;
                 this.speedY -= this.acceleration;
-            } else  this.speedY = 0;
-        }, 1000 / 25);        
+            } else this.speedY = 0;
+        }, 1000 / 25);
     }
 
     stopIntro(interval) {
@@ -44,12 +85,6 @@ class MovableObject {
         let path = images[index];
         this.img = this.imageCache[path];
         this.currentImage++;
-    }
-
-    moveLeft() {
-        setInterval(() => {
-            this.x -= this.speed;
-        }, 1000 / 60);
     }
 
     animate(images) {
