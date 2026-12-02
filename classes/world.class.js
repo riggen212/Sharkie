@@ -20,7 +20,7 @@ class World {
         setInterval(() => {
           this.currentLevel.enemies.forEach( (enemy) => {
             if (this.character.iaColliding(enemy)) {
-                this.character.hp -= 10;
+                this.character.hit();
                 console.log('HealthPoints: ', this.character.hp);   
             };
           })

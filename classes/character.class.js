@@ -31,19 +31,45 @@ class Character extends MovableObject {
     ];
 
     CHARACTER_SWIM_IMAGES = [
-        'img/1_sharkie/3_swim/1.png',
-        'img/1_sharkie/3_swim/2.png',
-        'img/1_sharkie/3_swim/3.png',
-        'img/1_sharkie/3_swim/4.png',
-        'img/1_sharkie/3_swim/5.png',
-        'img/1_sharkie/3_swim/6.png'
-    ]
+        "img/1_sharkie/3_swim/1.png",
+        "img/1_sharkie/3_swim/2.png",
+        "img/1_sharkie/3_swim/3.png",
+        "img/1_sharkie/3_swim/4.png",
+        "img/1_sharkie/3_swim/5.png",
+        "img/1_sharkie/3_swim/6.png",
+    ];
+
+    CHARACTER_DEAD_IMAGES = [
+        "img/1_sharkie/6.dead/1_poisoned/1.png",
+        "img/1_sharkie/6.dead/1_poisoned/2.png",
+        "img/1_sharkie/6.dead/1_poisoned/3.png",
+        "img/1_sharkie/6.dead/1_poisoned/4.png",
+        "img/1_sharkie/6.dead/1_poisoned/5.png",
+        "img/1_sharkie/6.dead/1_poisoned/6.png",
+        "img/1_sharkie/6.dead/1_poisoned/7.png",
+        "img/1_sharkie/6.dead/1_poisoned/8.png",
+        "img/1_sharkie/6.dead/1_poisoned/9.png",
+        "img/1_sharkie/6.dead/1_poisoned/10.png",
+        "img/1_sharkie/6.dead/1_poisoned/11.png",
+        "img/1_sharkie/6.dead/1_poisoned/12.png",
+    ];
+
+    CHARACTER_HURT_IMAGES = [
+        "img/1_sharkie/5_hurt/2_electric_shock/1.png",
+        "img/1_sharkie/5_hurt/2_electric_shock/2.png",
+        "img/1_sharkie/5_hurt/2_electric_shock/3.png",
+    ];
+
     world;
+    hurtImage = 0;
+    deadImage = 0;
 
     constructor() {
         super().loadImage("img/1_sharkie/1_idle/1.png");
         this.loadImages(this.CHARACTER_IDLE_IMAGES);
         this.loadImages(this.CHARACTER_SWIM_IMAGES);
+        this.loadImages(this.CHARACTER_DEAD_IMAGES);
+        this.loadImages(this.CHARACTER_HURT_IMAGES);
         this.animate();
     }
 
@@ -55,7 +81,7 @@ class Character extends MovableObject {
             }
 
             if (this.world.keyboard.LEFT && this.x - this.speed >= 100) {
-                this.otherDirection = true
+                this.otherDirection = true;
                 this.moveLeft(false);
             }
 
@@ -68,12 +94,56 @@ class Character extends MovableObject {
             }
         }, 1000 / 60);
 
-        setInterval(() => {
-            if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT || this.world.keyboard.UP || this.world.keyboard.DOWN) {
+        this.PLAYED_ANIMATION = setInterval(() => {
+            if (this.isDead()) {
+                this.playDeadAnimation();
+            } else if (this.isHurt()) {
+                this.playHurtAnimation();
+            } else if (this.isSwimming()) {
                 this.animateObject(this.CHARACTER_SWIM_IMAGES);
             } else {
                 this.animateObject(this.CHARACTER_IDLE_IMAGES);
             }
         }, 120);
+    }
+
+    playHurtAnimation() {
+        if (this.hurtImage === 0) this.currentImage = 0;
+        this.animateObject(this.CHARACTER_HURT_IMAGES);
+        this.hurtImage++;
+        if (this.hurtImage === this.CHARACTER_HURT_IMAGES.length) {
+            this.lastHit = 0;
+            this.hurtImage = 0;
+        }
+    }
+
+    playDeadAnimation() {
+        if (this.deadImage === 0) this.currentImage = 0;
+        this.animateObject(this.CHARACTER_DEAD_IMAGES);
+        this.deadImage++;
+        
+        if (this.deadImage === this.CHARACTER_DEAD_IMAGES.length) {
+            this.lastHit = 0;
+            this.deadImage = 0;
+            this.stopIntro(this.PLAYED_ANIMATION);
+            this.moveToTop();
+        }
+    }
+
+    isSwimming() {
+        return this.world.keyboard.RIGHT || this.world.keyboard.LEFT || this.world.keyboard.UP || this.world.keyboard.DOWN;
+    }
+
+    moveToTop() {
+        this.speedY = 0;
+        const interval = setInterval(() => {
+            if (this.y > -80) {
+                this.moveUp();
+            } else this.stopIntro(interval);
+        }, 20); 
+    }
+
+    stopIntro(interval) {
+        clearInterval(interval);
     }
 }
