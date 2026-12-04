@@ -8,7 +8,11 @@ const levelOne = new Level(
     [
         //empty Array for BackgroundObjects
     ],
+    [
+        //empty Array for Statusbar
+    ],
 
-    levelWidth = 3
+    levelWidth = 3,
+    enemyDamgage = 5
 );
 

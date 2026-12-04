@@ -1,3 +1,8 @@
+@font-face {
+    font-family: "Luckiest Guy";
+    src: url("fonts/luckiest_guy/LuckiestGuy-Regular.ttf") format("truetype");
+}
+
 body {
     display: flex;
     flex-direction: column;

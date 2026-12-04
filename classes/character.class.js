@@ -4,10 +4,12 @@ class Character extends MovableObject {
     height = 300;
     width = 300;
     speed = 4;
-    collisionOffsetX = 60;
-    collisionOffsetY = 140;
-    collisionOffsetWidth = 120;
-    collisionOffseHeight = 200;
+    poison = 100;
+    coins = 100;
+    collisionOffsetX = 65;
+    collisionOffsetY = 145;
+    collisionOffsetWidth = 130;
+    collisionOffseHeight = 210;
 
     CHARACTER_IDLE_IMAGES = [
         "img/1_sharkie/1_idle/1.png",
@@ -125,7 +127,7 @@ class Character extends MovableObject {
         if (this.deadImage === this.CHARACTER_DEAD_IMAGES.length) {
             this.lastHit = 0;
             this.deadImage = 0;
-            this.stopIntro(this.PLAYED_ANIMATION);
+            this.stopAnimation(this.PLAYED_ANIMATION);
             this.moveToTop();
         }
     }
@@ -139,11 +141,7 @@ class Character extends MovableObject {
         const interval = setInterval(() => {
             if (this.y > -80) {
                 this.moveUp();
-            } else this.stopIntro(interval);
+            } else this.stopAnimation(interval);
         }, 20); 
-    }
-
-    stopIntro(interval) {
-        clearInterval(interval);
     }
 }
