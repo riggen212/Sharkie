@@ -123,7 +123,7 @@ class Character extends MovableObject {
         if (this.deadImage === 0) this.currentImage = 0;
         this.animateObject(this.CHARACTER_DEAD_IMAGES);
         this.deadImage++;
-        
+
         if (this.deadImage === this.CHARACTER_DEAD_IMAGES.length) {
             this.lastHit = 0;
             this.deadImage = 0;
@@ -142,6 +142,13 @@ class Character extends MovableObject {
             if (this.y > -80) {
                 this.moveUp();
             } else this.stopAnimation(interval);
-        }, 20); 
+        }, 20);
+    }
+
+    startAttack() {
+        if (this.world.keyboard.SPACE) {
+            let bubble = new BubbleAttack(this.x, this.y);
+            this.world.bubbleAttack.push(bubble);
+        }
     }
 }

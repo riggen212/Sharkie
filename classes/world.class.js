@@ -6,6 +6,8 @@ class World {
     keyboard;
     cameraOffsetX = 0;
 
+    bubbleAttack = [];
+
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext("2d");
         this.canvas = canvas;
@@ -19,11 +21,11 @@ class World {
     checkCollisions() {
         setInterval(() => {
             this.currentLevel.enemies.forEach((enemy) => {
-                if (this.character.iaColliding(enemy)) {
-                    this.character.hit(this.currentLevel.enemyDamgage);
-                    console.log("HealthPoints: ", this.character.hp);
-                }
+                if (enemy instanceof Fish) this.isCharacterCollided(enemy);
             });
+            this.bubbleAttack.forEach((bubble, index) => {
+                if (bubble instanceof BubbleAttack) this.isEnemyCollided(bubble, index);
+            })
         }, 200);
     }
 
@@ -38,6 +40,7 @@ class World {
         this.addObjectsToMap(this.currentLevel.backgroundObjects);
         this.addToMap(this.character);
         this.addObjectsToMap(this.currentLevel.enemies);
+        this.addObjectsToMap(this.bubbleAttack);
         this.ctx.translate(-this.cameraOffsetX, 0);
         this.addObjectsToMap(this.currentLevel.statusObject);
         this.drawStatusBarValues();
@@ -93,5 +96,30 @@ class World {
     reflectImageBack(e) {
         e.x = e.x * -1;
         this.ctx.restore();
+    }
+
+    isCharacterCollided(e) {
+        if (this.character.isColliding(e)) {
+            this.character.hit(this.currentLevel.enemyDamage);
+        }
+    }
+
+    isEnemyCollided(bubble, bubbleIndex){        
+        this.currentLevel.enemies.forEach((e, enemyIndex) => {
+            if (e instanceof Fish)
+                if (e.isColliding(bubble)) {
+                e.hp -= this.currentLevel.bubbleDamage;
+                this.deleteObject(bubbleIndex);
+                if (e.hp <= 0) this.deleteEnemy(enemyIndex);    
+            }
+        }); 
+    }
+
+    deleteObject(index) {
+        this.bubbleAttack.splice(index, 1);
+    }
+
+    deleteEnemy(index) {
+        this.currentLevel.enemies.splice(index, 1);
     }
 }

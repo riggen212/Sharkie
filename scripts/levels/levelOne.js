@@ -13,6 +13,7 @@ const levelOne = new Level(
     ],
 
     levelWidth = 3,
-    enemyDamgage = 5
+    enemyDamage = 5,
+    bubbleDamage = 50
 );
 

@@ -27,7 +27,7 @@ class MovableObject extends DrawbleObject {
         this.y += this.speed;
     }
 
-    iaColliding(e) {
+    isColliding(e) {
         return (
             this.x + this.collisionOffsetX + this.width - this.collisionOffsetWidth > e.x + e.collisionOffsetX &&
             this.y + this.collisionOffsetY + this.height - this.collisionOffseHeight > e.y &&

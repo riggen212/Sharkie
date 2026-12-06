@@ -4,7 +4,8 @@ class Level {
     levelWidth;
     statusObject;
     world;
-    enemyDamgage;
+    enemyDamage;
+    bubbleDamage;
 
     symboleX = 20;
     symboleY = 10;
@@ -16,8 +17,9 @@ class Level {
     backgroundImgages = ["_water/d", "_fondo_2/d", "_fondo_1/d", "_floor/d", "_light/"];
     symboles = ["img/4_marcadores/green/100_copia_5.png", "img/4_marcadores/green/100_copia_3.png", "img/4_marcadores/green/100_copia_6.png"];
 
-    constructor(enemies, backgroundObjects, symboles, levelWidth, enemyDamgage) {
-        this.enemyDamgage = enemyDamgage;
+    constructor(enemies, backgroundObjects, symboles, levelWidth, enemyDamage, bubbleDamage) {
+        this.enemyDamage = enemyDamage;
+        this.bubbleDamage = bubbleDamage;
         this.enemies = enemies;
         this.backgroundObjects = backgroundObjects;
         this.statusObject = symboles;
