@@ -1,125 +1,147 @@
 class World {
-    character = new Character();
-    currentLevel = levelOne;
-    canvas;
-    ctx;
-    keyboard;
-    cameraOffsetX = 0;
+   character = new Character();
+   currentLevel = levelOne;
+   canvas;
+   ctx;
+   keyboard;
+   cameraOffsetX = 0;
 
-    bubbleAttack = [];
+   bubbleAttack = [];
 
-    constructor(canvas, keyboard) {
-        this.ctx = canvas.getContext("2d");
-        this.canvas = canvas;
-        this.keyboard = keyboard;
-        this.setWorld();
-        this.draw();
-        this.character.applyGravity(this);
-        this.checkCollisions();
-    }
+   constructor(canvas, keyboard) {
+      this.ctx = canvas.getContext('2d');
+      this.canvas = canvas;
+      this.keyboard = keyboard;
+      this.setWorld();
+      this.draw();
+      this.character.applyGravity(this);
+      this.checkCollisions();
+   }
 
-    checkCollisions() {
-        setInterval(() => {
-            this.currentLevel.enemies.forEach((enemy) => {
-                if (enemy instanceof Fish) this.isCharacterCollided(enemy);
-            });
-            this.bubbleAttack.forEach((bubble, index) => {
-                if (bubble instanceof BubbleAttack) this.isEnemyCollided(bubble, index);
-            })
-        }, 200);
-    }
+   checkCollisions() {
+      setInterval(() => {
+         this.currentLevel.enemies.forEach((enemy) => {
+            if (enemy instanceof Fish) this.isCharacterCollided(enemy);
+         });
+         this.bubbleAttack.forEach((bubble, index) => {
+            if (bubble instanceof BubbleAttack) this.isEnemyCollided(bubble, index);
+         });
+         this.currentLevel.coins.forEach((coin, index) => {
+            if (coin instanceof Coin) this.isCoinCollided(coin, index);
+         });
+      }, 200);
+   }
 
-    draw() {
-        this.drawWorld();
-        this.repeatDrawWorld();
-    }
+   draw() {
+      this.drawWorld();
+      this.repeatDrawWorld();
+   }
 
-    drawWorld() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        this.ctx.translate(this.cameraOffsetX, 0);
-        this.addObjectsToMap(this.currentLevel.backgroundObjects);
-        this.addToMap(this.character);
-        this.addObjectsToMap(this.currentLevel.enemies);
-        this.addObjectsToMap(this.bubbleAttack);
-        this.ctx.translate(-this.cameraOffsetX, 0);
-        this.addObjectsToMap(this.currentLevel.statusObject);
-        this.drawStatusBarValues();
-    }
+   drawWorld() {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      this.ctx.translate(this.cameraOffsetX, 0);
+      this.addObjectsToMap(this.currentLevel.backgroundObjects);
+      this.addToMap(this.character);
+      this.addObjectsToMap(this.currentLevel.enemies);
+      this.addObjectsToMap(this.currentLevel.coins);
+      this.addObjectsToMap(this.bubbleAttack);
+      this.ctx.translate(-this.cameraOffsetX, 0);
+      this.addObjectsToMap(this.currentLevel.statusObject);
+      this.drawStatusBarValues();
+   }
 
-    repeatDrawWorld() {
-        let self = this;
-        requestAnimationFrame(function () {
-            self.draw();
-        });
-    }
+   repeatDrawWorld() {
+      let self = this;
+      requestAnimationFrame(function () {
+         self.draw();
+      });
+   }
 
-    setWorld() {
-        this.character.world = this;
-        this.currentLevel.world = this;
-    }
+   setWorld() {
+      this.character.world = this;
+      this.currentLevel.world = this;
+   }
 
-    drawText(ctx, x, y, value) {
-        ctx.font = "bold 48px Luckiest Guy";
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(value, x, y);
-    }
-    drawStatusBarValues() {
-        this.drawText(this.ctx, this.currentLevel.statusObject[0].x + 70, this.currentLevel.statusObject[0].y + 80, this.character.poison);
-        this.drawText(this.ctx, this.currentLevel.statusObject[1].x + 85, this.currentLevel.statusObject[1].y + 80, this.character.hp);
-        this.drawText(this.ctx, this.currentLevel.statusObject[2].x + 90, this.currentLevel.statusObject[2].y + 72, this.character.coins);
-    }
+   drawText(ctx, x, y, value) {
+      ctx.font = 'bold 48px Luckiest Guy';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(value, x, y);
+   }
+   drawStatusBarValues() {
+      this.drawText(
+         this.ctx,
+         this.currentLevel.statusObject[0].x + 70,
+         this.currentLevel.statusObject[0].y + 80,
+         this.character.poison,
+      );
+      this.drawText(
+         this.ctx,
+         this.currentLevel.statusObject[1].x + 85,
+         this.currentLevel.statusObject[1].y + 80,
+         this.character.hp,
+      );
+      this.drawText(
+         this.ctx,
+         this.currentLevel.statusObject[2].x + 90,
+         this.currentLevel.statusObject[2].y + 72,
+         this.character.coins,
+      );
+   }
 
-    addToMap(e) {
-        if (e.otherDirection) {
-            this.reflectImage(e);
-        }
-        e.draw(this.ctx);
-        e.drawFrame(this.ctx);
-        if (e.otherDirection) {
-            this.reflectImageBack(e);
-        }
-    }
+   addToMap(e) {
+      if (e.otherDirection) {
+         this.reflectImage(e);
+      }
+      e.draw(this.ctx);
+      e.drawFrame(this.ctx);
+      if (e.otherDirection) {
+         this.reflectImageBack(e);
+      }
+   }
 
-    addObjectsToMap(obj) {
-        obj.forEach((e) => {
-            this.addToMap(e);
-        });
-    }
+   addObjectsToMap(obj) {
+      obj.forEach((e) => {
+         this.addToMap(e);
+      });
+   }
 
-    reflectImage(e) {
-        this.ctx.save();
-        this.ctx.translate(e.width, 0);
-        this.ctx.scale(-1, 1);
-        e.x = e.x * -1;
-    }
+   reflectImage(e) {
+      this.ctx.save();
+      this.ctx.translate(e.width, 0);
+      this.ctx.scale(-1, 1);
+      e.x = e.x * -1;
+   }
 
-    reflectImageBack(e) {
-        e.x = e.x * -1;
-        this.ctx.restore();
-    }
+   reflectImageBack(e) {
+      e.x = e.x * -1;
+      this.ctx.restore();
+   }
 
-    isCharacterCollided(e) {
-        if (this.character.isColliding(e)) {
-            this.character.hit(this.currentLevel.enemyDamage);
-        }
-    }
+   isCharacterCollided(e) {
+      if (this.character.isColliding(e)) {
+         this.character.hit(this.currentLevel.enemyDamage);
+      }
+   }
 
-    isEnemyCollided(bubble, bubbleIndex){        
-        this.currentLevel.enemies.forEach((e, enemyIndex) => {
-            if (e instanceof Fish)
-                if (e.isColliding(bubble)) {
-                e.hp -= this.currentLevel.bubbleDamage;
-                this.deleteObject(bubbleIndex);
-                if (e.hp <= 0) this.deleteEnemy(enemyIndex);    
+   isEnemyCollided(bubble, bubbleIndex) {
+      this.currentLevel.enemies.forEach((e, enemyIndex) => {
+         if (e instanceof Fish)
+            if (e.isColliding(bubble)) {
+               e.hp -= this.currentLevel.bubbleDamage;
+               this.deleteObject(this.bubbleAttack, bubbleIndex);
+               if (e.hp <= 0) this.deleteObject(this.currentLevel.enemies, enemyIndex);
             }
-        }); 
-    }
+      });
+   } 
 
-    deleteObject(index) {
-        this.bubbleAttack.splice(index, 1);
-    }
+   isCoinCollided(coin, coinIndex) {
+      if (this.character.isColliding(coin)) {
+         this.character.coins += 1;
+         this.deleteObject(this.currentLevel.coins, coinIndex);
+      }
+   }
 
-    deleteEnemy(index) {
-        this.currentLevel.enemies.splice(index, 1);
-    }
+   deleteObject(objects, index) {
+      objects.splice(index, 1);
+   }
 }

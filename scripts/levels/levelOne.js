@@ -1,19 +1,21 @@
 const levelOne = new Level(
-    [
-    new Fish(),
-    new Fish(),
-    new Fish(),
-    new Endboss()
-    ],
-    [
-        //empty Array for BackgroundObjects
-    ],
-    [
-        //empty Array for Statusbar
-    ],
+   [
+      //empty Array for Enemies
+   ],
+   [
+      //empty Array for BackgroundObjects
+   ],
+   [
+      //empty Array for Statusbar
+   ],
+   [
+      //empty Array for Coins
+   ],
+   COIN_Y_POSITION = [0, -40, -75, -80, -40, 5],
 
-    levelWidth = 3,
-    enemyDamage = 5,
-    bubbleDamage = 50
+   levelWidth = 3,
+   enemyDamage = 5,
+   bubbleDamage = 100,
+   coinPairValue = 6,
+   enemiesPerLevelPart = 6
 );
-

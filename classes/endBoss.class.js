@@ -1,5 +1,5 @@
 class Endboss extends MovableObject {
-    x = 600;
+    x = 3000;
     y = 0;
     height = 300;
     width = 300;
