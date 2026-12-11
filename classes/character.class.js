@@ -46,17 +46,10 @@ class Character extends MovableObject {
       'img/1_sharkie/2_long_idle/i11.png',
       'img/1_sharkie/2_long_idle/i12.png',
       'img/1_sharkie/2_long_idle/i13.png',
-      'img/1_sharkie/2_long_idle/i14.png'
-   ]
-
-   CHARACTER_SWIM_IMAGES = [
-      'img/1_sharkie/3_swim/1.png',
-      'img/1_sharkie/3_swim/2.png',
-      'img/1_sharkie/3_swim/3.png',
-      'img/1_sharkie/3_swim/4.png',
-      'img/1_sharkie/3_swim/5.png',
-      'img/1_sharkie/3_swim/6.png',
+      'img/1_sharkie/2_long_idle/i14.png',
    ];
+
+   CHARACTER_SWIM_IMAGES = ['img/1_sharkie/3_swim/1.png', 'img/1_sharkie/3_swim/2.png', 'img/1_sharkie/3_swim/3.png', 'img/1_sharkie/3_swim/4.png', 'img/1_sharkie/3_swim/5.png', 'img/1_sharkie/3_swim/6.png'];
 
    CHARACTER_DEAD_IMAGES = [
       'img/1_sharkie/6.dead/1_poisoned/1.png',
@@ -73,13 +66,9 @@ class Character extends MovableObject {
       'img/1_sharkie/6.dead/1_poisoned/12.png',
    ];
 
-   CHARACTER_HURT_IMAGES = [
-      'img/1_sharkie/5_hurt/2_electric_shock/1.png',
-      'img/1_sharkie/5_hurt/2_electric_shock/2.png',
-      'img/1_sharkie/5_hurt/2_electric_shock/3.png',
-   ];
+   CHARACTER_HURT_IMAGES = ['img/1_sharkie/5_hurt/2_electric_shock/1.png', 'img/1_sharkie/5_hurt/2_electric_shock/2.png', 'img/1_sharkie/5_hurt/2_electric_shock/3.png'];
 
-   CHARACTER_ATTACK_IMAGES = [
+   CHARACTER_BUBBLE_ATTACK_IMAGES = [
       'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/1.png',
       'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/2.png',
       'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/3.png',
@@ -88,6 +77,17 @@ class Character extends MovableObject {
       'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/6.png',
       'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/7.png',
       'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/8.png',
+   ];
+
+   CHARACTER_SLAP_ATTAT_IMAGES = [
+      'img/1_sharkie/4_attack/fin_slap/1.png',
+      'img/1_sharkie/4_attack/fin_slap/2.png',
+      'img/1_sharkie/4_attack/fin_slap/3.png',
+      'img/1_sharkie/4_attack/fin_slap/4.png',
+      'img/1_sharkie/4_attack/fin_slap/5.png',
+      'img/1_sharkie/4_attack/fin_slap/6.png',
+      'img/1_sharkie/4_attack/fin_slap/7.png',
+      'img/1_sharkie/4_attack/fin_slap/8.png'
    ];
 
    world;
@@ -104,35 +104,18 @@ class Character extends MovableObject {
       this.loadImages(this.CHARACTER_SWIM_IMAGES);
       this.loadImages(this.CHARACTER_DEAD_IMAGES);
       this.loadImages(this.CHARACTER_HURT_IMAGES);
-      this.loadImages(this.CHARACTER_ATTACK_IMAGES);
+      this.loadImages(this.CHARACTER_BUBBLE_ATTACK_IMAGES);
       this.loadImages(this.CHARACKTER_LONG_IDLE_IMAGES);
       this.animate();
    }
 
    animate() {
       setInterval(() => {
-         if (
-            this.world.keyboard.RIGHT &&
-            this.x + this.speed <= levelOne.levelWidth * 1800 - (this.world.canvas.width - 100)
-         ) {
-            this.otherDirection = false;
-            this.moveRight();
-         }
-
-         if (this.world.keyboard.LEFT && this.x - this.speed >= 100) {
-            this.otherDirection = true;
-            this.moveLeft(false);
-         }
-
-         if (this.world.keyboard.UP && this.y + this.speed >= 0 - 130) {
-            this.moveUp();
-         }
-
-         if (
-            this.world.keyboard.DOWN &&
-            this.y + this.speed <= this.world.canvas.height - this.height + 60
-         ) {
-            this.moveDown();
+         if (!this.isDead()) {
+            this.isMoveRightAllowed();
+            this.isMoveLeftAllowed();
+            this.isMoveUpAllowed();
+            this.isMoveDownAllowed();
          }
       }, 1000 / 60);
 
@@ -151,17 +134,38 @@ class Character extends MovableObject {
          } else {
             this.animateObject(this.CHARACTER_IDLE_IMAGES);
             this.isIdle = true;
-         } 
+         }
       }, 120);
 
-      setInterval (() => {
-         if (this.isIdle && this.idleTime < 5) {
-            this.idleTime ++;
-         }
+      setInterval(() => {
+         if (this.isIdle && this.idleTime < 5) this.idleTime++;
+      }, 1000);
+   }
 
-         console.log(this.idleTime);
-         
-      }, 1000)
+   isMoveRightAllowed() {
+      if (this.world.keyboard.RIGHT && this.x + (this.speed <= levelOne.levelWidth * 1800 - (this.world.canvas.width - 100))) {
+         this.otherDirection = false;
+         this.moveRight();
+      }
+   }
+
+   isMoveLeftAllowed() {
+      if (this.world.keyboard.LEFT && (this.x - this.speed >= 100)) {
+         this.otherDirection = true;
+         this.moveLeft(false);
+      }
+   }
+
+   isMoveUpAllowed() {
+      if (this.world.keyboard.UP && (this.y + this.speed >= 0 - 130)) {
+         this.moveUp();
+      }
+   }
+
+   isMoveDownAllowed() {
+      if (this.world.keyboard.DOWN && (this.y + this.speed <= this.world.canvas.height - this.height + 60)) {
+         this.moveDown();
+      }
    }
 
    playLongIdleAnimation() {
@@ -194,16 +198,16 @@ class Character extends MovableObject {
          this.lastHit = 0;
          this.deadImage = 0;
          this.stopAnimation(this.PLAYED_ANIMATION);
-         this.moveToTop();
+         this.moveToTopByDead();
       }
    }
 
    playAttackAnimation() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
-      this.animateObject(this.CHARACTER_ATTACK_IMAGES);
+      this.animateObject(this.CHARACTER_BUBBLE_ATTACK_IMAGES);
       this.attackImage++;
-      if (this.attackImage === this.CHARACTER_ATTACK_IMAGES.length) {
+      if (this.attackImage === this.CHARACTER_BUBBLE_ATTACK_IMAGES.length) {
          this.attackImage = 0;
          let bubble = new BubbleAttack(this.x, this.y);
          this.world.bubbleAttack.push(bubble);
@@ -216,15 +220,10 @@ class Character extends MovableObject {
    }
 
    isSwimming() {
-      return (
-         this.world.keyboard.RIGHT ||
-         this.world.keyboard.LEFT ||
-         this.world.keyboard.UP ||
-         this.world.keyboard.DOWN
-      );
+      return this.world.keyboard.RIGHT || this.world.keyboard.LEFT || this.world.keyboard.UP || this.world.keyboard.DOWN;
    }
 
-   moveToTop() {
+   moveToTopByDead() {
       this.speedY = 0;
       const interval = setInterval(() => {
          if (this.y > -80) {

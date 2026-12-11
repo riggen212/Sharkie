@@ -8,6 +8,9 @@ class Fish extends MovableObject {
 
     world;
 
+    movementInterval;
+    animationInterval;
+
     FISH_PUFFER_IMAGES = [
         "img/2_enemy/1_puffer_fish/1_swim/1.swim1.png",
         "img/2_enemy/1_puffer_fish/1_swim/1.swim2.png",
@@ -27,11 +30,11 @@ class Fish extends MovableObject {
     }
 
     animate() {
-        setInterval(() => {
+        this.movementInterval = setInterval(() => {
             this.moveLeft(true);
         }, 1000 / 60);
 
-        setInterval(() => {
+        this.animationInterval = setInterval(() => {
             this.animateObject(this.FISH_PUFFER_IMAGES);
         }, 160);
     }
