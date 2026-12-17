@@ -1,83 +1,128 @@
 class MovableObject extends DrawbleObject {
-    speed = 0.5;
-    otherDirection = false;
+   speed = 0.5;
+   otherDirection = false;
 
-    speedY = 0;
-    acceleration = 0.04;
+   speedY = 0;
+   stopY;
+   acceleration = 0.04;
 
-    hp = 100;
-    lastHit = 0;
-    PLAYED_ANIMATION;
+   hp = 100;
+   lastHit = 0;
+   PLAYED_ANIMATION;
 
-    moveLeft(isFish) {
-        this.x -= this.speed;
-        if (!isFish) this.world.cameraOffsetX = -this.x + 100;
-    }
+   hurtImage = 0;
+   deadImage = 0;
+   idleTime = 0;
+   isIdle = false;
 
-    moveRight() {
-        this.x += this.speed;
-        this.world.cameraOffsetX = -this.x + 100;
-    }
+   moveLeft(isFish) {
+      this.x -= this.speed;
+      if (!isFish) this.world.cameraOffsetX = -this.x + 100;
+   }
 
-    moveUp() {
-        this.y -= this.speed;
-    }
+   moveRight() {
+      this.x += this.speed;
+      this.world.cameraOffsetX = -this.x + 100;
+   }
 
-    moveDown() {
-        this.y += this.speed;
-    }
+   moveUp() {
+      this.y -= this.speed;
+   }
 
-    isColliding(e) {
-        return (
-            this.x + this.collisionOffsetX + this.width - this.collisionOffsetWidth > e.x + e.collisionOffsetX &&
-            this.y + this.collisionOffsetY + this.height - this.collisionOffseHeight > e.y + e.collisionOffsetY &&
-            this.x + this.collisionOffsetX < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) &&
-            this.y + this.collisionOffsetY < e.y + e.collisionOffsetY + (e.height - e.collisionOffseHeight)
-        );
-    }
+   moveDown() {
+      this.y += this.speed;
+   }
 
-    hit(damage) {
-        this.hurt = true;
-        this.hp -= damage;
-        if (this.hp < 0) {
-            this.hp = 0;
-        } else {
-            this.lastHit = new Date().getTime();
-        }
-    }
+   isColliding(e) {
+      return (
+         this.x + this.collisionOffsetX + this.width - this.collisionOffsetWidth > e.x + e.collisionOffsetX &&
+         this.y + this.collisionOffsetY + this.height - this.collisionOffseHeight > e.y + e.collisionOffsetY &&
+         this.x + this.collisionOffsetX < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) &&
+         this.y + this.collisionOffsetY < e.y + e.collisionOffsetY + (e.height - e.collisionOffseHeight)
+      );
+   }
 
-    isHurt() {
-        let timePassed = new Date().getTime() - this.lastHit;
-        timePassed = timePassed / 1000;
-        return timePassed < 5;
-    }
+   hit(damage) {
+      this.hurt = true;
+      this.hp -= damage;
+      if (this.hp < 0) {
+         this.hp = 0;
+      } else {
+         this.lastHit = new Date().getTime();
+      }
+   }
 
-    isDead() {
-        return this.hp == 0;
-    }
+   isHurt() {
+      let timePassed = new Date().getTime() - this.lastHit;
+      timePassed = timePassed / 1000;
+      return timePassed < 5;
+   }
 
-    applyGravity(world) {
-        const interval = setInterval(() => {
-            if (this.isDead()) {
-                this.stopAnimation(interval);
-            } else if (this.y < 200 && !world.keyboard.UP) {
-                this.y -= this.speedY;
-                this.speedY -= this.acceleration;
-            } else this.speedY = 0;
-        }, 1000 / 25);
-    }
+   isDead() {
+      return this.hp == 0;
+   }
 
-    animateObject(images) {
-        let index = this.currentImage % images.length;
-        let path = images[index];
-        this.img = this.imageCache[path];
-        this.currentImage++;
-    }
+   applyGravity(world) {
+      const interval = setInterval(() => {
+         if (this.isDead()) {
+            this.stopAnimation(interval);
+         } else if (this.y < 200 && !world.keyboard.UP) {
+            this.y -= this.speedY;
+            this.speedY -= this.acceleration;
+         } else this.speedY = 0;
+      }, 1000 / 25);
+   }
 
-    animate(images) {
-        this.currentImage = 0;
-        setInterval(() => {
-            this.animateObject(images);
-        }, 160);
-    }
+   animateObject(images) {
+      let index = this.currentImage % images.length;
+      let path = images[index];
+      this.img = this.imageCache[path];
+      this.currentImage++;
+   }
+
+   animate(images) {
+      this.currentImage = 0;
+      setInterval(() => {
+         this.animateObject(images);
+      }, 160);
+   }
+
+   resetIdleProperties() {
+      this.idleTime = 0;
+      this.isIdle = false;
+   }
+
+   playHurtAnimation(imageArray) {
+      this.resetIdleProperties();
+      if (this.hurtImage === 0) this.currentImage = 0;
+      this.animateObject(imageArray);
+      this.hurtImage++;
+      if (this.hurtImage === imageArray.length) {
+         this.lastHit = 0;
+         this.hurtImage = 0;
+      }
+   }
+
+   playDeadAnimation(imageArray, stopY) {
+      this.resetIdleProperties();
+      if (this.deadImage === 0) this.currentImage = 0;
+      this.animateObject(imageArray);
+      this.deadImage++;
+
+      if (this.deadImage === imageArray.length) {
+         this.lastHit = 0;
+         this.deadImage = 0;
+         this.stopAnimation(this.PLAYED_ANIMATION);
+         this.moveToTopByDead(stopY);
+      }
+   }
+
+   moveToTopByDead(stopY) {
+      this.speedY = 0;
+      const interval = setInterval(() => {
+         if (this.y > stopY) {
+            this.moveUp();
+         } else this.stopAnimation(interval);
+      }, 20);
+   }
 }

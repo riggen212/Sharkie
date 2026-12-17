@@ -1,6 +1,19 @@
+const SETTINGS = {
+   levelWidth: 3,
+   enemyDamage: 5,
+   bubbleDamage: 50,
+   coinPairValue: 6,
+   pufferFishPerLevelPart: 2,
+   jellyFishPerLevelPart: 1,
+   coinYPosition: [0, -40, -75, -80, -40, 5]
+};
+
 const levelOne = new Level(
    [
-      //empty Array for Enemies
+      //empty Array for Puffer fish
+   ],
+   [
+      //empty Array for JELLY fish
    ],
    [
       //empty Array for BackgroundObjects
@@ -11,11 +24,5 @@ const levelOne = new Level(
    [
       //empty Array for Coins
    ],
-   COIN_Y_POSITION = [0, -40, -75, -80, -40, 5],
-
-   levelWidth = 3,
-   enemyDamage = 5,
-   bubbleDamage = 100,
-   coinPairValue = 6,
-   enemiesPerLevelPart = 6
+   SETTINGS,
 );

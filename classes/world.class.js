@@ -21,17 +21,30 @@ class World {
 
    isObjectOutsideLevel() {
       setInterval(() => {
-         this.isFishOutside();
+         this.isFishOutside(this.currentLevel.pufferFish);
+         this.isFishOutside(this.currentLevel.jellyfish);
          this.isBubbleOutside();
       }, 200);
    }
 
-   isFishOutside() {
-      for (let i = this.currentLevel.enemies.length - 1; i >= 0; i--) {
-         if (this.currentLevel.enemies[i].x + this.currentLevel.enemies[i].width <= 0) {
-            this.currentLevel.enemies[i].stopAnimation(this.currentLevel.enemies[i].movementInterval);
-            this.currentLevel.enemies[i].stopAnimation(this.currentLevel.enemies[i].animationInterval);
-            this.deleteObject(this.currentLevel.enemies, i);
+   isFishOutside(enemyArray) {
+      for (let i = enemyArray.length - 1; i >= 0; i--) {
+         const enemy = enemyArray[i];
+         if (enemy.x + enemy.width <= 0 || enemy.y + enemy.height < 0) {
+            enemy.stopAnimation(enemy.movementInterval);
+            enemy.stopAnimation(enemy.PLAYED_ANIMATION);
+            this.deleteObject(enemyArray, i);
+         }
+      }
+   }
+
+   isJellyOutside() {
+      for (let i = this.currentLevel.jellyfish.length - 1; i >= 0; i--) {
+         const enemy = this.currentLevel.jellyfish[i];
+         if (enemy.x + enemy.width <= 0 || enemy.y + enemy.height < 0) {
+            enemy.stopAnimation(enemy.movementInterval);
+            enemy.stopAnimation(enemy.PLAYED_ANIMATION);
+            this.deleteObject(this.currentLevel.jellyfish, i);
          }
       }
    }
@@ -47,8 +60,11 @@ class World {
 
    checkCollisions() {
       setInterval(() => {
-         this.currentLevel.enemies.forEach((enemy) => {
-            if (enemy instanceof Fish) this.isCharacterCollided(enemy);
+         this.currentLevel.pufferFish.forEach((enemy) => {
+            if (enemy instanceof Puffer && !enemy.isDead()) this.isCharacterCollided(enemy);
+         });
+         this.currentLevel.jellyfish.forEach((enemy) => {
+            if (enemy instanceof Jelly && !enemy.isDead()) this.isCharacterCollided(enemy);
          });
          this.bubbleAttack.forEach((bubble, index) => {
             if (bubble instanceof BubbleAttack) this.isEnemyCollided(bubble, index);
@@ -69,7 +85,8 @@ class World {
       this.ctx.translate(this.cameraOffsetX, 0);
       this.addObjectsToMap(this.currentLevel.backgroundObjects);
       this.addToMap(this.character);
-      this.addObjectsToMap(this.currentLevel.enemies);
+      this.addObjectsToMap(this.currentLevel.pufferFish);
+      this.addObjectsToMap(this.currentLevel.jellyfish);
       this.addObjectsToMap(this.currentLevel.coins);
       this.addObjectsToMap(this.bubbleAttack);
       this.ctx.translate(-this.cameraOffsetX, 0);
@@ -137,19 +154,21 @@ class World {
    }
 
    isEnemyCollided(bubble, bubbleIndex) {
-      this.currentLevel.enemies.forEach((e, enemyIndex) => {
-         if (e instanceof Fish)
-            if (e.isColliding(bubble)) {
-               e.hp -= this.currentLevel.bubbleDamage;
-               this.deleteObject(this.bubbleAttack, bubbleIndex);
-               if (e.hp <= 0) {
-                  this.deleteObject(this.currentLevel.enemies, enemyIndex);
-                  e.stopAnimation(e.movementInterval);
-                  e.stopAnimation(e.animationInterval);
-               }
-               bubble.stopAnimation(bubble.bubbleMovementInterval);
-            }
-      });
+      if(!this.checkEmemyHits(this.currentLevel.pufferFish, bubble, bubbleIndex)) {
+         this.checkEmemyHits(this.currentLevel.jellyfish, bubble, bubbleIndex);
+      };
+   }
+
+   checkEmemyHits(enemyArray, bubble, bubbleIndex) {
+      for (const ENEMY of enemyArray) {
+         if (ENEMY.isColliding(bubble) && !ENEMY.isDead()) {
+            ENEMY.hit(this.currentLevel.bubbleDamage);
+            this.deleteObject(this.bubbleAttack, bubbleIndex);
+            bubble.stopAnimation(bubble.bubbleMovementInterval);
+            return true;
+         }
+      }
+      return false;
    }
 
    isCoinCollided(coin, coinIndex) {

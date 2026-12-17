@@ -1,6 +1,7 @@
 class Character extends MovableObject {
    x = 100;
    y = 0;
+   stopY = -80;
    height = 300;
    width = 300;
    speed = 4;
@@ -91,10 +92,6 @@ class Character extends MovableObject {
    ];
 
    world;
-   idleTime = 0;
-   isIdle = false;
-   hurtImage = 0;
-   deadImage = 0;
    attackImage = 0;
    attacking = false;
 
@@ -121,9 +118,9 @@ class Character extends MovableObject {
 
       this.PLAYED_ANIMATION = setInterval(() => {
          if (this.isDead()) {
-            this.playDeadAnimation();
+            this.playDeadAnimation(this.CHARACTER_DEAD_IMAGES, this.stopY);
          } else if (this.isHurt()) {
-            this.playHurtAnimation();
+            this.playHurtAnimation(this.CHARACTER_HURT_IMAGES);
          } else if (this.attacking) {
             this.playAttackAnimation();
          } else if (this.isSwimming()) {
@@ -143,7 +140,7 @@ class Character extends MovableObject {
    }
 
    isMoveRightAllowed() {
-      if (this.world.keyboard.RIGHT && this.x + (this.speed <= levelOne.levelWidth * 1800 - (this.world.canvas.width - 100))) {
+      if (this.world.keyboard.RIGHT && this.x + this.speed <= levelOne.levelWidth * 1800 - (this.world.canvas.width - 100)) {
          this.otherDirection = false;
          this.moveRight();
       }
@@ -188,20 +185,6 @@ class Character extends MovableObject {
       }
    }
 
-   playDeadAnimation() {
-      this.resetIdleProperties();
-      if (this.deadImage === 0) this.currentImage = 0;
-      this.animateObject(this.CHARACTER_DEAD_IMAGES);
-      this.deadImage++;
-
-      if (this.deadImage === this.CHARACTER_DEAD_IMAGES.length) {
-         this.lastHit = 0;
-         this.deadImage = 0;
-         this.stopAnimation(this.PLAYED_ANIMATION);
-         this.moveToTopByDead();
-      }
-   }
-
    playAttackAnimation() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
@@ -221,14 +204,5 @@ class Character extends MovableObject {
 
    isSwimming() {
       return this.world.keyboard.RIGHT || this.world.keyboard.LEFT || this.world.keyboard.UP || this.world.keyboard.DOWN;
-   }
-
-   moveToTopByDead() {
-      this.speedY = 0;
-      const interval = setInterval(() => {
-         if (this.y > -80) {
-            this.moveUp();
-         } else this.stopAnimation(interval);
-      }, 20);
    }
 }

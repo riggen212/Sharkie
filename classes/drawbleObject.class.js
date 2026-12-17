@@ -30,7 +30,7 @@ class DrawbleObject {
     }
 
     drawFrame(ctx) {
-        if (this instanceof Character || this instanceof Fish || this instanceof BubbleAttack || this instanceof Coin) {
+        if (this instanceof Character || this instanceof Puffer || this instanceof BubbleAttack || this instanceof Coin) {
             ctx.beginPath();
             ctx.lineWidth = "5";
             ctx.strokeStyle = "transparent";

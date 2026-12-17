@@ -1,6 +1,8 @@
 class Level {
-   enemies;
-   enemiesPerLevelPart;
+   pufferFish;
+   pufferFishPerLevelPart;
+   jellyfish;
+   jellyFishPerLevelPart;
    backgroundObjects;
    levelWidth;
    statusObject;
@@ -21,33 +23,38 @@ class Level {
 
    backgroundFolderPath = 'img/3_background/legacy/layers/';
    backgroundImgages = ['_water/d', '_fondo_2/d', '_fondo_1/d', '_floor/d', '_light/'];
-   symboles = [
-      'img/4_marcadores/green/100_copia_5.png',
-      'img/4_marcadores/green/100_copia_3.png',
-      'img/4_marcadores/green/100_copia_6.png',
-   ];
+   symboles = ['img/4_marcadores/green/100_copia_5.png', 'img/4_marcadores/green/100_copia_3.png', 'img/4_marcadores/green/100_copia_6.png'];
 
-   constructor( enemies, backgroundObjects, symboles, coins, coinYPosition, levelWidth, enemyDamage, bubbleDamage, coinPairValue, enemiesPerLevelPart) {
-      this.setLevelProperties(enemies, backgroundObjects, symboles, coins, coinYPosition, levelWidth, enemyDamage, bubbleDamage, coinPairValue, enemiesPerLevelPart);
+   constructor(pufferFish, jellyFish, backgroundObjects, symboles, coins, settings) {
+      this.setLevelProperties(pufferFish, jellyFish, backgroundObjects, symboles, coins, settings);
       for (let index = 1; index <= this.levelWidth; index++) {
          let numb = 5;
          this.createBackgroundPair(index, numb);
       }
       this.createStatusBar();
-
    }
 
-   setLevelProperties(enemies, backgroundObjects, symboles, coins, coinYPosition, levelWidth, enemyDamage, bubbleDamage, coinPairValue, enemiesPerLevelPart) {
-      this.enemyDamage = enemyDamage;
-      this.bubbleDamage = bubbleDamage;
-      this.enemies = enemies;
+   setLevelProperties(pufferFish, jellyFish, backgroundObjects, symboles, coins, settings) {
+      this.setLevelObjects(pufferFish, jellyFish, backgroundObjects, symboles, coins);
+      this.setLevelSettings(settings);
+   }
+
+   setLevelObjects(pufferFish, jellyFish, backgroundObjects, symboles, coins) {
+      this.pufferFish = pufferFish;
+      this.jellyfish = jellyFish;
       this.coins = coins;
       this.backgroundObjects = backgroundObjects;
       this.statusObject = symboles;
-      this.levelWidth = levelWidth;
-      this.coinPairValue = coinPairValue;
-      this.coinYPosition = coinYPosition;
-      this.enemiesPerLevelPart = enemiesPerLevelPart;
+   }
+
+   setLevelSettings(settings) {
+      this.bubbleDamage = settings.bubbleDamage;
+      this.levelWidth = settings.levelWidth;
+      this.coinPairValue = settings.coinPairValue;
+      this.coinYPosition = settings.coinYPosition;
+      this.pufferFishPerLevelPart = settings.pufferFishPerLevelPart;
+      this.jellyFishPerLevelPart = settings.jellyFishPerLevelPart;s
+      this.enemyDamage = settings.enemyDamage;
    }
 
    createBackgroundPart(numb, layer, layerStart, otherDirection) {
@@ -63,13 +70,13 @@ class Level {
       let layer = otherDirection ? 2 : 1;
 
       this.createBackgroundPart(numb, layer, this.layerStartOne, otherDirection);
-      this.setEnemies(this.enemiesPerLevelPart, this.layerStartOne, 50);
+      this.setEnemies(this.pufferFishPerLevelPart, this.jellyFishPerLevelPart, this.layerStartOne, 50);
       this.startCoinX += 400;
       this.setCoinPair();
 
       layer = otherDirection ? 1 : 2;
       this.createBackgroundPart(numb, layer, this.layerStartTwo, otherDirection);
-      this.setEnemies(this.enemiesPerLevelPart, this.layerStartTwo, 50);
+      this.setEnemies(this.pufferFishPerLevelPart, this.jellyFishPerLevelPart, this.layerStartOne, 50);
       this.startCoinX += 400;
       this.setCoinPair();
 
@@ -77,9 +84,12 @@ class Level {
       this.layerStartTwo += 1800;
    }
 
-   setEnemies(value, x, y) {
-      for (let i = 1; i <= value; i++) {
-              this.enemies.push(new Fish(x, y));  
+   setEnemies(pufferValue, jellyValue, x, y) {
+      for (let i = 1; i <= pufferValue; i++) {
+         this.pufferFish.push(new Puffer(x, y));
+      }
+      for (let i = 1; i <= jellyValue; i++) {
+         this.jellyfish.push(new Jelly(x, y));
       }
    }
 
@@ -109,7 +119,7 @@ class Level {
       for (let i = 0; i < this.coinPairValue; i++) {
          this.coins.push(new Coin(this.startCoinX, this.startCoinY + this.coinYPosition[i]));
          // if (i == 2) this.startCoinX +=20;
-         this.startCoinX +=50;
+         this.startCoinX += 50;
       }
       this.startCoinY = 400;
    }
