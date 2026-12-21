@@ -2,7 +2,7 @@ class BubbleAttack extends MovableObject {
     // attackSpeedX = 10;
     height = 45;
     width = 45;
-    speed = 3;
+    speed = 5;
     damage = 50;
 
     collisionOffsetX = 0;

@@ -1,59 +1,89 @@
 class Endboss extends MovableObject {
-    x = 3000;
-    y = 0;
-    height = 300;
-    width = 300;
-    speed = 4;
+   x = 500;
+   y = 0;
+   height = 300;
+   width = 300;
+   speed = 4;
+   range = 50;
+   hp = 500;
+   world;
+   damage;
 
-    END_BOSS_INTRO_IMAGES = [
-        "img/2_enemy/3_final_enemy/1.Introduce/1.png",
-        "img/2_enemy/3_final_enemy/1.Introduce/2.png",
-        "img/2_enemy/3_final_enemy/1.Introduce/3.png",
-        "img/2_enemy/3_final_enemy/1.Introduce/4.png",
-        "img/2_enemy/3_final_enemy/1.Introduce/5.png",
-        "img/2_enemy/3_final_enemy/1.Introduce/6.png",
-        "img/2_enemy/3_final_enemy/1.Introduce/7.png",
-        "img/2_enemy/3_final_enemy/1.Introduce/8.png",
-        "img/2_enemy/3_final_enemy/1.Introduce/9.png",
-        "img/2_enemy/3_final_enemy/1.Introduce/10.png",
-    ];
+   collisionOffsetX = 18;
+   collisionOffsetY = 140;
+   collisionOffsetWidth = 40;
+   collisionOffseHeight = 190;
+   displayed = false;
+   introPassed = false;
+   attack = false;
+   currentIndex;
 
-    END_BOSS_WALKING_IMAGES = [
-        "img/2_enemy/3_final_enemy/2.floating/1.png",
-        "img/2_enemy/3_final_enemy/2.floating/2.png",
-        "img/2_enemy/3_final_enemy/2.floating/3.png",
-        "img/2_enemy/3_final_enemy/2.floating/4.png",
-        "img/2_enemy/3_final_enemy/2.floating/5.png",
-        "img/2_enemy/3_final_enemy/2.floating/6.png",
-        "img/2_enemy/3_final_enemy/2.floating/7.png",
-        "img/2_enemy/3_final_enemy/2.floating/8.png",
-        "img/2_enemy/3_final_enemy/2.floating/9.png",
-        "img/2_enemy/3_final_enemy/2.floating/10.png",
-        "img/2_enemy/3_final_enemy/2.floating/11.png",
-        "img/2_enemy/3_final_enemy/2.floating/12.png",
-        "img/2_enemy/3_final_enemy/2.floating/13.png",
-    ];
+   END_BOSS_INTRO_IMAGES = [
+      'img/2_enemy/3_final_enemy/1.Introduce/1.png',
+      'img/2_enemy/3_final_enemy/1.Introduce/2.png',
+      'img/2_enemy/3_final_enemy/1.Introduce/3.png',
+      'img/2_enemy/3_final_enemy/1.Introduce/4.png',
+      'img/2_enemy/3_final_enemy/1.Introduce/5.png',
+      'img/2_enemy/3_final_enemy/1.Introduce/6.png',
+      'img/2_enemy/3_final_enemy/1.Introduce/7.png',
+      'img/2_enemy/3_final_enemy/1.Introduce/8.png',
+      'img/2_enemy/3_final_enemy/1.Introduce/9.png',
+      'img/2_enemy/3_final_enemy/1.Introduce/10.png',
+   ];
 
-    constructor() {
-        super().loadImage("img/2_enemy/3_final_enemy/1.Introduce/1.png");
-        this.loadImages(this.END_BOSS_INTRO_IMAGES);
-        this.loadImages(this.END_BOSS_WALKING_IMAGES);
-        this.playIntro();
-    }
+   END_BOSS_SWIM_IMAGES = [
+      'img/2_enemy/3_final_enemy/2.floating/1.png',
+      'img/2_enemy/3_final_enemy/2.floating/2.png',
+      'img/2_enemy/3_final_enemy/2.floating/3.png',
+      'img/2_enemy/3_final_enemy/2.floating/4.png',
+      'img/2_enemy/3_final_enemy/2.floating/5.png',
+      'img/2_enemy/3_final_enemy/2.floating/6.png',
+      'img/2_enemy/3_final_enemy/2.floating/7.png',
+      'img/2_enemy/3_final_enemy/2.floating/8.png',
+      'img/2_enemy/3_final_enemy/2.floating/9.png',
+      'img/2_enemy/3_final_enemy/2.floating/10.png',
+      'img/2_enemy/3_final_enemy/2.floating/11.png',
+      'img/2_enemy/3_final_enemy/2.floating/12.png',
+      'img/2_enemy/3_final_enemy/2.floating/13.png',
+   ];
 
-    playIntro() {
-        let counter = 0;
-        const interval = setInterval(() => {
-            this.animateObject(this.END_BOSS_INTRO_IMAGES);
-            counter++;
-            if (counter === this.END_BOSS_INTRO_IMAGES.length) {
-                this.stopIntro(interval);
+   END_BOSS_ATTACK_IMAGES = ['img/2_enemy/3_final_enemy/Attack/1.png', 'img/2_enemy/3_final_enemy/Attack/2.png', 'img/2_enemy/3_final_enemy/Attack/3.png', 'img/2_enemy/3_final_enemy/Attack/4.png', 'img/2_enemy/3_final_enemy/Attack/5.png', 'img/2_enemy/3_final_enemy/Attack/6.png'];
+
+   constructor(damage) {
+      super().loadImage('img/2_enemy/3_final_enemy/1.Introduce/1.png');
+      this.damage = damage;
+      this.loadImages(this.END_BOSS_INTRO_IMAGES);
+      this.loadImages(this.END_BOSS_SWIM_IMAGES);
+      this.loadImages(this.END_BOSS_ATTACK_IMAGES);
+      this.animate();
+   }
+
+   animate() {
+      this.PLAYED_ANIMATION = setInterval(() => {
+         if (!this.displayed && !this.introPassed) {
+            this.playIntro();
+         } else if (this.attack) {
+            this.currentIndex = this.animateObject(this.END_BOSS_ATTACK_IMAGES);
+            if (this.currentIndex == 3 && this.world.character.isColliding(this, 20)){
+               this.world.character.hit(this.damage);
             }
-        }, 160);
-    }
+            this.attack = false;
+         } else if (this.introPassed) {
+            this.animateObject(this.END_BOSS_SWIM_IMAGES);
+         }
+      }, 160);
+   }
 
-    stopIntro(interval) {
-        clearInterval(interval);
-        this.animate(this.END_BOSS_WALKING_IMAGES);
-    }
+   playIntro() {
+      this.displayed = true;
+      let counter = 0;
+      const interval = setInterval(() => {
+         this.animateObject(this.END_BOSS_INTRO_IMAGES);
+         counter++;
+         if (counter === this.END_BOSS_INTRO_IMAGES.length) {
+            this.introPassed = true;
+            this.stopAnimation(interval);
+         }
+      }, 160);
+   }
 }

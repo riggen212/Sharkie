@@ -31,7 +31,7 @@ class Puffer extends MovableObject {
       this.y = y + Math.random() * 220;
       this.speed = 0.3 + Math.random() * 0.5;
 
-      this.animate();s
+      this.animate();
    }
 
    animate() {

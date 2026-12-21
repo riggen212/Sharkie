@@ -33,10 +33,10 @@ class MovableObject extends DrawbleObject {
       this.y += this.speed;
    }
 
-   isColliding(e) {
+   isColliding(e, range) {
       return (
-         this.x + this.collisionOffsetX + this.width - this.collisionOffsetWidth > e.x + e.collisionOffsetX &&
-         this.y + this.collisionOffsetY + this.height - this.collisionOffseHeight > e.y + e.collisionOffsetY &&
+         this.x + this.collisionOffsetX + (this.width - this.collisionOffsetWidth) > (e.x + e.collisionOffsetX) - range &&
+         this.y + this.collisionOffsetY + (this.height - this.collisionOffseHeight) > e.y + e.collisionOffsetY &&
          this.x + this.collisionOffsetX < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) &&
          this.y + this.collisionOffsetY < e.y + e.collisionOffsetY + (e.height - e.collisionOffseHeight)
       );
@@ -78,6 +78,7 @@ class MovableObject extends DrawbleObject {
       let path = images[index];
       this.img = this.imageCache[path];
       this.currentImage++;
+      return index;
    }
 
    animate(images) {

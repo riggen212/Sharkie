@@ -17,6 +17,18 @@ class World {
       this.character.applyGravity(this);
       this.checkCollisions();
       this.isObjectOutsideLevel();
+      this.checkBossAppearance();
+   }
+
+   checkBossAppearance() {
+      const interval = setInterval(() => {
+         if (this.character.x + this.character.width >= this.currentLevel.bossTriggerX) {
+            const boss = new Endboss(50);
+            this.currentLevel.endBoss.push(boss);
+            boss.world = this;
+            clearInterval(interval);
+         }
+      }, 1000 / 60);
    }
 
    isObjectOutsideLevel() {
@@ -66,11 +78,17 @@ class World {
          this.currentLevel.jellyfish.forEach((enemy) => {
             if (enemy instanceof Jelly && !enemy.isDead()) this.isCharacterCollided(enemy);
          });
-         this.bubbleAttack.forEach((bubble, index) => {
-            if (bubble instanceof BubbleAttack) this.isEnemyCollided(bubble, index);
+         this.currentLevel.endBoss.forEach((boss) => {
+            if (boss instanceof Endboss) this.isCharacterCollided(boss);
          });
+         for (let i = this.bubbleAttack.length - 1; i >= 0; i--) {
+            if (this.bubbleAttack[i] instanceof BubbleAttack) this.isEnemyCollided(this.bubbleAttack[i], i);
+         }
          this.currentLevel.coins.forEach((coin, index) => {
             if (coin instanceof Coin) this.isCoinCollided(coin, index);
+         });
+         this.currentLevel.poisonBottle.forEach((poisonBottle, index) => {
+            if (poisonBottle instanceof PoisonBottle) this.isBottlCollided(poisonBottle, index);
          });
       }, 200);
    }
@@ -83,13 +101,39 @@ class World {
    drawWorld() {
       this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
       this.ctx.translate(this.cameraOffsetX, 0);
-      this.addObjectsToMap(this.currentLevel.backgroundObjects);
-      this.addToMap(this.character);
+      this.drawBackground();
+      this.drawEnemies();
+      this.drawCollectibles();
+      this.drawAttacks();
+      this.drawCharacter();
+      this.ctx.translate(-this.cameraOffsetX, 0);
+      this.drawStatusBar();
+   }
+
+   drawEnemies() {
       this.addObjectsToMap(this.currentLevel.pufferFish);
       this.addObjectsToMap(this.currentLevel.jellyfish);
+      this.addObjectsToMap(this.currentLevel.endBoss);
+   }
+
+   drawCollectibles() {
       this.addObjectsToMap(this.currentLevel.coins);
+      this.addObjectsToMap(this.currentLevel.poisonBottle);
+   }
+
+   drawAttacks() {
       this.addObjectsToMap(this.bubbleAttack);
-      this.ctx.translate(-this.cameraOffsetX, 0);
+   }
+
+   drawCharacter() {
+      this.addToMap(this.character);
+   }
+
+   drawBackground() {
+      this.addObjectsToMap(this.currentLevel.backgroundObjects);
+   }
+
+   drawStatusBar() {
       this.addObjectsToMap(this.currentLevel.statusObject);
       this.drawStatusBarValues();
    }
@@ -148,20 +192,22 @@ class World {
    }
 
    isCharacterCollided(e) {
-      if (this.character.isColliding(e)) {
+      if (e instanceof Endboss) {
+         if (this.character.isColliding(e, e.range)) e.attack = true;
+      } else if (this.character.isColliding(e, 0)) {
          this.character.hit(this.currentLevel.enemyDamage);
       }
    }
 
    isEnemyCollided(bubble, bubbleIndex) {
-      if(!this.checkEmemyHits(this.currentLevel.pufferFish, bubble, bubbleIndex)) {
+      if (!this.checkEmemyHits(this.currentLevel.pufferFish, bubble, bubbleIndex)) {
          this.checkEmemyHits(this.currentLevel.jellyfish, bubble, bubbleIndex);
-      };
+      }
    }
 
    checkEmemyHits(enemyArray, bubble, bubbleIndex) {
       for (const ENEMY of enemyArray) {
-         if (ENEMY.isColliding(bubble) && !ENEMY.isDead()) {
+         if (ENEMY.isColliding(bubble, 0) && !ENEMY.isDead()) {
             ENEMY.hit(this.currentLevel.bubbleDamage);
             this.deleteObject(this.bubbleAttack, bubbleIndex);
             bubble.stopAnimation(bubble.bubbleMovementInterval);
@@ -172,9 +218,16 @@ class World {
    }
 
    isCoinCollided(coin, coinIndex) {
-      if (this.character.isColliding(coin)) {
+      if (this.character.isColliding(coin, 0)) {
          this.character.coins += 1;
          this.deleteObject(this.currentLevel.coins, coinIndex);
+      }
+   }
+
+   isBottlCollided(poisonBottle, bottleIndex) {
+      if (this.character.isColliding(poisonBottle, 0)) {
+         this.character.poison += 1;
+         this.deleteObject(this.currentLevel.poisonBottle, bottleIndex);
       }
    }
 

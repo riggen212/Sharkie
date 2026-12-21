@@ -5,7 +5,7 @@ class Jelly extends MovableObject {
    collisionOffsetX = 5;
    collisionOffsetY = 14;
    collisionOffsetWidth = 20;
-   collisionOffseHeight = 50;
+   collisionOffseHeight = 30;
 
    world;
 

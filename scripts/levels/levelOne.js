@@ -5,7 +5,10 @@ const SETTINGS = {
    coinPairValue: 6,
    pufferFishPerLevelPart: 2,
    jellyFishPerLevelPart: 1,
-   coinYPosition: [0, -40, -75, -80, -40, 5]
+   coinYPosition: [0, -40, -75, -80, -40, 5],
+   poisonDamage: 100,
+   poisonBottlePerLevelPair: 2,
+   bossTriggerX: 200,
 };
 
 const levelOne = new Level(
@@ -23,6 +26,12 @@ const levelOne = new Level(
    ],
    [
       //empty Array for Coins
+   ],
+   [
+      //empty Array for PoisenBottle
+   ],
+   [
+      //empty Array for Boss
    ],
    SETTINGS,
 );
