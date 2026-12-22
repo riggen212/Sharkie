@@ -1,5 +1,4 @@
 class BubbleAttack extends MovableObject {
-    // attackSpeedX = 10;
     height = 45;
     width = 45;
     speed = 5;
@@ -22,7 +21,7 @@ class BubbleAttack extends MovableObject {
     }
 
     startBubbleAttack() {
-        this.bubbleMovementInterval = setInterval(() => {
+        this.MOVEMENT_INTERVAL = setInterval(() => {
             this.x += this.speed;
         }, 1000 / 25);
     }

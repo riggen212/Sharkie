@@ -2,6 +2,7 @@ const SETTINGS = {
    levelWidth: 3,
    enemyDamage: 5,
    bubbleDamage: 50,
+   poisonBubbleDamage: 100,
    coinPairValue: 6,
    pufferFishPerLevelPart: 2,
    jellyFishPerLevelPart: 1,

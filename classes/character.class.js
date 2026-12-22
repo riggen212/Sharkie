@@ -80,6 +80,17 @@ class Character extends MovableObject {
       'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/8.png',
    ];
 
+   CHARACTER_POISON_ATTACK_IMAGES = [
+      'img/1_sharkie/4_attack/bubble_trap/for_whale/1.png',
+      'img/1_sharkie/4_attack/bubble_trap/for_whale/2.png',
+      'img/1_sharkie/4_attack/bubble_trap/for_whale/3.png',
+      'img/1_sharkie/4_attack/bubble_trap/for_whale/4.png',
+      'img/1_sharkie/4_attack/bubble_trap/for_whale/5.png',
+      'img/1_sharkie/4_attack/bubble_trap/for_whale/6.png',
+      'img/1_sharkie/4_attack/bubble_trap/for_whale/7.png',
+      'img/1_sharkie/4_attack/bubble_trap/for_whale/8.png'
+   ]
+
    CHARACTER_SLAP_ATTAT_IMAGES = [
       'img/1_sharkie/4_attack/fin_slap/1.png',
       'img/1_sharkie/4_attack/fin_slap/2.png',
@@ -93,7 +104,8 @@ class Character extends MovableObject {
 
    world;
    attackImage = 0;
-   attacking = false;
+   bubbleAttacking = false;
+   poisonAttacking = false;
 
    constructor() {
       super().loadImage('img/1_sharkie/1_idle/1.png');
@@ -102,12 +114,13 @@ class Character extends MovableObject {
       this.loadImages(this.CHARACTER_DEAD_IMAGES);
       this.loadImages(this.CHARACTER_HURT_IMAGES);
       this.loadImages(this.CHARACTER_BUBBLE_ATTACK_IMAGES);
+      this.loadImages(this.CHARACTER_POISON_ATTACK_IMAGES);
       this.loadImages(this.CHARACKTER_LONG_IDLE_IMAGES);
       this.animate();
    }
 
    animate() {
-      setInterval(() => {
+      this.MOVEMENT_INTERVAL = setInterval(() => {
          if (!this.isDead()) {
             this.isMoveRightAllowed();
             this.isMoveLeftAllowed();
@@ -119,10 +132,14 @@ class Character extends MovableObject {
       this.PLAYED_ANIMATION = setInterval(() => {
          if (this.isDead()) {
             this.playDeadAnimation(this.CHARACTER_DEAD_IMAGES, this.stopY);
+            lose = true;
+            stopAllIntervalls(win, lose);
          } else if (this.isHurt()) {
             this.playHurtAnimation(this.CHARACTER_HURT_IMAGES);
-         } else if (this.attacking) {
-            this.playAttackAnimation();
+         } else if (this.bubbleAttacking) {
+            this.playBubbleAttackAnimation();
+         } else if (this.poisonAttacking) {
+            this.playPoisonAttackAnimation();
          } else if (this.isSwimming()) {
             this.resetIdleProperties();
             this.animateObject(this.CHARACTER_SWIM_IMAGES);
@@ -134,7 +151,7 @@ class Character extends MovableObject {
          }
       }, 120);
 
-      setInterval(() => {
+      this.IDLE_TIMER_INTERVAL = setInterval(() => {
          if (this.isIdle && this.idleTime < 5) this.idleTime++;
       }, 1000);
    }
@@ -185,7 +202,7 @@ class Character extends MovableObject {
       }
    }
 
-   playAttackAnimation() {
+   playBubbleAttackAnimation() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
       this.animateObject(this.CHARACTER_BUBBLE_ATTACK_IMAGES);
@@ -194,12 +211,27 @@ class Character extends MovableObject {
          this.attackImage = 0;
          let bubble = new BubbleAttack(this.x, this.y);
          this.world.bubbleAttack.push(bubble);
-         this.attacking = false;
+         this.bubbleAttacking = false;
       }
    }
 
-   startAttack() {
-      this.attacking = true;
+   playPoisonAttackAnimation() {
+      this.resetIdleProperties();
+      if (this.attackImage === 0) this.currentImage = 0;
+      this.animateObject(this.CHARACTER_POISON_ATTACK_IMAGES);
+      this.attackImage++;
+      if (this.attackImage === this.CHARACTER_POISON_ATTACK_IMAGES.length) {
+         this.attackImage = 0;
+         let bubble = new PoisonAttack(this.x, this.y);
+         this.world.poisonAttack.push(bubble);
+         this.poison -= 1;
+         this.poisonAttacking = false;
+      }
+   }
+
+   startAttack(e) {
+      if (e.code === "Space") this.bubbleAttacking = true;
+      if (e.code === "KeyD") this.poisonAttacking = true;
    }
 
    isSwimming() {

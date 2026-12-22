@@ -8,9 +8,6 @@ class Puffer extends MovableObject {
    collisionOffseHeight = 50;
 
    world;
-
-   movementInterval;
-   animationInterval;
    isPuffedUp = false;
 
    PUFFER_IMAGES = ['img/2_enemy/1_puffer_fish/1_swim/1.swim1.png', 'img/2_enemy/1_puffer_fish/1_swim/1.swim2.png', 'img/2_enemy/1_puffer_fish/1_swim/1.swim3.png', 'img/2_enemy/1_puffer_fish/1_swim/1.swim4.png', 'img/2_enemy/1_puffer_fish/1_swim/1.swim5.png'];
@@ -35,13 +32,13 @@ class Puffer extends MovableObject {
    }
 
    animate() {
-      this.movementInterval = setInterval(() => {
+      this.MOVEMENT_INTERVAL = setInterval(() => {
          this.moveLeft(true);
       }, 1000 / 60);
 
       this.PLAYED_ANIMATION = setInterval(() => {
          if (this.isDead()) {
-            this.stopAnimation(this.movementInterval);
+            this.stopAnimation(this.MOVEMENT_INTERVAL);
             this.playDeadAnimation(this.DEAD_IMAGES, this.stopY);
          } else if (this.isHurt()) {
             this.playHurtAnimation(this.PUFFER_HURT_IMAGES);

@@ -8,7 +8,9 @@ class MovableObject extends DrawbleObject {
 
    hp = 100;
    lastHit = 0;
+   MOVEMENT_INTERVAL;
    PLAYED_ANIMATION;
+   GRAVITY_INTERVAL;
 
    hurtImage = 0;
    deadImage = 0;
@@ -63,9 +65,9 @@ class MovableObject extends DrawbleObject {
    }
 
    applyGravity(world) {
-      const interval = setInterval(() => {
+      this.GRAVITY_INTERVAL = setInterval(() => {
          if (this.isDead()) {
-            this.stopAnimation(interval);
+            this.stopAnimation(this.GRAVITY_INTERVAL);
          } else if (this.y < 200 && !world.keyboard.UP) {
             this.y -= this.speedY;
             this.speedY -= this.acceleration;

@@ -11,6 +11,7 @@ class Level {
    world;
    enemyDamage;
    bubbleDamage;
+   poisonBubbleDamage;
    poisonDamage;
    posionBottlePerLevelPair;
    coins;
@@ -68,6 +69,7 @@ class Level {
       this.posionBottlePerLevelPair = settings.poisonBottlePerLevelPair;
       this.bossTriggerX = settings.bossTriggerX;
       this.endBossDamage = settings.endBossDamage;
+      this.poisonBubbleDamage = settings.poisonBubbleDamage;
    }
 
    createLevelPair(index, numb) {

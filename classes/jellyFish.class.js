@@ -8,10 +8,6 @@ class Jelly extends MovableObject {
    collisionOffseHeight = 30;
 
    world;
-
-   movementInterval;
-   animationInterval;
-   isPuffedUp = false;
    hp = 150;
 
    JELLY_IMAGES = ['img/2_enemy/2_jelly_fish/Regular damage/lila 1.png', 'img/2_enemy/2_jelly_fish/Regular damage/lila 2.png', 'img/2_enemy/2_jelly_fish/Regular damage/lila 3.png', 'img/2_enemy/2_jelly_fish/Regular damage/lila 4.png'];
@@ -40,13 +36,13 @@ class Jelly extends MovableObject {
    }
 
    animate() {
-      this.movementInterval = setInterval(() => {
+      this.MOVEMENT_INTERVAL = setInterval(() => {
          this.moveLeft(true);
       }, 1000 / 60);
 
       this.PLAYED_ANIMATION = setInterval(() => {
          if (this.isDead()) {
-            this.stopAnimation(this.movementInterval);
+            this.stopAnimation(this.MOVEMENT_INTERVAL);
             this.playDeadAnimation(this.JELLY_DEAD_IMAGES, this.stopY);
          } else if (this.isHurt()) {
             this.playHurtAnimation(this.JELLY_IMAGES_HURT_IMAGES);

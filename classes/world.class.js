@@ -7,6 +7,10 @@ class World {
    cameraOffsetX = 0;
 
    bubbleAttack = [];
+   poisonAttack = [];
+   COLLISION_INTERVAL;
+   BOSS_APEARANCE_INTERVAL;
+   OUTSIDE_LEVEL_INTERVAL;
 
    constructor(canvas, keyboard) {
       this.ctx = canvas.getContext('2d');
@@ -21,21 +25,23 @@ class World {
    }
 
    checkBossAppearance() {
-      const interval = setInterval(() => {
+      this.BOSS_APEARANCE_INTERVAL = setInterval(() => {
          if (this.character.x + this.character.width >= this.currentLevel.bossTriggerX) {
             const boss = new Endboss(50);
-            this.currentLevel.endBoss.push(boss);
+            this.bossAvailable = true;
             boss.world = this;
-            clearInterval(interval);
+            this.currentLevel.endBoss.push(boss);
+            clearInterval(this.BOSS_APEARANCE_INTERVAL);
          }
       }, 1000 / 60);
    }
 
    isObjectOutsideLevel() {
-      setInterval(() => {
+      this.OUTSIDE_LEVEL_INTERVAL = setInterval(() => {
          this.isFishOutside(this.currentLevel.pufferFish);
          this.isFishOutside(this.currentLevel.jellyfish);
-         this.isBubbleOutside();
+         this.isBubbleOutside(this.bubbleAttack);
+         this.isBubbleOutside(this.poisonAttack);
       }, 200);
    }
 
@@ -61,17 +67,17 @@ class World {
       }
    }
 
-   isBubbleOutside() {
-      for (let i = this.bubbleAttack.length - 1; i >= 0; i--) {
-         if (this.bubbleAttack[i].x >= this.currentLevel.levelWidth * 1800) {
-            this.bubbleAttack[i].stopAnimation(this.bubbleAttack[i].bubbleMovementInterval);
-            this.deleteObject(this.bubbleAttack, i);
+   isBubbleOutside(bubbleArray) {
+      for (let i = bubbleArray.length - 1; i >= 0; i--) {
+         if (bubbleArray[i].x >= this.currentLevel.levelWidth * 1800) {
+            bubbleArray[i].stopAnimation(bubbleArray[i].MOVEMENT_INTERVAL);
+            this.deleteObject(bubbleArray, i);
          }
       }
    }
 
    checkCollisions() {
-      setInterval(() => {
+      this.COLLISION_INTERVAL = setInterval(() => {
          this.currentLevel.pufferFish.forEach((enemy) => {
             if (enemy instanceof Puffer && !enemy.isDead()) this.isCharacterCollided(enemy);
          });
@@ -83,6 +89,9 @@ class World {
          });
          for (let i = this.bubbleAttack.length - 1; i >= 0; i--) {
             if (this.bubbleAttack[i] instanceof BubbleAttack) this.isEnemyCollided(this.bubbleAttack[i], i);
+         }
+         for (let i = this.poisonAttack.length - 1; i >= 0; i--) {
+            if (this.poisonAttack[i] instanceof PoisonAttack) this.isEndbossCollided(this.poisonAttack[i], i);
          }
          this.currentLevel.coins.forEach((coin, index) => {
             if (coin instanceof Coin) this.isCoinCollided(coin, index);
@@ -123,6 +132,7 @@ class World {
 
    drawAttacks() {
       this.addObjectsToMap(this.bubbleAttack);
+      this.addObjectsToMap(this.poisonAttack);
    }
 
    drawCharacter() {
@@ -200,17 +210,21 @@ class World {
    }
 
    isEnemyCollided(bubble, bubbleIndex) {
-      if (!this.checkEmemyHits(this.currentLevel.pufferFish, bubble, bubbleIndex)) {
-         this.checkEmemyHits(this.currentLevel.jellyfish, bubble, bubbleIndex);
+      if (!this.checkEmemyHits(this.currentLevel.pufferFish, bubble, bubbleIndex, this.currentLevel.bubbleDamage, this.bubbleAttack)) {
+         this.checkEmemyHits(this.currentLevel.jellyfish, bubble, bubbleIndex, this.currentLevel.bubbleDamage, this.bubbleAttack);
       }
    }
 
-   checkEmemyHits(enemyArray, bubble, bubbleIndex) {
+   isEndbossCollided(bubble, bubbleIndex) {
+      this.checkEmemyHits(this.currentLevel.endBoss, bubble, bubbleIndex, this.currentLevel.poisonDamage, this.poisonAttack);
+   }
+
+   checkEmemyHits(enemyArray, bubble, bubbleIndex, damage, bubbleArray) {
       for (const ENEMY of enemyArray) {
          if (ENEMY.isColliding(bubble, 0) && !ENEMY.isDead()) {
-            ENEMY.hit(this.currentLevel.bubbleDamage);
-            this.deleteObject(this.bubbleAttack, bubbleIndex);
-            bubble.stopAnimation(bubble.bubbleMovementInterval);
+            ENEMY.hit(damage);
+            this.deleteObject(bubbleArray, bubbleIndex);
+            bubble.stopAnimation(bubble.MOVEMENT_INTERVAL);
             return true;
          }
       }
