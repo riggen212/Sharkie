@@ -99,7 +99,7 @@ class World {
          this.currentLevel.poisonBottle.forEach((poisonBottle, index) => {
             if (poisonBottle instanceof PoisonBottle) this.isBottlCollided(poisonBottle, index);
          });
-      }, 200);
+      }, 120);
    }
 
    draw() {
@@ -230,7 +230,7 @@ class World {
       }
       return false;
    }
-
+s
    isCoinCollided(coin, coinIndex) {
       if (this.character.isColliding(coin, 0)) {
          this.character.coins += 1;

@@ -11,8 +11,8 @@ class Level {
    world;
    enemyDamage;
    bubbleDamage;
-   poisonBubbleDamage;
    poisonDamage;
+   slapDamage;
    posionBottlePerLevelPair;
    coins;
    bossTriggerX;
@@ -66,10 +66,10 @@ class Level {
       this.jellyFishPerLevelPart = settings.jellyFishPerLevelPart;
       this.enemyDamage = settings.enemyDamage;
       this.poisonDamage = settings.poisonDamage;
+      this.slapDamage = settings.slapDamage;
       this.posionBottlePerLevelPair = settings.poisonBottlePerLevelPair;
       this.bossTriggerX = settings.bossTriggerX;
       this.endBossDamage = settings.endBossDamage;
-      this.poisonBubbleDamage = settings.poisonBubbleDamage;
    }
 
    createLevelPair(index, numb) {

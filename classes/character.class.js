@@ -7,6 +7,7 @@ class Character extends MovableObject {
    speed = 4;
    poison = 0;
    coins = 0;
+
    collisionOffsetX = 65;
    collisionOffsetY = 145;
    collisionOffsetWidth = 130;
@@ -88,24 +89,16 @@ class Character extends MovableObject {
       'img/1_sharkie/4_attack/bubble_trap/for_whale/5.png',
       'img/1_sharkie/4_attack/bubble_trap/for_whale/6.png',
       'img/1_sharkie/4_attack/bubble_trap/for_whale/7.png',
-      'img/1_sharkie/4_attack/bubble_trap/for_whale/8.png'
-   ]
-
-   CHARACTER_SLAP_ATTAT_IMAGES = [
-      'img/1_sharkie/4_attack/fin_slap/1.png',
-      'img/1_sharkie/4_attack/fin_slap/2.png',
-      'img/1_sharkie/4_attack/fin_slap/3.png',
-      'img/1_sharkie/4_attack/fin_slap/4.png',
-      'img/1_sharkie/4_attack/fin_slap/5.png',
-      'img/1_sharkie/4_attack/fin_slap/6.png',
-      'img/1_sharkie/4_attack/fin_slap/7.png',
-      'img/1_sharkie/4_attack/fin_slap/8.png'
+      'img/1_sharkie/4_attack/bubble_trap/for_whale/8.png',
    ];
+
+   CHARACTER_SLAP_ATTACK_IMAGES = ['img/1_sharkie/4_attack/fin_slap/1.png', 'img/1_sharkie/4_attack/fin_slap/2.png', 'img/1_sharkie/4_attack/fin_slap/3.png', 'img/1_sharkie/4_attack/fin_slap/4.png', 'img/1_sharkie/4_attack/fin_slap/5.png', 'img/1_sharkie/4_attack/fin_slap/6.png', 'img/1_sharkie/4_attack/fin_slap/7.png', 'img/1_sharkie/4_attack/fin_slap/8.png'];
 
    world;
    attackImage = 0;
    bubbleAttacking = false;
    poisonAttacking = false;
+   slapAttacking = false;
 
    constructor() {
       super().loadImage('img/1_sharkie/1_idle/1.png');
@@ -116,6 +109,7 @@ class Character extends MovableObject {
       this.loadImages(this.CHARACTER_BUBBLE_ATTACK_IMAGES);
       this.loadImages(this.CHARACTER_POISON_ATTACK_IMAGES);
       this.loadImages(this.CHARACKTER_LONG_IDLE_IMAGES);
+      this.loadImages(this.CHARACTER_SLAP_ATTACK_IMAGES);
       this.animate();
    }
 
@@ -140,6 +134,9 @@ class Character extends MovableObject {
             this.playBubbleAttackAnimation();
          } else if (this.poisonAttacking) {
             this.playPoisonAttackAnimation();
+         } else if (this.slapAttacking) {
+            this.playSlapAttackAnimation();
+            if (this.currentIndex == 4) this.checkSlapHits();
          } else if (this.isSwimming()) {
             this.resetIdleProperties();
             this.animateObject(this.CHARACTER_SWIM_IMAGES);
@@ -164,20 +161,20 @@ class Character extends MovableObject {
    }
 
    isMoveLeftAllowed() {
-      if (this.world.keyboard.LEFT && (this.x - this.speed >= 100)) {
+      if (this.world.keyboard.LEFT && this.x - this.speed >= 100) {
          this.otherDirection = true;
          this.moveLeft(false);
       }
    }
 
    isMoveUpAllowed() {
-      if (this.world.keyboard.UP && (this.y + this.speed >= 0 - 130)) {
+      if (this.world.keyboard.UP && this.y + this.speed >= 0 - 130) {
          this.moveUp();
       }
    }
 
    isMoveDownAllowed() {
-      if (this.world.keyboard.DOWN && (this.y + this.speed <= this.world.canvas.height - this.height + 60)) {
+      if (this.world.keyboard.DOWN && this.y + this.speed <= this.world.canvas.height - this.height + 60) {
          this.moveDown();
       }
    }
@@ -229,9 +226,42 @@ class Character extends MovableObject {
       }
    }
 
+   playSlapAttackAnimation() {
+      this.resetIdleProperties();
+      if (this.attackImage === 0) this.currentImage = 0;
+      this.currentIndex = this.animateObject(this.CHARACTER_SLAP_ATTACK_IMAGES);
+      this.attackImage++;
+      if (this.attackImage === this.CHARACTER_SLAP_ATTACK_IMAGES.length) {
+         this.attackImage = 0;
+         this.slapAttacking = false;
+      }
+   }
+
+   checkSlapHits() {
+      for (const puffer of this.world.currentLevel.pufferFish) {
+         if (this.isSlapCollided(puffer) && !puffer.isDead()) puffer.hit(this.world.currentLevel.slapDamage);
+      }
+      for (const jelly of this.world.currentLevel.jellyfish) {
+         if (this.isSlapCollided(jelly) && !jelly.isDead()) jelly.hit(this.world.currentLevel.slapDamage);
+      }
+      for (const endBoss of this.world.currentLevel.endBoss) {
+         if (this.isSlapCollided(endBoss) && !endBoss.isDead()) endBoss.hit(this.world.currentLevel.slapDamage);
+      }
+   }
+
+   isSlapCollided(e) {
+      return (
+         (this.x + 220) + (this.width - 270) > e.x + e.collisionOffsetX &&
+         (this.y + 135) + (this.height - 210) > e.y + e.collisionOffsetY &&
+         this.x + 220 < (e.x + e.collisionOffsetX) + (e.width - e.collisionOffsetWidth) &&
+         this.y + 135 < (e.y + e.collisionOffsetY) + (e.height - e.collisionOffseHeight)
+      );
+   }
+
    startAttack(e) {
-      if (e.code === "Space") this.bubbleAttacking = true;
-      if (e.code === "KeyD") this.poisonAttacking = true;
+      if (e.code === 'Space') this.bubbleAttacking = true;
+      if (e.code === 'KeyD') this.poisonAttacking = true;
+      if (e.code === 'KeyS') this.slapAttacking = true;
    }
 
    isSwimming() {
