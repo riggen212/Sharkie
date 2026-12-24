@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ocean" x2=".65" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#136c83"/>
+      <stop offset=".36" stop-color="#123e72"/>
+      <stop offset="1" stop-color="#101337"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".24" cy="0" r=".72">
+      <stop stop-color="#63ffe0" stop-opacity=".53"/>
+      <stop offset=".55" stop-color="#22c6d6" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#22c6d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rays" x2=".28" y2="1">
+      <stop stop-color="#86ffe8" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#5be8ec" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ledge" x2=".3" y2="1">
+      <stop stop-color="#21245b"/>
+      <stop offset="1" stop-color="#100e2b"/>
+    </linearGradient>
+  </defs>
+
+  <path fill="url(#ocean)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#light)" d="M0 0h1600v900H0z"/>
+
+  <g fill="#a1ffe9">
+    <path opacity=".12" d="M0 0h980C813 21 730 47 550 37 303 23 184 82 0 67z"/>
+    <path opacity=".08" d="M25 46C247 39 375 7 573 11c175 4 297 20 481 5-178 40-324 24-474 22-232-3-359 28-555 8z"/>
+  </g>
+  <path fill="url(#rays)" d="M230 0h54L131 618 38 664zM329 0h59l98 697-146 41zM425 0h37l433 646-157 33z"/>
+
+  <path fill="#203363" d="M0 706c119-3 163-77 271-76 145 2 214 106 357 109 135 3 181-57 304-48 136 10 201 58 321 46 128-13 221-82 347-107v270H0z"/>
+  <path fill="#1a2550" d="M0 755c172-39 255 33 395 31 123-2 175-47 284-39 158 11 221 82 358 65 152-18 180-79 319-82 78-1 158 13 244-22v192H0z"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#5089a4" stroke-width="11" opacity=".65" d="M89 869c29-37 25-73 14-99m8 61c-21-7-42-23-51-43m55 27c18-11 28-30 29-44"/>
+    <path stroke="#8d6ab3" stroke-width="13" opacity=".82" d="M1492 882c-28-43-24-85-11-115m-2 73c-22-10-39-28-46-52m42 35c24-13 39-33 44-61"/>
+    <path stroke="#e49690" stroke-width="8" opacity=".76" d="M1546 891c-13-26-7-58 5-75m-8 49c18-7 27-18 31-30"/>
+  </g>
+  <path fill="url(#ledge)" d="M0 826c139-34 238 6 356 33 127 30 234 10 347 12 122 2 201 20 309 5 147-22 262-49 389-37 84 8 143 4 199-15v76H0z"/>
+  <path fill="none" stroke="#5971a5" stroke-width="2" opacity=".37" d="M0 826c139-34 238 6 356 33 127 30 234 10 347 12 122 2 201 20 309 5 147-22 262-49 389-37 84 8 143 4 199-15"/>
+</svg>

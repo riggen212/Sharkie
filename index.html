@@ -5,7 +5,9 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Sharkie</title>
 
+      <link rel="icon" type="image/svg+xml" sizes="any" href="./img/0_landing/favicon.svg" />
       <link rel="stylesheet" href="style.css" />
+      <link rel="preload" as="image" href="./img/6_botones/Tittles/You win/win5.png" />
 
       <script src="./classes/keyboard.class.js"></script>
       <script src="./scripts/game.js"></script>
@@ -24,12 +26,91 @@
       <script src="./classes/bubbleAttack.class.js"></script>
       <script src="./classes/poisonAttack.class.js"></script>
       <script src="./scripts/levels/levelOne.js"></script>
-
-      <script src="./script.js"></script>
+      <script src="./script.js" defer></script>
    </head>
-   <body onload="init()">
-      <h1>Sharkie</h1>
 
-      <canvas id="gameCanvas" width="900" height="480"> </canvas>
+   <body class="flexDisplay">
+      <header></header>
+      <main class="flexDisplay">
+         <h1 class="highline">Sharkie</h1>
+         <section id="landing" class="landingSection flexDisplay">
+            <div class="landingContent">
+               <div class="landingContentLeft flexDisplay">
+                  <img id="animationPicture" src="./img/0_landing/landingSharkie.png" alt="" />
+               </div>
+
+               <div class="landingContentRight flexDisplay">
+                  <div class="landingActions flexDisplay">
+                     <button id="startGame">
+                        <img src="./img/6_botones/Start/1.png" alt="" />
+                     </button>
+
+                     <button id="showInstructions" type="button" aria-haspopup="dialog">
+                        <img src="./img/0_landing/howToPlay.png" alt="How to play" />
+                     </button>
+                  </div>
+               </div>
+            </div>
+         </section>
+
+         <section id="game" class="gameSection flexDisplay isHidden">
+            <canvas id="gameCanvas" width="900" height="480"> </canvas>
+         </section>
+
+         <section id="winner" class="landingSection isHidden">
+            <div class="winnerContent">
+               <div id="winnerActions" class="winnerActions isHidden">
+                  <button id="tryAgain">
+                     <img src="img/6_botones/Try again/recurso 16.png" alt="" />
+                  </button>
+
+                  <button id="backToMenu">
+                     <img src="img/6_botones/Try again/backToMenu.png" alt="" />
+                  </button>
+               </div>
+
+               <img id="winnerImage" class="winnerImage" alt="" />
+            </div>
+         </section>
+      </main>
+
+      <footer></footer>
+
+      <dialog id="gameInstructions" class="instructionsDialog" aria-labelledby="instructionsTitle" closedby="any">
+         <div class="instructionsHeader">
+            <h2 id="instructionsTitle">How to Play</h2>
+            <form method="dialog">
+               <button class="instructionsClose" aria-label="Close instructions" autofocus>×</button>
+            </form>
+         </div>
+         <div class="instructionsContent">
+            <section class="instructionsGoal" aria-labelledby="instructionsGoalTitle">
+               <img src="./img/0_landing/landingSharkie.png" alt="" width="1595" height="986" />
+               <h3 id="instructionsGoalTitle">Your Goal</h3>
+               <p>Dodge enemies, collect poison bottles, and defeat the end boss.</p>
+            </section>
+            <section class="instructionsControls" aria-labelledby="instructionsControlsTitle">
+               <h3 id="instructionsControlsTitle">Controls</h3>
+               <dl class="instructionsKeys">
+                  <div>
+                     <dt><img class="instructionsKeyArrows" src="./img/6_botones/Key/arrow keys.png" alt="Arrow keys" /></dt>
+                     <dd>Swim</dd>
+                  </div>
+                  <div>
+                     <dt><img class="instructionsKeySpace" src="./img/6_botones/Key/space bar key.png" alt="Space bar" /></dt>
+                     <dd>Blow a bubble</dd>
+                  </div>
+                  <div>
+                     <dt><img src="./img/6_botones/Key/d key.png" alt="D" /></dt>
+                     <dd>Blow a poison bubble <span>Uses one dose of poison</span></dd>
+                  </div>
+                  <div>
+                     <dt><img src="./img/0_landing/sKey.png" alt="S" /></dt>
+                     <dd>Tail slap</dd>
+                  </div>
+               </dl>
+            </section>
+         </div>
+      </dialog>
    </body>
 </html>

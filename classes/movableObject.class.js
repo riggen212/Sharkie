@@ -125,7 +125,10 @@ class MovableObject extends DrawbleObject {
       const interval = setInterval(() => {
          if (this.y > stopY) {
             this.moveUp();
-         } else this.stopAnimation(interval);
+         } else {
+            this.stopAnimation(interval);
+            if ((this instanceof Character && lose) || (this instanceof Endboss && win)) showEndscreen();
+         }
       }, 20);
    }
 }
