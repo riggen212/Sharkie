@@ -154,7 +154,7 @@ class Character extends MovableObject {
    }
 
    isMoveRightAllowed() {
-      if (this.world.keyboard.RIGHT && this.x + this.speed <= levelOne.levelWidth * 1800 - (this.world.canvas.width - 100)) {
+      if (this.world.keyboard.RIGHT && this.x + this.speed <= this.world.currentLevel.levelWidth * 1800 - (this.world.canvas.width - 100)) {
          this.otherDirection = false;
          this.moveRight();
       }

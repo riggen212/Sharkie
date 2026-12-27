@@ -12,27 +12,6 @@ const SETTINGS = {
    bossTriggerX: 200,
 };
 
-const levelOne = new Level(
-   [
-      //empty Array for Puffer fish
-   ],
-   [
-      //empty Array for JELLY fish
-   ],
-   [
-      //empty Array for BackgroundObjects
-   ],
-   [
-      //empty Array for Statusbar
-   ],
-   [
-      //empty Array for Coins
-   ],
-   [
-      //empty Array for PoisenBottle
-   ],
-   [
-      //empty Array for Boss
-   ],
-   SETTINGS,
-);
+function newGame() {
+   return new Level([], [], [], [], [], [], [], SETTINGS);
+}

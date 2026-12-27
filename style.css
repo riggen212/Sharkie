@@ -132,11 +132,12 @@ canvas {
    background-color: black;
 }
 
-/* Winner screen */
-.winnerContent {
+/* End screen */
+.endScreenContent {
    display: grid;
+   grid-template-columns: minmax(0, 1fr);
 
-   .winnerActions {
+   .endScreenActions {
       z-index: 2;
       grid-area: 1 / 1;
       display: flex;
@@ -156,6 +157,7 @@ canvas {
 
       button {
          width: 300px;
+         min-width: 0;
          height: auto;
       }
       img {
@@ -164,15 +166,31 @@ canvas {
       }
    }
 
-   &::before,
-   .winnerImage {
+   .endScreenImage {
       grid-area: 1 / 1;
       width: 100%;
       height: var(--stage-height);
+      object-fit: cover;
+      border-radius: var(--frame-radius);
    }
+}
 
-   &::before {
+[data-result='lose'] .endScreenImage[src*='/Game Over/'],
+.endScreenImage[src*='/Try again/'] {
+   justify-self: center;
+   width: 72%;
+   object-fit: contain;
+   object-position: center 61.4%;
+}
+
+.endScreenImage[src*='/Try again/'] {
+   width: 43.4%;
+}
+
+[data-result='win'] .endScreenContent {
+   &:has(.endScreenImage[src*='/You win/'])::before {
       content: '';
+      grid-area: 1 / 1;
       background-color: #bf067f;
       mask: url('img/6_botones/Tittles/You win/win4.png') center / cover no-repeat;
       transition:
@@ -180,37 +198,34 @@ canvas {
          opacity var(--winner-title-fade) ease-out;
    }
 
-   .winnerImage {
-      object-fit: cover;
-      border-radius: var(--frame-radius);
-      opacity: 0;
+   .endScreenImage[src*='/You win/'] {
       transition: opacity var(--winner-image-fade) ease-in-out;
 
-      &[src$='/win5.png'] {
-         opacity: 1;
+      &:not([src$='/win5.png']) {
+         opacity: 0;
       }
    }
 
-   &:has(.winnerImage[src$='/win2.png'])::before {
+   &:has(.endScreenImage[src$='/win2.png'])::before {
       background-color: #fcee21;
    }
 
-   &:has(.winnerImage[src$='/win3.png'])::before {
+   &:has(.endScreenImage[src$='/win3.png'])::before {
       background-color: #7fffe0;
    }
 
-   &:has(.winnerImage:is([src$='/win4.png'], [src$='/win5.png']))::before {
+   &:has(.endScreenImage:is([src$='/win4.png'], [src$='/win5.png']))::before {
       background-color: #fff;
    }
 
-   &:has(.winnerImage[src$='/win5.png'])::before {
+   &:has(.endScreenImage[src$='/win5.png'])::before {
       opacity: 0;
       transition-delay: 0ms, var(--winner-title-fade);
    }
 
    @media (prefers-reduced-motion: reduce) {
-      &::before,
-      .winnerImage {
+      &:has(.endScreenImage[src*='/You win/'])::before,
+      .endScreenImage[src*='/You win/'] {
          transition: none;
       }
    }

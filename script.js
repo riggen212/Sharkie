@@ -13,14 +13,32 @@ const WINNER_IMAGES = [
    'img/6_botones/Tittles/You win/win5.png'
 ]
 
-const imageRef = document.getElementById('animationPicture');
+const TRY_AGAIN_IMAGES = [
+   'img/6_botones/Try again/recurso1.png',
+   'img/6_botones/Try again/recurso2.png',
+   'img/6_botones/Try again/recurso3.png',
+   'img/6_botones/Try again/recurso4.png'
+]
+
+const GAME_OVER_IMAGES = [
+   'img/6_botones/Tittles/Game Over/recurso1.png',
+   'img/6_botones/Tittles/Game Over/recurso2.png',
+   'img/6_botones/Tittles/Game Over/recurso3.png',
+   'img/6_botones/Tittles/Game Over/recurso4.png',
+   'img/6_botones/Tittles/Game Over/recurso5.png'
+]
+
+let imageRef = document.getElementById('animationPicture');
 const buttonStartGame = document.getElementById('startGame');
 const buttonShowInstructions = document.getElementById('showInstructions');
 const dialogInstructions = document.getElementById('gameInstructions');
 const landingSection = document.getElementById('landing');
 const gameSection = document.getElementById('game');
+const endScreen = document.getElementById('endScreen');
+const endScreenActions = document.getElementById('endScreenActions');
 const buttonBackToMenu = document.getElementById('backToMenu');
-const winnerScreen = document.getElementById('winner');
+const buttonTryAgain = document.getElementById('tryAgain');
+const buttenContainer = document.getElementById('endScreenActions');
 
 buttonShowInstructions.addEventListener('click', () => {
    dialogInstructions.showModal();
@@ -31,15 +49,42 @@ buttonStartGame.addEventListener('click', () => {
 });
 
 buttonBackToMenu.addEventListener('click', () => {
-   winnerScreen.classList.toggle('isHidden');
+   buttonBackToMenu.disabled = true;
+   endScreen.classList.toggle('isHidden');
    landingSection.classList.toggle('isHidden');
+   endScreenActions.classList.toggle('isHidden');
    imageRef = document.getElementById('animationPicture');
    imageRef.src = './img/0_landing/landingSharkie.png';
+})
+
+buttonTryAgain.addEventListener('click', () => {
+   buttonTryAgain.disabled = true;
+   buttonBackToMenu.disabled = true;
+   playTryAgainAnimation();
 })
 
 function initGame() {
    playStartAnimation();
 }
+
+function playTryAgainAnimation() {
+   const image = document.getElementById('endImage');
+   let index = 0;
+   const interval = setInterval(() => {
+      if (index < TRY_AGAIN_IMAGES.length) {
+         image.src = TRY_AGAIN_IMAGES[index];
+         index++;
+      }
+      if (index >= TRY_AGAIN_IMAGES.length) {
+         clearInterval(interval);
+         endScreen.classList.toggle('isHidden');
+         gameSection.classList.toggle('isHidden');
+         buttenContainer.classList.toggle('isHidden');
+         startGame();
+      }
+   }, 700);
+}
+
 
 function playStartAnimation() {
    let index = 0;
@@ -58,8 +103,14 @@ function playStartAnimation() {
 }
 
 function startGame() {
+   win = false;
+   lose = false;
+   endScreen.dataset.result = '';
    canvas = document.getElementById('gameCanvas');
-   world = new World(canvas, keyboard);
+   const GAME = newGame();
+   world = new World(canvas, keyboard, GAME);
+   buttonTryAgain.disabled = false;
+   buttonBackToMenu.disabled = false;
 }
 
 function stopAllIntervalls(win, lose) {
@@ -103,36 +154,41 @@ function stopAllWorldIntervalls() {
 }
 
 function showEndscreen() {
+   cancelAnimationFrame(world.drawFrameId);
    if (win) showWinnerScreen();
    if (lose) showLoserScreen();
 }
 
 function showWinnerScreen() {
-
    gameSection.classList.toggle('isHidden');
-   winnerScreen.classList.toggle('isHidden');
+   endScreen.classList.toggle('isHidden');
+   endScreen.dataset.result = 'win';
 
-   playWinnerAnimation();
+   playEndAnimation(WINNER_IMAGES);
 }
 
-function playWinnerAnimation() {
-   const imageRef = document.getElementById('winnerImage');
-   const buttenContainer = document.getElementById('winnerActions');
+function showLoserScreen() {
+   gameSection.classList.toggle('isHidden');
+   endScreen.classList.toggle('isHidden');
+   endScreen.dataset.result = 'lose';
+
+   playEndAnimation(GAME_OVER_IMAGES);
+}
+
+function playEndAnimation(imageArray) {
+   const imageRef = document.getElementById('endImage');
    let index = 0;
+   imageRef.src = imageArray[index]
    const interval = setInterval(() => {
-      if (index < WINNER_IMAGES.length) {
-         imageRef.src = WINNER_IMAGES[index];
-         index++;
+      index++;
+      if (index < imageArray.length) {
+         imageRef.src = imageArray[index];  
       }
-      if (index >= WINNER_IMAGES.length) {
+      if (index >= imageArray.length) {
          clearInterval(interval);
          setTimeout(() => {
             buttenContainer.classList.toggle('isHidden');
          }, 300)
       }
-   }, 700);
-}
-
-function showLoserScreen() {
-   
+   }, 500);
 }

@@ -1,6 +1,6 @@
 class World {
    character = new Character();
-   currentLevel = levelOne;
+   currentLevel;
    canvas;
    ctx;
    keyboard;
@@ -11,8 +11,10 @@ class World {
    COLLISION_INTERVAL;
    BOSS_APEARANCE_INTERVAL;
    OUTSIDE_LEVEL_INTERVAL;
+   drawFrameId;
 
-   constructor(canvas, keyboard) {
+   constructor(canvas, keyboard, newGame) {
+      this.currentLevel = newGame;
       this.ctx = canvas.getContext('2d');
       this.canvas = canvas;
       this.keyboard = keyboard;
@@ -150,7 +152,7 @@ class World {
 
    repeatDrawWorld() {
       let self = this;
-      requestAnimationFrame(function () {
+      this.drawFrameId = requestAnimationFrame(function () {
          self.draw();
       });
    }
