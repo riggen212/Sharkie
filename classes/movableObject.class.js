@@ -37,10 +37,10 @@ class MovableObject extends DrawbleObject {
 
    isColliding(e, range) {
       return (
-         (this.x + this.collisionOffsetX) + (this.width - this.collisionOffsetWidth) > (e.x + e.collisionOffsetX) - range &&
-         (this.y + this.collisionOffsetY) + (this.height - this.collisionOffseHeight) > e.y + e.collisionOffsetY &&
-         (this.x + this.collisionOffsetX) < (e.x + e.collisionOffsetX) + (e.width - e.collisionOffsetWidth) &&
-         (this.y + this.collisionOffsetY) < (e.y + e.collisionOffsetY) + (e.height - e.collisionOffseHeight)
+         this.x + this.collisionOffsetX + (this.width - this.collisionOffsetWidth) > e.x + e.collisionOffsetX - range &&
+         this.y + this.collisionOffsetY + (this.height - this.collisionOffseHeight) > e.y + e.collisionOffsetY &&
+         this.x + this.collisionOffsetX < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) &&
+         this.y + this.collisionOffsetY < e.y + e.collisionOffsetY + (e.height - e.collisionOffseHeight)
       );
    }
 
@@ -98,6 +98,10 @@ class MovableObject extends DrawbleObject {
    playHurtAnimation(imageArray) {
       this.resetIdleProperties();
       if (this.hurtImage === 0) this.currentImage = 0;
+      if (this.currentImage === 0 && this instanceof Puffer) {
+         PUFFER_INFLATE_SOUND.currentTime = 0;
+         PUFFER_INFLATE_SOUND.play();
+      }
       this.animateObject(imageArray);
       this.hurtImage++;
       if (this.hurtImage === imageArray.length) {
@@ -108,7 +112,13 @@ class MovableObject extends DrawbleObject {
 
    playDeadAnimation(imageArray, stopY) {
       this.resetIdleProperties();
-      if (this.deadImage === 0) this.currentImage = 0;
+      if (this.deadImage === 0) {
+         this.currentImage = 0;
+         if (this.currentImage === 0) {
+            ENEMY_MOVES_UP_SOUND.currentTime = 0;
+            ENEMY_MOVES_UP_SOUND.play();
+         }
+      }
       this.animateObject(imageArray);
       this.deadImage++;
 

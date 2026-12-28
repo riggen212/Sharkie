@@ -1,5 +1,5 @@
 class Endboss extends MovableObject {
-   x = 500;
+   x = 4800;
    y = 0;
    height = 300;
    width = 300;
@@ -87,9 +87,11 @@ class Endboss extends MovableObject {
             this.playHurtAnimation(this.END_BOSS_HURT_IMAGES);
          } else if (this.attack) {
             this.currentIndex = this.animateObject(this.END_BOSS_ATTACK_IMAGES);
-            if (this.currentIndex == 3 && this.world.character.isColliding(this, 20)){
-               this.world.character.hit(this.damage);
+            if (this.currentIndex === 0 && this.attack){
+               BOSS_ATTACK_SOUND.currentTime = 0;
+               BOSS_ATTACK_SOUND.play();   
             }
+            if (this.currentIndex === 3 && this.world.character.isColliding(this, 20)) this.world.character.hit(this.damage);
             this.attack = false;
          } else if (this.introPassed) {
             this.animateObject(this.END_BOSS_SWIM_IMAGES);

@@ -33,6 +33,7 @@ class World {
             this.bossAvailable = true;
             boss.world = this;
             this.currentLevel.endBoss.push(boss);
+            BOSS_INTRO_SOUND.play();
             clearInterval(this.BOSS_APEARANCE_INTERVAL);
          }
       }, 1000 / 60);
@@ -209,6 +210,10 @@ class World {
       } else if (this.character.isColliding(e, 0)) {
          this.character.hit(this.currentLevel.enemyDamage);
       }
+      if (e instanceof Jelly && this.character.isColliding(e, 0)) {
+         JELLY_STING_SOUND.currentTime = 0;
+         JELLY_STING_SOUND.play();
+      }
    }
 
    isEnemyCollided(bubble, bubbleIndex) {
@@ -225,6 +230,8 @@ class World {
       for (const ENEMY of enemyArray) {
          if (ENEMY.isColliding(bubble, 0) && !ENEMY.isDead()) {
             ENEMY.hit(damage);
+            ENEMY_DAMAGE_SOUND.currentTime = 0;
+            ENEMY_DAMAGE_SOUND.play();
             this.deleteObject(bubbleArray, bubbleIndex);
             bubble.stopAnimation(bubble.MOVEMENT_INTERVAL);
             return true;
@@ -232,9 +239,11 @@ class World {
       }
       return false;
    }
-s
+   s;
    isCoinCollided(coin, coinIndex) {
       if (this.character.isColliding(coin, 0)) {
+         COLLECT_COIN_SOUND.currentTime = 0;
+         COLLECT_COIN_SOUND.play();
          this.character.coins += 1;
          this.deleteObject(this.currentLevel.coins, coinIndex);
       }
@@ -242,6 +251,8 @@ s
 
    isBottlCollided(poisonBottle, bottleIndex) {
       if (this.character.isColliding(poisonBottle, 0)) {
+         COLLECT_POISON_SOUND.currentTime = 0;
+         COLLECT_POISON_SOUND.play();
          this.character.poison += 1;
          this.deleteObject(this.currentLevel.poisonBottle, bottleIndex);
       }

@@ -105,6 +105,7 @@ canvas {
    color: #fff7ec;
    font: clamp(28px, 8cqw, 72px)/1 var(--title-font);
    text-shadow: 0 4px 0 #222460;
+   text-align: center;
 }
 
 .landingActions {
@@ -380,6 +381,23 @@ canvas {
          font-size: 12px;
          font-weight: normal;
       }
+   }
+}
+
+.gameHeader {
+   position: relative;
+   width: var(--stage-width);
+
+   button {
+      position: absolute;
+      top: 0;
+      right: 0;
+
+      width: 80px;
+   }
+   img {
+      width: 60px;
+      height: auto;
    }
 }
 

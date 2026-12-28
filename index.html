@@ -26,13 +26,19 @@
       <script src="./classes/bubbleAttack.class.js"></script>
       <script src="./classes/poisonAttack.class.js"></script>
       <script src="./scripts/levels/levelOne.js"></script>
+      <script src="./scripts/audio.js"></script>
       <script src="./script.js" defer></script>
    </head>
 
    <body class="flexDisplay">
       <header></header>
       <main class="flexDisplay">
-         <h1 class="highline">Sharkie</h1>
+         <div class="gameHeader">
+            <h1 class="highline">Sharkie</h1>
+            <button id="muteMusic" type="button">
+               <img id="buttonMuteImage" src="./img/6_botones/soundOn.png" alt="" />
+            </button>
+         </div>
          <section id="landing" class="landingSection flexDisplay">
             <div class="landingContent">
                <div class="landingContentLeft flexDisplay">

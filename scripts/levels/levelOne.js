@@ -9,7 +9,7 @@ const SETTINGS = {
    jellyFishPerLevelPart: 1,
    coinYPosition: [0, -40, -75, -80, -40, 5],
    poisonBottlePerLevelPair: 2,
-   bossTriggerX: 200,
+   bossTriggerX: 4400,
 };
 
 function newGame() {

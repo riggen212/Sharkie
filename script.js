@@ -3,30 +3,14 @@ let world;
 let keyboard = new Keyboard();
 let win = false;
 let lose = false;
+let muteStatus = localStorage.getItem('mute') === 'true';
 
 const START_IMAGES = ['img/6_botones/Start/1.png', 'img/6_botones/Start/2.png', 'img/6_botones/Start/3.png', 'img/6_botones/Start/4.png'];
-const WINNER_IMAGES = [
-   'img/6_botones/Tittles/You win/win1.png',
-   'img/6_botones/Tittles/You win/win2.png',
-   'img/6_botones/Tittles/You win/win3.png',
-   'img/6_botones/Tittles/You win/win4.png',
-   'img/6_botones/Tittles/You win/win5.png'
-]
+const WINNER_IMAGES = ['img/6_botones/Tittles/You win/win1.png', 'img/6_botones/Tittles/You win/win2.png', 'img/6_botones/Tittles/You win/win3.png', 'img/6_botones/Tittles/You win/win4.png', 'img/6_botones/Tittles/You win/win5.png'];
 
-const TRY_AGAIN_IMAGES = [
-   'img/6_botones/Try again/recurso1.png',
-   'img/6_botones/Try again/recurso2.png',
-   'img/6_botones/Try again/recurso3.png',
-   'img/6_botones/Try again/recurso4.png'
-]
+const TRY_AGAIN_IMAGES = ['img/6_botones/Try again/recurso1.png', 'img/6_botones/Try again/recurso2.png', 'img/6_botones/Try again/recurso3.png', 'img/6_botones/Try again/recurso4.png'];
 
-const GAME_OVER_IMAGES = [
-   'img/6_botones/Tittles/Game Over/recurso1.png',
-   'img/6_botones/Tittles/Game Over/recurso2.png',
-   'img/6_botones/Tittles/Game Over/recurso3.png',
-   'img/6_botones/Tittles/Game Over/recurso4.png',
-   'img/6_botones/Tittles/Game Over/recurso5.png'
-]
+const GAME_OVER_IMAGES = ['img/6_botones/Tittles/Game Over/recurso1.png', 'img/6_botones/Tittles/Game Over/recurso2.png', 'img/6_botones/Tittles/Game Over/recurso3.png', 'img/6_botones/Tittles/Game Over/recurso4.png', 'img/6_botones/Tittles/Game Over/recurso5.png'];
 
 let imageRef = document.getElementById('animationPicture');
 const buttonStartGame = document.getElementById('startGame');
@@ -39,6 +23,8 @@ const endScreenActions = document.getElementById('endScreenActions');
 const buttonBackToMenu = document.getElementById('backToMenu');
 const buttonTryAgain = document.getElementById('tryAgain');
 const buttenContainer = document.getElementById('endScreenActions');
+const buttonMuteMusic = document.getElementById('muteMusic');
+const buttonMuteImage = document.getElementById('buttonMuteImage');
 
 buttonShowInstructions.addEventListener('click', () => {
    dialogInstructions.showModal();
@@ -55,13 +41,18 @@ buttonBackToMenu.addEventListener('click', () => {
    endScreenActions.classList.toggle('isHidden');
    imageRef = document.getElementById('animationPicture');
    imageRef.src = './img/0_landing/landingSharkie.png';
-})
+});
 
 buttonTryAgain.addEventListener('click', () => {
    buttonTryAgain.disabled = true;
    buttonBackToMenu.disabled = true;
    playTryAgainAnimation();
-})
+});
+
+buttonMuteMusic.addEventListener('click', () => {
+   toggleAllSounds();
+   localStorage.setItem('mute', muteStatus);
+});
 
 function initGame() {
    playStartAnimation();
@@ -84,7 +75,6 @@ function playTryAgainAnimation() {
       }
    }, 700);
 }
-
 
 function playStartAnimation() {
    let index = 0;
@@ -164,7 +154,7 @@ function showWinnerScreen() {
    endScreen.classList.toggle('isHidden');
    endScreen.dataset.result = 'win';
 
-   playEndAnimation(WINNER_IMAGES);
+   playEndAnimation(WINNER_IMAGES, VICTORY_SOUND);
 }
 
 function showLoserScreen() {
@@ -172,23 +162,81 @@ function showLoserScreen() {
    endScreen.classList.toggle('isHidden');
    endScreen.dataset.result = 'lose';
 
-   playEndAnimation(GAME_OVER_IMAGES);
+   playEndAnimation(GAME_OVER_IMAGES, GAME_OVER_SOUND);
 }
 
-function playEndAnimation(imageArray) {
+function playEndAnimation(imageArray, sound) {
    const imageRef = document.getElementById('endImage');
    let index = 0;
-   imageRef.src = imageArray[index]
+   imageRef.src = imageArray[index];
+   sound.play();
    const interval = setInterval(() => {
       index++;
       if (index < imageArray.length) {
-         imageRef.src = imageArray[index];  
+         imageRef.src = imageArray[index];
       }
       if (index >= imageArray.length) {
          clearInterval(interval);
          setTimeout(() => {
             buttenContainer.classList.toggle('isHidden');
-         }, 300)
+         }, 300);
       }
    }, 500);
 }
+
+function playBackgroundMusic() {
+      BACKGROUND_SOUND.loop = true;
+      BACKGROUND_SOUND.volume = 0.3;
+      BACKGROUND_SOUND.play().catch((error) => {
+         if (error.name !== 'NotAllowedError') throw error;
+      });
+}
+
+function toggleAllSounds() {
+   muteStatus = !muteStatus;
+   applyMuteStatus();
+}
+
+function toggleBackgroundMusic() {
+   if (muteStatus) {
+      BACKGROUND_SOUND.muted = muteStatus;
+      buttonMuteImage.src = './img/6_botones/soundOff.png';
+   } else {
+      BACKGROUND_SOUND.muted = muteStatus;
+      buttonMuteImage.src = './img/6_botones/soundOn.png';
+   }
+}
+
+function toggleAllCharaterSounds() {
+   BUBBLE_ATTACK_SOUND.muted = muteStatus;
+   POISON_ATTACK_SOUND.muted = muteStatus;
+   SLAP_ATTACK_SOUND.muted = muteStatus;
+   CHARACTER_DAMAGE_SOUND.muted = muteStatus;
+   COLLECT_COIN_SOUND.muted = muteStatus;
+   COLLECT_POISON_SOUND.muted = muteStatus;
+   SNORE_SOUND.muted = muteStatus;
+}
+
+function toggleEnemySounds() {
+   PUFFER_INFLATE_SOUND.muted = muteStatus;
+   JELLY_STING_SOUND.muted = muteStatus;
+   ENEMY_DAMAGE_SOUND.muted = muteStatus;
+   ENEMY_MOVES_UP_SOUND.muted = muteStatus;
+   BOSS_INTRO_SOUND.muted = muteStatus;
+   BOSS_ATTACK_SOUND.muted = muteStatus;
+}
+
+function toggleEndScreenSounds() {
+   GAME_OVER_SOUND.muted = muteStatus;
+   VICTORY_SOUND.muted = muteStatus;
+}
+
+function applyMuteStatus() {
+   toggleBackgroundMusic();
+   toggleAllCharaterSounds();
+   toggleEnemySounds();
+   toggleEndScreenSounds();
+}
+
+applyMuteStatus();
+playBackgroundMusic();

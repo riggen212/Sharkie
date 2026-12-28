@@ -180,7 +180,11 @@ class Character extends MovableObject {
    }
 
    playLongIdleAnimation() {
-      this.animateObject(this.CHARACKTER_LONG_IDLE_IMAGES);
+      let index = this.animateObject(this.CHARACKTER_LONG_IDLE_IMAGES);
+      if (index == 0) {
+         SNORE_SOUND.currentTime = 0;
+         SNORE_SOUND.play();
+      }
    }
 
    resetIdleProperties() {
@@ -191,6 +195,7 @@ class Character extends MovableObject {
    playHurtAnimation() {
       this.resetIdleProperties();
       if (this.hurtImage === 0) this.currentImage = 0;
+      CHARACTER_DAMAGE_SOUND.play();
       this.animateObject(this.CHARACTER_HURT_IMAGES);
       this.hurtImage++;
       if (this.hurtImage === this.CHARACTER_HURT_IMAGES.length) {
@@ -208,6 +213,7 @@ class Character extends MovableObject {
          this.attackImage = 0;
          let bubble = new BubbleAttack(this.x, this.y);
          this.world.bubbleAttack.push(bubble);
+         BUBBLE_ATTACK_SOUND.play();
          this.bubbleAttacking = false;
       }
    }
@@ -221,6 +227,7 @@ class Character extends MovableObject {
          this.attackImage = 0;
          let bubble = new PoisonAttack(this.x, this.y);
          this.world.poisonAttack.push(bubble);
+         POISON_ATTACK_SOUND.play();
          this.poison -= 1;
          this.poisonAttacking = false;
       }
@@ -229,6 +236,7 @@ class Character extends MovableObject {
    playSlapAttackAnimation() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
+      if (this.attackImage === 2) SLAP_ATTACK_SOUND.play();
       this.currentIndex = this.animateObject(this.CHARACTER_SLAP_ATTACK_IMAGES);
       this.attackImage++;
       if (this.attackImage === this.CHARACTER_SLAP_ATTACK_IMAGES.length) {
@@ -250,12 +258,7 @@ class Character extends MovableObject {
    }
 
    isSlapCollided(e) {
-      return (
-         (this.x + 220) + (this.width - 270) > e.x + e.collisionOffsetX &&
-         (this.y + 135) + (this.height - 210) > e.y + e.collisionOffsetY &&
-         this.x + 220 < (e.x + e.collisionOffsetX) + (e.width - e.collisionOffsetWidth) &&
-         this.y + 135 < (e.y + e.collisionOffsetY) + (e.height - e.collisionOffseHeight)
-      );
+      return this.x + 220 + (this.width - 270) > e.x + e.collisionOffsetX && this.y + 135 + (this.height - 210) > e.y + e.collisionOffsetY && this.x + 220 < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) && this.y + 135 < e.y + e.collisionOffsetY + (e.height - e.collisionOffseHeight);
    }
 
    startAttack(e) {
