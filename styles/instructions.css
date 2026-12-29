@@ -1,0 +1,112 @@
+.instructionsContent {
+   display: grid;
+   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+   gap: 20px;
+}
+
+.instructionsGoal {
+   display: grid;
+   align-content: start;
+   gap: 6px;
+   padding: 14px;
+   background: radial-gradient(ellipse at top, #315c85, #202852 75%);
+   border-radius: 14px;
+
+   img {
+      display: block;
+      width: min(100%, 180px);
+      height: auto;
+      margin-inline: auto;
+   }
+
+   p {
+      margin: 0;
+      line-height: 1.45;
+   }
+}
+
+.instructionsKeys {
+   display: grid;
+   gap: 6px;
+   margin: 8px 0 0;
+
+   & > div {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 4px 8px;
+      background-color: #0f163bd1;
+      border-radius: 9px;
+   }
+
+   dt {
+      display: grid;
+      place-items: center;
+   }
+
+   img {
+      display: block;
+      width: 36px;
+      height: auto;
+   }
+
+   .instructionsKeyArrows {
+      width: 60px;
+   }
+
+   .instructionsKeySpace {
+      width: 84px;
+   }
+
+   dd {
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.2;
+
+      span {
+         display: block;
+         margin-top: 3px;
+         color: #ccd4f2;
+         font-size: 12px;
+         font-weight: normal;
+      }
+   }
+}
+
+@media (max-width: 560px) {
+   .instructionsContent {
+      grid-template-columns: 1fr;
+      gap: 14px;
+   }
+
+   .instructionsGoal {
+      grid-template-columns: 68px minmax(0, 1fr);
+      column-gap: 12px;
+
+      img {
+         grid-row: span 2;
+         align-self: center;
+      }
+   }
+}
+
+@media (orientation: landscape) and (max-width: 1024px) and (max-height: 420px) {
+   .instructionsContent {
+      gap: 12px;
+   }
+
+   .instructionsGoal img {
+      width: min(100%, 140px);
+   }
+
+   .instructionsKeys {
+      gap: 4px;
+
+      & > div {
+         min-height: 38px;
+         padding-block: 2px;
+      }
+   }
+}

@@ -1,4 +1,5 @@
 document.addEventListener('keydown', (e) => {
+   if (!world || gameSection.classList.contains('isHidden')) return;
    if (e.code === 'Space') {
       if (e.repeat) return;
       keyboard.SPACE = true;

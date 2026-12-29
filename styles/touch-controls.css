@@ -1,0 +1,111 @@
+.touch-controls {
+   display: none;
+}
+
+@media (orientation: landscape) and (pointer: coarse) and (hover: none) {
+   #game {
+      position: relative;
+   }
+
+   .touch-controls {
+      position: absolute;
+      inset-inline: var(--mobile-stage-inset);
+      bottom: var(--mobile-stage-inset);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      color: #fff7ec;
+      pointer-events: none;
+   }
+
+   .touch-joystick,
+   .touch-action {
+      pointer-events: auto;
+   }
+
+   .touch-joystick {
+      position: relative;
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      width: clamp(72px, 26dvh, 96px);
+      aspect-ratio: 1;
+      border: var(--frame-line);
+      border-radius: 50%;
+      background: #10193db8;
+      touch-action: none;
+   }
+
+   .touch-joystick::before {
+      position: absolute;
+      inset: 9px;
+      content: '';
+      background:
+         linear-gradient(#86e9df 0 0) center top / 2px 6px,
+         linear-gradient(#86e9df 0 0) center bottom / 2px 6px,
+         linear-gradient(#86e9df 0 0) left center / 6px 2px,
+         linear-gradient(#86e9df 0 0) right center / 6px 2px;
+      background-repeat: no-repeat;
+      pointer-events: none;
+   }
+
+   .touch-joystick-knob {
+      box-sizing: border-box;
+      width: 44%;
+      aspect-ratio: 1;
+      border: 2px solid #d5fff9;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #b4fff3, #48baaf);
+      box-shadow: 0 3px 8px #080b28b3;
+      pointer-events: none;
+      transform: translate(var(--knob-x, 0px), var(--knob-y, 0px));
+   }
+
+   .touch-actions {
+      display: flex;
+      gap: clamp(4px, 1.5vw, 10px);
+   }
+
+   .touch-action {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      width: 48px;
+      height: auto;
+      padding: 0;
+      color: inherit;
+      font: 600 11px/1.2 system-ui, sans-serif;
+      text-shadow: 0 1px 3px #080b28, 0 0 4px #080b28;
+   }
+
+   .touch-action:hover {
+      transform: none;
+   }
+
+   .touch-action-icon {
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      width: 44px;
+      height: 44px;
+      border: var(--frame-line);
+      border-radius: 50%;
+      background: #251754e6;
+      box-shadow: 0 2px 6px #080b28b3;
+   }
+
+   .touch-action-icon img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+   }
+
+   .touch-fin-icon {
+      width: 25px;
+      height: 25px;
+      background: #86e9df;
+      clip-path: polygon(0 39%, 20% 39%, 47% 25%, 91% 6%, 100% 9%, 92% 38%, 72% 51%, 92% 64%, 100% 91%, 91% 94%, 47% 76%, 20% 61%, 0 61%);
+   }
+}
+

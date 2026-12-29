@@ -31,10 +31,15 @@ buttonShowInstructions.addEventListener('click', () => {
 });
 
 buttonStartGame.addEventListener('click', () => {
+   if (BACKGROUND_SOUND.paused === true) playBackgroundMusic();
+   buttonStartGame.disabled = true;
+   buttonShowInstructions.disabled = true;
    playStartAnimation();
 });
 
 buttonBackToMenu.addEventListener('click', () => {
+   buttonStartGame.disabled = false;
+   buttonShowInstructions.disabled = false;
    buttonBackToMenu.disabled = true;
    endScreen.classList.toggle('isHidden');
    landingSection.classList.toggle('isHidden');
@@ -51,6 +56,7 @@ buttonTryAgain.addEventListener('click', () => {
 
 buttonMuteMusic.addEventListener('click', () => {
    toggleAllSounds();
+   if (BACKGROUND_SOUND.paused === true) playBackgroundMusic();
    localStorage.setItem('mute', muteStatus);
 });
 

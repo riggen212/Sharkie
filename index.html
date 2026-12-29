@@ -7,6 +7,14 @@
 
       <link rel="icon" type="image/svg+xml" sizes="any" href="./img/0_landing/favicon.svg" />
       <link rel="stylesheet" href="style.css" />
+      <link rel="stylesheet" href="styles/stage.css" />
+      <link rel="stylesheet" href="styles/landing.css" />
+      <link rel="stylesheet" href="styles/end-screen.css" />
+      <link rel="stylesheet" href="styles/dialog.css" />
+      <link rel="stylesheet" href="styles/instructions.css" />
+      <link rel="stylesheet" href="styles/touch-controls.css" />
+      <link rel="stylesheet" href="styles/orientation.css" />
+      <link rel="stylesheet" href="styles/legal.css" />
       <link rel="preload" as="image" href="./img/6_botones/Tittles/You win/win5.png" />
 
       <script src="./classes/keyboard.class.js"></script>
@@ -28,6 +36,8 @@
       <script src="./scripts/levels/levelOne.js"></script>
       <script src="./scripts/audio.js"></script>
       <script src="./script.js" defer></script>
+      <script src="./scripts/touchControls.js" defer></script>
+      <script src="./scripts/legal-notices.js" defer></script>
    </head>
 
    <body class="flexDisplay">
@@ -35,10 +45,15 @@
       <main class="flexDisplay">
          <div class="gameHeader">
             <h1 class="highline">Sharkie</h1>
-            <button id="muteMusic" type="button">
-               <img id="buttonMuteImage" src="./img/6_botones/soundOn.png" alt="" />
-            </button>
+
+            <div class="game-header-actions">
+               <button class="imprint-shortcut" type="button" data-legal-dialog="imprintDialog" aria-controls="imprintDialog" aria-haspopup="dialog">Imprint</button>
+               <button id="muteMusic" type="button">
+                  <img id="buttonMuteImage" src="./img/6_botones/soundOn.png" alt="" />
+               </button>
+            </div>
          </div>
+
          <section id="landing" class="landingSection flexDisplay">
             <div class="landingContent">
                <div class="landingContentLeft flexDisplay">
@@ -61,6 +76,34 @@
 
          <section id="game" class="gameSection flexDisplay isHidden">
             <canvas id="gameCanvas" width="900" height="480"> </canvas>
+            <div class="touch-controls">
+               <div id="touchJoystick" class="touch-joystick" aria-hidden="true">
+                  <span class="touch-joystick-knob"></span>
+               </div>
+
+               <div class="touch-actions" role="group" aria-label="Touch attacks">
+                  <button id="touchBubble" class="touch-action" type="button" aria-label="Blow a bubble">
+                     <span class="touch-action-icon" aria-hidden="true">
+                        <img src="./img/1_sharkie/4_attack/bubble_trap/bubble.png" alt="" />
+                     </span>
+                     <span>Bubble</span>
+                  </button>
+
+                  <button id="touchPoison" class="touch-action" type="button" aria-label="Blow a poison bubble">
+                     <span class="touch-action-icon" aria-hidden="true">
+                        <img src="./img/1_sharkie/4_attack/bubble_trap/poisonedBubble.png" alt="" />
+                     </span>
+                     <span>Poison</span>
+                  </button>
+
+                  <button id="touchSlap" class="touch-action" type="button" aria-label="Tail slap">
+                     <span class="touch-action-icon" aria-hidden="true">
+                        <span class="touch-fin-icon"></span>
+                     </span>
+                     <span>Slap</span>
+                  </button>
+               </div>
+            </div>
          </section>
 
          <section id="endScreen" class="landingSection isHidden" data-result="">
@@ -74,27 +117,41 @@
                      <img src="img/6_botones/Try again/backToMenu.png" alt="" />
                   </button>
                </div>
-
                <img id="endImage" class="endScreenImage" alt="" />
             </div>
          </section>
       </main>
 
-      <footer></footer>
+      <div class="rotate-hint">
+         <section class="rotate-hint-panel dialog-panel" aria-labelledby="rotateHintTitle">
+            <h2 id="rotateHintTitle">Rotate your device to landscape to play.</h2>
+            <button class="imprint-shortcut" type="button" data-legal-dialog="imprintDialog" aria-controls="imprintDialog" aria-haspopup="dialog">Imprint</button>
+         </section>
+      </div>
 
-      <dialog id="gameInstructions" class="instructionsDialog" aria-labelledby="instructionsTitle" closedby="any">
-         <div class="instructionsHeader">
+      <footer class="legal-footer">
+         <div class="legal-footer-actions" role="group" aria-label="Legal information">
+            <button type="button" data-legal-dialog="imprintDialog" aria-controls="imprintDialog" aria-haspopup="dialog">Imprint</button>
+            <button type="button" data-legal-dialog="legalDialog" aria-controls="legalDialog" aria-haspopup="dialog">Legal information</button>
+         </div>
+      </footer>
+
+      <dialog id="gameInstructions" class="page-dialog dialog-panel" aria-labelledby="instructionsTitle" closedby="any">
+         <div class="page-dialog-header">
             <h2 id="instructionsTitle">How to Play</h2>
+
             <form method="dialog">
-               <button class="instructionsClose" aria-label="Close instructions" autofocus>×</button>
+               <button class="page-dialog-close" aria-label="Close instructions" autofocus></button>
             </form>
          </div>
+
          <div class="instructionsContent">
             <section class="instructionsGoal" aria-labelledby="instructionsGoalTitle">
                <img src="./img/0_landing/landingSharkie.png" alt="" width="1595" height="986" />
                <h3 id="instructionsGoalTitle">Your Goal</h3>
                <p>Dodge enemies, collect poison bottles, and defeat the end boss.</p>
             </section>
+
             <section class="instructionsControls" aria-labelledby="instructionsControlsTitle">
                <h3 id="instructionsControlsTitle">Controls</h3>
                <dl class="instructionsKeys">
@@ -102,19 +159,80 @@
                      <dt><img class="instructionsKeyArrows" src="./img/6_botones/Key/arrow keys.png" alt="Arrow keys" /></dt>
                      <dd>Swim</dd>
                   </div>
+
                   <div>
                      <dt><img class="instructionsKeySpace" src="./img/6_botones/Key/space bar key.png" alt="Space bar" /></dt>
                      <dd>Blow a bubble</dd>
                   </div>
+
                   <div>
                      <dt><img src="./img/6_botones/Key/d key.png" alt="D" /></dt>
                      <dd>Blow a poison bubble <span>Uses one dose of poison</span></dd>
                   </div>
+
                   <div>
                      <dt><img src="./img/0_landing/sKey.png" alt="S" /></dt>
                      <dd>Tail slap</dd>
                   </div>
                </dl>
+            </section>
+         </div>
+      </dialog>
+
+      <dialog id="imprintDialog" class="page-dialog dialog-panel legal-dialog" aria-labelledby="imprintTitle" closedby="any">
+         <div class="page-dialog-header">
+            <h2 id="imprintTitle">Imprint</h2>
+            <form method="dialog">
+               <button class="page-dialog-close" aria-label="Close imprint" autofocus></button>
+            </form>
+         </div>
+
+         <div class="legal-content">
+            <section>
+               <h3>Project contact</h3>
+               <p>Sharkie is a student project.</p>
+               <address>
+                  Sebastian Stock<br />
+                  Alte Dorfstraße 18<br />
+                  37318 Uder<br />
+                  Email: <a href="mailto:basti212@gmx.de">basti212@gmx.de</a>
+               </address>
+            </section>
+         </div>
+      </dialog>
+
+      <dialog id="legalDialog" class="page-dialog dialog-panel legal-dialog" aria-labelledby="legalTitle" closedby="any">
+         <div class="page-dialog-header">
+            <h2 id="legalTitle">Legal information</h2>
+            <form method="dialog">
+               <button class="page-dialog-close" aria-label="Close legal information" autofocus></button>
+            </form>
+         </div>
+
+         <div class="legal-content">
+            <section>
+               <h3>Playing Sharkie</h3>
+               <p>You can play Sharkie for free in your browser. You do not need an account.</p>
+            </section>
+            <section>
+               <h3>Who is responsible</h3>
+               <p>The person named in the Imprint is responsible for how this website handles personal data. Use the email address there if you have a privacy question.</p>
+            </section>
+            <section>
+               <h3>Sound settings</h3>
+               <p>When you change the sound setting, Sharkie saves your choice in your browser's local storage under the name “mute”. It uses that setting the next time you play. You can remove it by clearing this site's data in your browser.</p>
+            </section>
+            <section>
+               <h3>Contact by email</h3>
+               <p>If you email the address in the Imprint, your email address and the information in your message are used to handle your request. You decide what other details to include.</p>
+            </section>
+            <section>
+               <h3>Your privacy rights</h3>
+               <p>Under the GDPR, you can ask for access to your personal data and ask for it to be corrected, deleted or restricted. Where those rights apply, you can also object to how it is used or ask for a copy you can move to another service. You can complain to a data protection authority.</p>
+            </section>
+            <section>
+               <h3>Font, art and sounds</h3>
+               <p>The Luckiest Guy font uses the Apache 2.0 License. Playing the game does not give you permission to reuse its art or sounds.</p>
             </section>
          </div>
       </dialog>
