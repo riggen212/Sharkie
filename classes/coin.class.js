@@ -13,6 +13,11 @@ class Coin extends DrawableObject {
       'img/4_marcadores/1_coins/4.png',
    ];
 
+   /**
+    * Loads and positions a collectible coin.
+    * @param {number} x - Horizontal position in the level, in pixels.
+    * @param {number} y - Vertical position in the level, in pixels.
+    */
    constructor(x, y) {
       super().loadImage('img/4_marcadores/1_coins/1.png');
       this.x = x;

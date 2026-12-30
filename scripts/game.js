@@ -1,3 +1,4 @@
+// Handles movement and attack keys while the game screen is open.
 document.addEventListener('keydown', (e) => {
    if (!world || gameSection.classList.contains('isHidden')) return;
    handleMovementKeyDown(e);
@@ -5,6 +6,7 @@ document.addEventListener('keydown', (e) => {
    handleSlapAttackKeyDown(e);
 });
 
+// Clears the matching key state when the player releases a key.
 document.addEventListener('keyup', (e) => {
    if (e.code === 'Space') keyboard.SPACE = false;
    if (e.code === 'ArrowLeft') keyboard.LEFT = false;
@@ -15,6 +17,10 @@ document.addEventListener('keyup', (e) => {
    if (e.code === 'KeyS') keyboard.S = false;
 });
 
+/**
+ * Marks the pressed arrow key as held down so Sharkie can swim.
+ * @param {KeyboardEvent} e - The keydown event.
+ */
 function handleMovementKeyDown(e) {
    if (e.code === 'ArrowLeft') keyboard.LEFT = true;
    if (e.code === 'ArrowRight') keyboard.RIGHT = true;
@@ -22,6 +28,10 @@ function handleMovementKeyDown(e) {
    if (e.code === 'ArrowDown') keyboard.DOWN = true; 
 }
 
+/**
+ * Starts a regular bubble attack with Space or a poison bubble attack with D if Sharkie has poison. Ignores repeated key presses.
+ * @param {KeyboardEvent} e - The keydown event.
+ */
 function handleBubbleAttackKeyDown(e) {
    if (e.code === 'KeyD') {
       if (e.repeat) return;
@@ -35,6 +45,10 @@ function handleBubbleAttackKeyDown(e) {
    }
 }
 
+/**
+ * Starts a tail slap when the player presses S. Ignores repeated key presses.
+ * @param {KeyboardEvent} e - The keydown event.
+ */
 function handleSlapAttackKeyDown(e) {
    if (e.code === 'KeyS') {
       if (e.repeat) return;

@@ -100,6 +100,7 @@ class Character extends MovableObject {
    poisonAttacking = false;
    slapAttacking = false;
 
+   /** Loads Sharkie's images and starts the character timers. */
    constructor() {
       super().loadImage('img/1_sharkie/1_idle/1.png');
       this.loadImages(this.CHARACTER_IDLE_IMAGES);
@@ -113,18 +114,21 @@ class Character extends MovableObject {
       this.animate();
    }
 
+   /** Starts Sharkie's movement, animation, and idle timers. */
    animate() {
       this.startMovementTimer();
       this.startAnimationTimer();
       this.startIdleTimer();
    }
 
+   /** Starts the timer that updates Sharkie's animation. */
    startAnimationTimer() {
       this.animationIntervalId = setInterval(() => {
          this.handleAnimation();
       }, 120);
    }
 
+   /** Chooses Sharkie's animation based on the current state. */
    handleAnimation() {
       if (this.isDead()) {
          this.handleDeadAnimation();
@@ -137,17 +141,25 @@ class Character extends MovableObject {
       } else this.handleIdleAnimation();
    }
 
+   /** Advances Sharkie's death animation, marks the game as lost, and stops gameplay timers. */
    handleDeadAnimation() {
       this.playDeadAnimation(this.CHARACTER_DEAD_IMAGES, this.stopY);
       lose = true;
       stopAllIntervals(win, lose);
    }
 
+   /** Resets idle tracking and advances the swimming animation. */
    handleSwimAnimation() {
       this.resetIdleProperties();
       this.animateObject(this.CHARACTER_SWIM_IMAGES);
    }
 
+   /**
+    * Advances the active attack and checks for hits at the slap's impact frame.
+    * @param {boolean} bubbleAttack - Whether a regular bubble attack is active.
+    * @param {boolean} poisonAttack - Whether a poison bubble attack is active.
+    * @param {boolean} slapAttack - Whether a tail slap is active.
+    */
    handleAttackAnimation(bubbleAttack, poisonAttack, slapAttack) {
       if (bubbleAttack) {
          this.handleBubbleAttack();
@@ -159,6 +171,7 @@ class Character extends MovableObject {
       }
    }
 
+   /** Chooses between the short idle animation and the sleep animation. */
    handleIdleAnimation() {
       if (this.idleTime == 5) {
          this.playLongIdleAnimation();
@@ -167,11 +180,13 @@ class Character extends MovableObject {
       }
    }
 
+   /** Advances the short idle animation and marks Sharkie as idle. */
    playLowIdleAnimation() {
       this.animateObject(this.CHARACTER_IDLE_IMAGES);
       this.isIdle = true;
    }
 
+   /** Starts the timer that moves Sharkie while alive. */
    startMovementTimer() {
       this.movementIntervalId = setInterval(() => {
          if (!this.isDead()) {
@@ -181,12 +196,14 @@ class Character extends MovableObject {
       }, 1000 / 60);
    }
 
+   /** Counts how long Sharkie has been idle, up to five seconds. */
    startIdleTimer() {
       this.idleIntervalId = setInterval(() => {
          if (this.isIdle && this.idleTime < 5) this.idleTime++;
       }, 1000);
    }
 
+   /** Moves Sharkie horizontally and adjusts the facing direction and camera. */
    handleHorizontalMovement() {
       if (this.isMoveRightAllowed()) {
          this.otherDirection = false;
@@ -200,26 +217,44 @@ class Character extends MovableObject {
       }
    }
 
+   /** Moves Sharkie up or down when the corresponding move is allowed. */
    handleVerticalMovement() {
       if (this.isMoveUpAllowed()) this.moveUp();
       if (this.isMoveDownAllowed()) this.moveDown();
    }
 
+   /**
+    * Checks the right key and the level's right boundary.
+    * @returns {boolean} True when Sharkie can move right.
+    */
    isMoveRightAllowed() {
       return this.world.keyboard.RIGHT && this.x + this.speed <= this.world.currentLevel.levelWidth * 1800 - (this.world.canvas.width - 100);
    }
+   /**
+    * Checks the left key and the level's left boundary.
+    * @returns {boolean} True when Sharkie can move left.
+    */
    isMoveLeftAllowed() {
       return this.world.keyboard.LEFT && this.x - this.speed >= 100;
    }
 
+   /**
+    * Checks the up key and the upper movement boundary.
+    * @returns {boolean} True when Sharkie can move up.
+    */
    isMoveUpAllowed() {
       return this.world.keyboard.UP && this.y + this.speed >= 0 - 130;
    }
 
+   /**
+    * Checks the down key and the lower movement boundary.
+    * @returns {boolean} True when Sharkie can move down.
+    */
    isMoveDownAllowed() {
       return this.world.keyboard.DOWN && this.y + this.speed <= this.world.canvas.height - this.height + 60;
    }
 
+   /** Advances the sleep animation and plays a snore at the start of each loop. */
    playLongIdleAnimation() {
       let index = this.animateObject(this.CHARACTER_LONG_IDLE_IMAGES);
       if (index == 0) {
@@ -228,11 +263,13 @@ class Character extends MovableObject {
       }
    }
 
+   /** Clears Sharkie's idle flag and resets the idle timer count. */
    resetIdleProperties() {
       this.idleTime = 0;
       this.isIdle = false;
    }
 
+   /** Advances Sharkie's hurt animation and plays the damage sound. */
    playHurtAnimation() {
       this.resetIdleProperties();
       if (this.hurtImage === 0) this.currentImage = 0;
@@ -245,6 +282,7 @@ class Character extends MovableObject {
       }
    }
 
+   /** Advances the attack animation and releases a regular bubble at the end. */
    handleBubbleAttack() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
@@ -259,6 +297,7 @@ class Character extends MovableObject {
       }
    }
 
+   /** Advances the attack animation, releases a poison bubble, and uses one dose of poison. */
    handlePoisonAttack() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
@@ -274,6 +313,7 @@ class Character extends MovableObject {
       }
    }
 
+   /** Advances the tail slap animation and plays the slap sound on the third frame. */
    handleSlapAttackAnimation() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
@@ -286,6 +326,7 @@ class Character extends MovableObject {
       }
    }
 
+   /** Damages living enemies within reach of Sharkie's tail slap. */
    checkSlapHits() {
       for (const puffer of this.world.currentLevel.pufferFish) {
          if (this.isSlapCollided(puffer) && !puffer.isDead()) puffer.hit(this.world.currentLevel.slapDamage);
@@ -298,16 +339,29 @@ class Character extends MovableObject {
       }
    }
 
+   /**
+    * Checks whether Sharkie's tail slap overlaps an enemy's collision area.
+    * @param {MovableObject} e - The enemy to check.
+    * @returns {boolean} True when the tail slap overlaps the enemy.
+    */
    isSlapCollided(e) {
       return this.x + 220 + (this.width - 270) > e.x + e.collisionOffsetX && this.y + 135 + (this.height - 210) > e.y + e.collisionOffsetY && this.x + 220 < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) && this.y + 135 < e.y + e.collisionOffsetY + (e.height - e.collisionOffsetHeight);
    }
 
+   /**
+    * Marks the attack selected by the key press as active.
+    * @param {KeyboardEvent} e - The key press that selects an attack.
+    */
    startAttack(e) {
       if (e.code === 'Space') this.bubbleAttacking = true;
       if (e.code === 'KeyD') this.poisonAttacking = true;
       if (e.code === 'KeyS') this.slapAttacking = true;
    }
 
+   /**
+    * Checks whether any movement input is held down.
+    * @returns {boolean} True when at least one movement input is active.
+    */
    isSwimming() {
       return this.world.keyboard.RIGHT || this.world.keyboard.LEFT || this.world.keyboard.UP || this.world.keyboard.DOWN;
    }

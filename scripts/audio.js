@@ -1,3 +1,7 @@
+/**
+ * @file Creates the audio objects for background music and game sound effects.
+ */
+
 const BACKGROUND_SOUND = new Audio('audio/backgroundSound.wav');
 const GAME_OVER_SOUND = new Audio('audio/gameOverSound.wav');
 const VICTORY_SOUND = new Audio('audio/victorySound.wav');

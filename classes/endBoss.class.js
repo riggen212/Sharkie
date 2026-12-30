@@ -53,6 +53,10 @@ class EndBoss extends MovableObject {
 
    END_BOSS_ATTACK_IMAGES = ['img/2_enemy/3_final_enemy/Attack/1.png', 'img/2_enemy/3_final_enemy/Attack/2.png', 'img/2_enemy/3_final_enemy/Attack/3.png', 'img/2_enemy/3_final_enemy/Attack/4.png', 'img/2_enemy/3_final_enemy/Attack/5.png', 'img/2_enemy/3_final_enemy/Attack/6.png'];
 
+   /**
+    * Loads the boss animations and starts the boss animation timer.
+    * @param {number} damage - The damage dealt by a successful boss attack.
+    */
    constructor(damage) {
       super().loadImage('img/2_enemy/3_final_enemy/1.Introduce/1.png');
       this.damage = damage;
@@ -64,12 +68,14 @@ class EndBoss extends MovableObject {
       this.animate();
    }
 
+   /** Starts the boss animation timer. */
    animate() {
       this.animationIntervalId = setInterval(() => {
          this.handleAnimation();
       }, 160);
    }
 
+   /** Chooses the boss animation for the current state. */
    handleAnimation() {
       if (!this.displayed && !this.introPassed) {
          this.playIntro();
@@ -84,6 +90,7 @@ class EndBoss extends MovableObject {
       }
    }
 
+   /** Plays the boss entrance once and marks the introduction as complete. */
    playIntro() {
       this.displayed = true;
       let counter = 0;
@@ -97,12 +104,14 @@ class EndBoss extends MovableObject {
       }, 160);
    }
 
+   /** Advances the boss death animation, marks the game as won, and stops gameplay timers. */
    handleDeadAnimation() {
       this.playDeadAnimation(this.END_BOSS_DEAD_IMAGES, this.stopY);
       win = true;
       stopAllIntervals(win, lose);
    }
 
+   /** Advances the boss attack, plays its sound, and damages Sharkie if the hit frame connects. */
    playAttackAnimation() {
       this.currentIndex = this.animateObject(this.END_BOSS_ATTACK_IMAGES);
       if (this.currentIndex === 0 && this.attack) {
@@ -113,6 +122,7 @@ class EndBoss extends MovableObject {
       this.attack = false;
    }
 
+   /** Advances the boss swimming animation. */
    playSwimAnimation() {
       this.animateObject(this.END_BOSS_SWIM_IMAGES);
    }

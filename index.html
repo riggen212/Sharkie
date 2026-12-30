@@ -37,7 +37,6 @@
       <script src="./scripts/audio.js"></script>
       <script src="./script.js" defer></script>
       <script src="./scripts/touchControls.js" defer></script>
-      <script src="./scripts/legal-notices.js" defer></script>
    </head>
 
    <body class="flexDisplay">
@@ -47,7 +46,7 @@
             <h1 class="highline">Sharkie</h1>
 
             <div class="game-header-actions">
-               <button class="imprint-shortcut" type="button" data-legal-dialog="imprintDialog" aria-controls="imprintDialog" aria-haspopup="dialog">Imprint</button>
+               <a class="imprintShortcut" href="./legal.html#imprint">Imprint</a>
                <button id="muteMusic" type="button">
                   <img id="buttonMuteImage" src="./img/6_botones/soundOn.png" alt="" />
                </button>
@@ -122,21 +121,21 @@
          </section>
       </main>
 
-      <div class="rotate-hint">
-         <section class="rotate-hint-panel dialog-panel" aria-labelledby="rotateHintTitle">
-            <h2 id="rotateHintTitle">Rotate your device to landscape to play.</h2>
-            <button class="imprint-shortcut" type="button" data-legal-dialog="imprintDialog" aria-controls="imprintDialog" aria-haspopup="dialog">Imprint</button>
+      <div class="rotateHint">
+         <section class="rotateHintPanel dialogPanel" aria-labelledby="rotateHintTitle">
+            <h2 id="rotateHintTitle">Switch to landscape to play.</h2>
+            <a class="imprintShortcut" href="./legal.html#imprint">Imprint</a>
          </section>
       </div>
 
-      <footer class="legal-footer">
-         <div class="legal-footer-actions" role="group" aria-label="Legal information">
-            <button type="button" data-legal-dialog="imprintDialog" aria-controls="imprintDialog" aria-haspopup="dialog">Imprint</button>
-            <button type="button" data-legal-dialog="legalDialog" aria-controls="legalDialog" aria-haspopup="dialog">Legal information</button>
-         </div>
+      <footer class="legalFooter">
+         <nav class="legalFooterActions" aria-label="Legal information">
+            <a href="./legal.html#imprint">Imprint</a>
+            <a href="./legal.html#legalInformation">Legal information</a>
+         </nav>
       </footer>
 
-      <dialog id="gameInstructions" class="page-dialog dialog-panel" aria-labelledby="instructionsTitle" closedby="any">
+      <dialog id="gameInstructions" class="page-dialog dialogPanel" aria-labelledby="instructionsTitle" closedby="any">
          <div class="page-dialog-header">
             <h2 id="instructionsTitle">How to Play</h2>
 
@@ -175,64 +174,6 @@
                      <dd>Tail slap</dd>
                   </div>
                </dl>
-            </section>
-         </div>
-      </dialog>
-
-      <dialog id="imprintDialog" class="page-dialog dialog-panel legal-dialog" aria-labelledby="imprintTitle" closedby="any">
-         <div class="page-dialog-header">
-            <h2 id="imprintTitle">Imprint</h2>
-            <form method="dialog">
-               <button class="page-dialog-close" aria-label="Close imprint" autofocus></button>
-            </form>
-         </div>
-
-         <div class="legal-content">
-            <section>
-               <h3>Project contact</h3>
-               <p>Sharkie is a student project.</p>
-               <address>
-                  Sebastian Stock<br />
-                  Alte Dorfstraße 18<br />
-                  37318 Uder<br />
-                  Email: <a href="mailto:basti212@gmx.de">basti212@gmx.de</a>
-               </address>
-            </section>
-         </div>
-      </dialog>
-
-      <dialog id="legalDialog" class="page-dialog dialog-panel legal-dialog" aria-labelledby="legalTitle" closedby="any">
-         <div class="page-dialog-header">
-            <h2 id="legalTitle">Legal information</h2>
-            <form method="dialog">
-               <button class="page-dialog-close" aria-label="Close legal information" autofocus></button>
-            </form>
-         </div>
-
-         <div class="legal-content">
-            <section>
-               <h3>Playing Sharkie</h3>
-               <p>You can play Sharkie for free in your browser. You do not need an account.</p>
-            </section>
-            <section>
-               <h3>Who is responsible</h3>
-               <p>The person named in the Imprint is responsible for how this website handles personal data. Use the email address there if you have a privacy question.</p>
-            </section>
-            <section>
-               <h3>Sound settings</h3>
-               <p>When you change the sound setting, Sharkie saves your choice in your browser's local storage under the name “mute”. It uses that setting the next time you play. You can remove it by clearing this site's data in your browser.</p>
-            </section>
-            <section>
-               <h3>Contact by email</h3>
-               <p>If you email the address in the Imprint, your email address and the information in your message are used to handle your request. You decide what other details to include.</p>
-            </section>
-            <section>
-               <h3>Your privacy rights</h3>
-               <p>Under the GDPR, you can ask for access to your personal data and ask for it to be corrected, deleted or restricted. Where those rights apply, you can also object to how it is used or ask for a copy you can move to another service. You can complain to a data protection authority.</p>
-            </section>
-            <section>
-               <h3>Font, art and sounds</h3>
-               <p>The Luckiest Guy font uses the Apache 2.0 License. Playing the game does not give you permission to reuse its art or sounds.</p>
             </section>
          </div>
       </dialog>

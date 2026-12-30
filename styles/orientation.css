@@ -1,8 +1,8 @@
-.rotate-hint {
+.rotateHint {
    display: none;
 }
 
-@media (orientation: portrait) and (pointer: coarse) and (hover: none) {
+@media (orientation: portrait) {
    main {
       visibility: hidden;
    }
@@ -11,7 +11,7 @@
       display: none;
    }
 
-   .rotate-hint {
+   .rotateHint {
       position: fixed;
       inset: 0;
       z-index: 10;
@@ -21,14 +21,14 @@
       background-color: var(--dialog-backdrop);
    }
 
-   .rotate-hint-panel {
+   .rotateHintPanel {
       box-sizing: border-box;
       width: min(100%, 360px);
       padding: clamp(20px, 7vw, 30px);
       text-align: center;
    }
 
-   .rotate-hint-panel h2 {
+   .rotateHintPanel h2 {
       margin: 0;
       color: #fff;
       font: clamp(24px, 7vw, 36px)/1.15 var(--title-font);

@@ -10,6 +10,11 @@ class PoisonBottle extends MovableObject {
     'img/4_marcadores/posión/dark - right.png'
    ];
 
+   /**
+    * Loads and positions a collectible poison bottle.
+    * @param {number} x - Horizontal position in the level, in pixels.
+    * @param {number} y - Vertical position in the level, in pixels.
+    */
    constructor(x, y) {
       super().loadImage('img/4_marcadores/posión/dark - right.png');
       this.x = x;

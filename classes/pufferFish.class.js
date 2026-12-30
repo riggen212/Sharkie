@@ -18,6 +18,11 @@ class Puffer extends MovableObject {
 
    DEAD_IMAGES = ['img/2_enemy/1_puffer_fish/4_die/1.dead 1.png', 'img/2_enemy/1_puffer_fish/4_die/1.dead 2.png', 'img/2_enemy/1_puffer_fish/4_die/1.dead 3.png'];
 
+   /**
+    * Loads pufferfish images and starts movement from a randomised position.
+    * @param {number} x - Base horizontal position in pixels.
+    * @param {number} y - Base vertical position in pixels.
+    */
    constructor(x, y) {
       super().loadImage('img/2_enemy/1_puffer_fish/1_swim/1.swim1.png');
       this.loadImages(this.PUFFER_IMAGES);
@@ -31,17 +36,20 @@ class Puffer extends MovableObject {
       this.animate();
    }
 
+   /** Starts the pufferfish movement and animation timers. */
    animate() {
       this.startMovementTimer();
       this.startAnimationTimer();
    }
 
+   /** Starts the timer that moves the pufferfish left. */
    startMovementTimer() {
       this.movementIntervalId = setInterval(() => {
          this.moveLeft();
       }, 1000 / 60);
    }
 
+   /** Starts the timer that chooses an animation based on the pufferfish's state. */
    startAnimationTimer() {
       this.animationIntervalId = setInterval(() => {
          if (this.isDead()) {
@@ -55,15 +63,18 @@ class Puffer extends MovableObject {
       }, 160);
    }
 
+   /** Advances the hurt animation and marks the pufferfish as puffed up. */
    handleHurtAnimation() {
       this.playHurtAnimation(this.PUFFER_HURT_IMAGES);
       this.isPuffedUp = true;
    }
 
+   /** Advances the swimming animation for a puffed-up pufferfish. */
    playPuffedSwimAnimation() {
       this.animateObject(this.PUFFER_AFTER_HURT_IMAGES);
    }
 
+   /** Advances the regular pufferfish swimming animation. */
    playSwimAnimation() {
       this.animateObject(this.PUFFER_IMAGES);
    }

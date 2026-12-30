@@ -18,6 +18,11 @@ class Jelly extends MovableObject {
 
    JELLY_DEAD_IMAGES = ['img/2_enemy/2_jelly_fish/Dead/Lila/l1.png', 'img/2_enemy/2_jelly_fish/Dead/Lila/l2.png', 'img/2_enemy/2_jelly_fish/Dead/Lila/l3.png', 'img/2_enemy/2_jelly_fish/Dead/Lila/l4.png'];
 
+   /**
+    * Loads the jellyfish images and starts movement from a randomised position.
+    * @param {number} x - Base horizontal position in pixels.
+    * @param {number} y - Base vertical position in pixels.
+    */
    constructor(x, y) {
       super().loadImage('img/2_enemy/2_jelly_fish/Regular damage/lila 1.png');
       this.loadImages(this.JELLY_IMAGES);
@@ -30,17 +35,20 @@ class Jelly extends MovableObject {
       this.animate();
    }
 
+   /** Starts the jellyfish movement and animation timers. */
    animate() {
       this.startMovementTimer();
       this.startAnimationTimer();
    }
 
+   /** Starts the timer that moves the jellyfish left. */
    startMovementTimer() {
       this.movementIntervalId = setInterval(() => {
          this.moveLeft();
       }, 1000 / 60);
    }
 
+   /** Starts the timer that chooses the jellyfish animation for its current state. */
    startAnimationTimer() {
       this.animationIntervalId = setInterval(() => {
          if (this.isDead()) {
@@ -52,6 +60,7 @@ class Jelly extends MovableObject {
       }, 160);
    }
 
+   /** Advances the jellyfish swimming animation. */
    playSwimAnimation() {
       this.animateObject(this.JELLY_IMAGES);
    }
