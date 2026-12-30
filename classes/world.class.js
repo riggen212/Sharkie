@@ -8,9 +8,9 @@ class World {
 
    bubbleAttack = [];
    poisonAttack = [];
-   COLLISION_INTERVAL;
-   BOSS_APEARANCE_INTERVAL;
-   OUTSIDE_LEVEL_INTERVAL;
+   collisionIntervalId;
+   bossAppearanceIntervalId;
+   outsideLevelIntervalId;
    drawFrameId;
 
    constructor(canvas, keyboard, newGame) {
@@ -21,26 +21,26 @@ class World {
       this.setWorld();
       this.draw();
       this.character.applyGravity(this);
-      this.checkCollisions();
+      this.startCollisionTimer();
       this.isObjectOutsideLevel();
       this.checkBossAppearance();
    }
 
    checkBossAppearance() {
-      this.BOSS_APEARANCE_INTERVAL = setInterval(() => {
+      this.bossAppearanceIntervalId = setInterval(() => {
          if (this.character.x + this.character.width >= this.currentLevel.bossTriggerX) {
-            const boss = new Endboss(50);
+            const boss = new EndBoss(50);
             this.bossAvailable = true;
             boss.world = this;
             this.currentLevel.endBoss.push(boss);
             BOSS_INTRO_SOUND.play();
-            clearInterval(this.BOSS_APEARANCE_INTERVAL);
+            clearInterval(this.bossAppearanceIntervalId);
          }
       }, 1000 / 60);
    }
 
    isObjectOutsideLevel() {
-      this.OUTSIDE_LEVEL_INTERVAL = setInterval(() => {
+      this.outsideLevelIntervalId = setInterval(() => {
          this.isFishOutside(this.currentLevel.pufferFish);
          this.isFishOutside(this.currentLevel.jellyfish);
          this.isBubbleOutside(this.bubbleAttack);
@@ -52,8 +52,8 @@ class World {
       for (let i = enemyArray.length - 1; i >= 0; i--) {
          const enemy = enemyArray[i];
          if (enemy.x + enemy.width <= 0 || enemy.y + enemy.height < 0) {
-            enemy.stopAnimation(enemy.movementInterval);
-            enemy.stopAnimation(enemy.PLAYED_ANIMATION);
+            enemy.stopAnimation(enemy.movementIntervalId);
+            enemy.stopAnimation(enemy.animationIntervalId);
             this.deleteObject(enemyArray, i);
          }
       }
@@ -63,8 +63,8 @@ class World {
       for (let i = this.currentLevel.jellyfish.length - 1; i >= 0; i--) {
          const enemy = this.currentLevel.jellyfish[i];
          if (enemy.x + enemy.width <= 0 || enemy.y + enemy.height < 0) {
-            enemy.stopAnimation(enemy.movementInterval);
-            enemy.stopAnimation(enemy.PLAYED_ANIMATION);
+            enemy.stopAnimation(enemy.movementIntervalId);
+            enemy.stopAnimation(enemy.animationIntervalId);
             this.deleteObject(this.currentLevel.jellyfish, i);
          }
       }
@@ -73,36 +73,48 @@ class World {
    isBubbleOutside(bubbleArray) {
       for (let i = bubbleArray.length - 1; i >= 0; i--) {
          if (bubbleArray[i].x >= this.currentLevel.levelWidth * 1800) {
-            bubbleArray[i].stopAnimation(bubbleArray[i].MOVEMENT_INTERVAL);
+            bubbleArray[i].stopAnimation(bubbleArray[i].movementIntervalId);
             this.deleteObject(bubbleArray, i);
          }
       }
    }
 
-   checkCollisions() {
-      this.COLLISION_INTERVAL = setInterval(() => {
-         this.currentLevel.pufferFish.forEach((enemy) => {
-            if (enemy instanceof Puffer && !enemy.isDead()) this.isCharacterCollided(enemy);
-         });
-         this.currentLevel.jellyfish.forEach((enemy) => {
-            if (enemy instanceof Jelly && !enemy.isDead()) this.isCharacterCollided(enemy);
-         });
-         this.currentLevel.endBoss.forEach((boss) => {
-            if (boss instanceof Endboss) this.isCharacterCollided(boss);
-         });
-         for (let i = this.bubbleAttack.length - 1; i >= 0; i--) {
-            if (this.bubbleAttack[i] instanceof BubbleAttack) this.isEnemyCollided(this.bubbleAttack[i], i);
-         }
-         for (let i = this.poisonAttack.length - 1; i >= 0; i--) {
-            if (this.poisonAttack[i] instanceof PoisonAttack) this.isEndbossCollided(this.poisonAttack[i], i);
-         }
-         this.currentLevel.coins.forEach((coin, index) => {
-            if (coin instanceof Coin) this.isCoinCollided(coin, index);
-         });
-         this.currentLevel.poisonBottle.forEach((poisonBottle, index) => {
-            if (poisonBottle instanceof PoisonBottle) this.isBottlCollided(poisonBottle, index);
-         });
+   startCollisionTimer() {
+      this.collisionIntervalId = setInterval(() => {
+         this.handleCharacterEnemyCollisions();
+         this.handleBubbleCollisions();
+         this.handleCollectibleCollisions();
       }, 120);
+   }
+
+   handleCharacterEnemyCollisions() {
+      this.currentLevel.pufferFish.forEach((enemy) => {
+         if (enemy instanceof Puffer && !enemy.isDead()) this.handleCharacterEnemyCollision(enemy);
+      });
+      this.currentLevel.jellyfish.forEach((enemy) => {
+         if (enemy instanceof Jelly && !enemy.isDead()) this.handleCharacterEnemyCollision(enemy);
+      });
+      this.currentLevel.endBoss.forEach((boss) => {
+         if (boss instanceof EndBoss) this.handleCharacterEnemyCollision(boss);
+      });
+   }
+
+   handleBubbleCollisions() {
+      for (let i = this.bubbleAttack.length - 1; i >= 0; i--) {
+         if (this.bubbleAttack[i] instanceof BubbleAttack) this.handleEnemyBubbleCollision(this.bubbleAttack[i], i);
+      }
+      for (let i = this.poisonAttack.length - 1; i >= 0; i--) {
+         if (this.poisonAttack[i] instanceof PoisonAttack) this.handleEndBossBubbleCollision(this.poisonAttack[i], i);
+      }
+   }
+
+   handleCollectibleCollisions() {
+      this.currentLevel.coins.forEach((coin, index) => {
+         if (coin instanceof Coin) this.handleCoinCollision(coin, index);
+      });
+      this.currentLevel.poisonBottle.forEach((poisonBottle, index) => {
+         if (poisonBottle instanceof PoisonBottle) this.handlePoisonBottleCollision(poisonBottle, index);
+      });
    }
 
    draw() {
@@ -204,8 +216,8 @@ class World {
       this.ctx.restore();
    }
 
-   isCharacterCollided(e) {
-      if (e instanceof Endboss) {
+   handleCharacterEnemyCollision(e) {
+      if (e instanceof EndBoss) {
          if (this.character.isColliding(e, e.range)) e.attack = true;
       } else if (this.character.isColliding(e, 0)) {
          this.character.hit(this.currentLevel.enemyDamage);
@@ -216,31 +228,31 @@ class World {
       }
    }
 
-   isEnemyCollided(bubble, bubbleIndex) {
-      if (!this.checkEmemyHits(this.currentLevel.pufferFish, bubble, bubbleIndex, this.currentLevel.bubbleDamage, this.bubbleAttack)) {
-         this.checkEmemyHits(this.currentLevel.jellyfish, bubble, bubbleIndex, this.currentLevel.bubbleDamage, this.bubbleAttack);
+   handleEnemyBubbleCollision(bubble, bubbleIndex) {
+      if (!this.handleBubbleHit(this.currentLevel.pufferFish, bubble, bubbleIndex, this.currentLevel.bubbleDamage, this.bubbleAttack)) {
+         this.handleBubbleHit(this.currentLevel.jellyfish, bubble, bubbleIndex, this.currentLevel.bubbleDamage, this.bubbleAttack);
       }
    }
 
-   isEndbossCollided(bubble, bubbleIndex) {
-      this.checkEmemyHits(this.currentLevel.endBoss, bubble, bubbleIndex, this.currentLevel.poisonDamage, this.poisonAttack);
+   handleEndBossBubbleCollision(bubble, bubbleIndex) {
+      this.handleBubbleHit(this.currentLevel.endBoss, bubble, bubbleIndex, this.currentLevel.poisonDamage, this.poisonAttack);
    }
 
-   checkEmemyHits(enemyArray, bubble, bubbleIndex, damage, bubbleArray) {
-      for (const ENEMY of enemyArray) {
-         if (ENEMY.isColliding(bubble, 0) && !ENEMY.isDead()) {
-            ENEMY.hit(damage);
+   handleBubbleHit(enemyArray, bubble, bubbleIndex, damage, bubbleArray) {
+      for (const enemy of enemyArray) {
+         if (enemy.isColliding(bubble, 0) && !enemy.isDead()) {
+            enemy.hit(damage);
             ENEMY_DAMAGE_SOUND.currentTime = 0;
             ENEMY_DAMAGE_SOUND.play();
             this.deleteObject(bubbleArray, bubbleIndex);
-            bubble.stopAnimation(bubble.MOVEMENT_INTERVAL);
+            bubble.stopAnimation(bubble.movementIntervalId);
             return true;
          }
       }
       return false;
    }
-   s;
-   isCoinCollided(coin, coinIndex) {
+
+   handleCoinCollision(coin, coinIndex) {
       if (this.character.isColliding(coin, 0)) {
          COLLECT_COIN_SOUND.currentTime = 0;
          COLLECT_COIN_SOUND.play();
@@ -249,7 +261,7 @@ class World {
       }
    }
 
-   isBottlCollided(poisonBottle, bottleIndex) {
+   handlePoisonBottleCollision(poisonBottle, bottleIndex) {
       if (this.character.isColliding(poisonBottle, 0)) {
          COLLECT_POISON_SOUND.currentTime = 0;
          COLLECT_POISON_SOUND.play();

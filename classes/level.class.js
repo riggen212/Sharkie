@@ -2,7 +2,7 @@ class Level {
    pufferFish;
    pufferFishPerLevelPart;
    jellyfish;
-   jellyFishPerLevelPart;
+   jellyfishPerLevelPart;
    endBoss;
    poisonBottle;
    backgroundObjects;
@@ -13,7 +13,7 @@ class Level {
    bubbleDamage;
    poisonDamage;
    slapDamage;
-   posionBottlePerLevelPair;
+   poisonBottlePerLevelPair;
    coins;
    bossTriggerX;
 
@@ -21,8 +21,8 @@ class Level {
    startCoinX = 550;
    startCoinY = 400;
    coinYPosition;
-   symboleX = 20;
-   symboleY = 10;
+   symbolX = 20;
+   symbolY = 10;
    poisonBottleX = 380;
    poisonBottleY = 380;
 
@@ -30,11 +30,11 @@ class Level {
    layerStartTwo = 900;
 
    backgroundFolderPath = 'img/3_background/legacy/layers/';
-   backgroundImgages = ['_water/d', '_fondo_2/d', '_fondo_1/d', '_floor/d', '_light/'];
-   symboles = ['img/4_marcadores/green/100_copia_5.png', 'img/4_marcadores/green/100_copia_3.png', 'img/4_marcadores/green/100_copia_6.png'];
+   backgroundImages = ['_water/d', '_fondo_2/d', '_fondo_1/d', '_floor/d', '_light/'];
+   symbols = ['img/4_marcadores/green/100_copia_5.png', 'img/4_marcadores/green/100_copia_3.png', 'img/4_marcadores/green/100_copia_6.png'];
 
-   constructor(pufferFish, jellyFish, backgroundObjects, symboles, coins, poisonBottle, endBoss, settings) {
-      this.setLevelProperties(pufferFish, jellyFish, backgroundObjects, symboles, coins, poisonBottle, endBoss, settings);
+   constructor(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss, settings) {
+      this.setLevelProperties(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss, settings);
       for (let index = 1; index <= this.levelWidth; index++) {
          let numb = 5;
          this.createLevelPair(index, numb);
@@ -42,17 +42,17 @@ class Level {
       this.createStatusBar();
    }
 
-   setLevelProperties(pufferFish, jellyFish, backgroundObjects, symboles, coins, poisonBottle, endBoss, settings) {
-      this.setLevelObjects(pufferFish, jellyFish, backgroundObjects, symboles, coins, poisonBottle, endBoss);
+   setLevelProperties(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss, settings) {
+      this.setLevelObjects(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss);
       this.setLevelSettings(settings);
    }
 
-   setLevelObjects(pufferFish, jellyFish, backgroundObjects, symboles, coins, poisonBottle, endBoss) {
+   setLevelObjects(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss) {
       this.pufferFish = pufferFish;
-      this.jellyfish = jellyFish;
+      this.jellyfish = jellyfish;
       this.coins = coins;
       this.backgroundObjects = backgroundObjects;
-      this.statusObject = symboles;
+      this.statusObject = symbols;
       this.poisonBottle = poisonBottle;
       this.endBoss = endBoss;
    }
@@ -63,11 +63,11 @@ class Level {
       this.coinPairValue = settings.coinPairValue;
       this.coinYPosition = settings.coinYPosition;
       this.pufferFishPerLevelPart = settings.pufferFishPerLevelPart;
-      this.jellyFishPerLevelPart = settings.jellyFishPerLevelPart;
+      this.jellyfishPerLevelPart = settings.jellyfishPerLevelPart;
       this.enemyDamage = settings.enemyDamage;
       this.poisonDamage = settings.poisonDamage;
       this.slapDamage = settings.slapDamage;
-      this.posionBottlePerLevelPair = settings.poisonBottlePerLevelPair;
+      this.poisonBottlePerLevelPair = settings.poisonBottlePerLevelPair;
       this.bossTriggerX = settings.bossTriggerX;
       this.endBossDamage = settings.endBossDamage;
    }
@@ -83,7 +83,7 @@ class Level {
 
    setLevelPart(numb, layer, otherDirection) {
       this.createBackgroundPart(numb, layer, this.layerStartOne, otherDirection);
-      this.setEnemies(this.pufferFishPerLevelPart, this.jellyFishPerLevelPart, this.layerStartOne, 50);
+      this.setEnemies(this.pufferFishPerLevelPart, this.jellyfishPerLevelPart, this.layerStartOne, 50);
       this.setCoinPair();
       this.setPoisonBottle(this.layerStartOne + this.poisonBottleX, this.poisonBottleY);
       this.layerStartOne += 900;
@@ -92,7 +92,7 @@ class Level {
 
    createBackgroundPart(numb, layer, layerStart, otherDirection) {
       for (let i = 0; i < 5; i++) {
-         let path = this.backgroundFolderPath + numb + this.backgroundImgages[i] + layer + '.png';
+         let path = this.backgroundFolderPath + numb + this.backgroundImages[i] + layer + '.png';
          this.backgroundObjects.push(new BackgroundObject(path, layerStart, otherDirection));
          numb--;
       }
@@ -108,16 +108,16 @@ class Level {
    }
 
    createStatusBar() {
-      for (let i = 0; i < this.symboles.length; i++) {
-         if (i == this.symboles.length - 1) {
-            this.symboleY += 8;
+      for (let i = 0; i < this.symbols.length; i++) {
+         if (i == this.symbols.length - 1) {
+            this.symbolY += 8;
          }
-         let path = this.symboles[i];
-         this.statusObject.push(new StatusBar(path, this.symboleX, this.symboleY));
-         this.symboleX += 160;
+         let path = this.symbols[i];
+         this.statusObject.push(new StatusBar(path, this.symbolX, this.symbolY));
+         this.symbolX += 160;
       }
-      this.symboleX = 20;
-      this.symboleY = 10;
+      this.symbolX = 20;
+      this.symbolY = 10;
    }
 
    getTextX() {
@@ -138,7 +138,7 @@ class Level {
    }
 
    setPoisonBottle(x, y) {
-      for (let i = 1; i <= this.posionBottlePerLevelPair; i++) {
+      for (let i = 1; i <= this.poisonBottlePerLevelPair; i++) {
          this.poisonBottle.push(new PoisonBottle(x, y));
          x += 230;
          y -= 30;

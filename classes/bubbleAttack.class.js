@@ -7,7 +7,7 @@ class BubbleAttack extends MovableObject {
     collisionOffsetX = 0;
     collisionOffsetY = 0;
     collisionOffsetWidth = 0;
-    collisionOffseHeight = 0;
+    collisionOffsetHeight = 0;
 
     bubbleMovementInterval;
 
@@ -21,7 +21,7 @@ class BubbleAttack extends MovableObject {
     }
 
     startBubbleAttack() {
-        this.MOVEMENT_INTERVAL = setInterval(() => {
+        this.movementIntervalId = setInterval(() => {
             this.x += this.speed;
         }, 1000 / 25);
     }

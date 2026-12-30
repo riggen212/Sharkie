@@ -1,12 +1,12 @@
-class Coin extends DrawbleObject {
+class Coin extends DrawableObject {
    height = 40;
    width = 40;
    collisionOffsetX = 0;
    collisionOffsetY = 0;
    collisionOffsetWidth = 0;
-   collisionOffseHeight = 0;
+   collisionOffsetHeight = 0;
 
-   COIN_Images = [
+   COIN_IMAGES = [
       'img/4_marcadores/1_coins/1.png',
       'img/4_marcadores/1_coins/2.png',
       'img/4_marcadores/1_coins/3.png',

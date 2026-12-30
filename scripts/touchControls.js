@@ -1,8 +1,8 @@
 const TOUCH_BUBBLE_ATTACK = document.getElementById('touchBubble');
-const TOUCH_POISION_ATTACK = document.getElementById('touchPoison');
+const TOUCH_POISON_ATTACK = document.getElementById('touchPoison');
 const TOUCH_SLAP_ATTACK = document.getElementById('touchSlap');
 const TOUCH_JOYSTICK = document.getElementById('touchJoystick');
-const TOUCH_KNOP = document.querySelector('.touch-joystick-knob');
+const TOUCH_KNOB = document.querySelector('.touch-joystick-knob');
 const TOUCH_ACTIONS = document.querySelector('.touch-actions');
 const JOYSTICK_POSITION = {
    centreX: null,
@@ -25,7 +25,7 @@ TOUCH_BUBBLE_ATTACK.addEventListener('click', () => {
    world.character.bubbleAttacking = true;
 });
 
-TOUCH_POISION_ATTACK.addEventListener('click', () => {
+TOUCH_POISON_ATTACK.addEventListener('click', () => {
    if (world.character.poison > 0) world.character.poisonAttacking = true;
 });
 
@@ -43,9 +43,9 @@ TOUCH_JOYSTICK.addEventListener('pointerdown', (event) => {
 
 TOUCH_JOYSTICK.addEventListener('pointermove', (event) => {
    if (event.pointerId === activePointerId) {
-      getTouchPostion(event);
-      let joystickKnop = TOUCH_KNOP.getBoundingClientRect();
-      maxGap = joystickPosition.width / 2 - joystickKnop.width / 2;
+      getTouchPosition(event);
+      let joystickKnob = TOUCH_KNOB.getBoundingClientRect();
+      maxGap = joystickPosition.width / 2 - joystickKnob.width / 2;
       updateJoystickOffset();
       if (Math.hypot(JOYSTICK_POSITION.moveX, JOYSTICK_POSITION.moveY) <= maxGap) setJoystickKnobOffset(JOYSTICK_POSITION.moveX, JOYSTICK_POSITION.moveY);
       setArrowKeyStates();
@@ -73,7 +73,7 @@ function getCentreOfJoystick(joystickPosition) {
    JOYSTICK_POSITION.centreY = joystickPosition.top + joystickPosition.height / 2;
 }
 
-function getTouchPostion(event) {
+function getTouchPosition(event) {
    JOYSTICK_POSITION.touchX = event.clientX;
    JOYSTICK_POSITION.touchY = event.clientY;
 }
@@ -84,8 +84,8 @@ function updateJoystickOffset() {
 }
 
 function setJoystickKnobOffset(x, y) {
-   TOUCH_KNOP.style.setProperty('--knob-x', `${x}px`);
-   TOUCH_KNOP.style.setProperty('--knob-y', `${y}px`);
+   TOUCH_KNOB.style.setProperty('--knob-x', `${x}px`);
+   TOUCH_KNOB.style.setProperty('--knob-y', `${y}px`);
 }
 
 function setArrowKeyStates() {

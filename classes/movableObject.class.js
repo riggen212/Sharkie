@@ -1,4 +1,4 @@
-class MovableObject extends DrawbleObject {
+class MovableObject extends DrawableObject {
    speed = 0.5;
    otherDirection = false;
 
@@ -8,23 +8,21 @@ class MovableObject extends DrawbleObject {
 
    hp = 100;
    lastHit = 0;
-   MOVEMENT_INTERVAL;
-   PLAYED_ANIMATION;
-   GRAVITY_INTERVAL;
+   movementIntervalId;
+   animationIntervalId;
+   gravityIntervalId;
 
    hurtImage = 0;
    deadImage = 0;
    idleTime = 0;
    isIdle = false;
 
-   moveLeft(isFish) {
+   moveLeft() {
       this.x -= this.speed;
-      if (!isFish) this.world.cameraOffsetX = -this.x + 100;
    }
 
    moveRight() {
       this.x += this.speed;
-      this.world.cameraOffsetX = -this.x + 100;
    }
 
    moveUp() {
@@ -38,9 +36,9 @@ class MovableObject extends DrawbleObject {
    isColliding(e, range) {
       return (
          this.x + this.collisionOffsetX + (this.width - this.collisionOffsetWidth) > e.x + e.collisionOffsetX - range &&
-         this.y + this.collisionOffsetY + (this.height - this.collisionOffseHeight) > e.y + e.collisionOffsetY &&
+         this.y + this.collisionOffsetY + (this.height - this.collisionOffsetHeight) > e.y + e.collisionOffsetY &&
          this.x + this.collisionOffsetX < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) &&
-         this.y + this.collisionOffsetY < e.y + e.collisionOffsetY + (e.height - e.collisionOffseHeight)
+         this.y + this.collisionOffsetY < e.y + e.collisionOffsetY + (e.height - e.collisionOffsetHeight)
       );
    }
 
@@ -65,9 +63,9 @@ class MovableObject extends DrawbleObject {
    }
 
    applyGravity(world) {
-      this.GRAVITY_INTERVAL = setInterval(() => {
+      this.gravityIntervalId = setInterval(() => {
          if (this.isDead()) {
-            this.stopAnimation(this.GRAVITY_INTERVAL);
+            this.stopAnimation(this.gravityIntervalId);
          } else if (this.y < 200 && !world.keyboard.UP) {
             this.y -= this.speedY;
             this.speedY -= this.acceleration;
@@ -112,32 +110,43 @@ class MovableObject extends DrawbleObject {
 
    playDeadAnimation(imageArray, stopY) {
       this.resetIdleProperties();
-      if (this.deadImage === 0) {
-         this.currentImage = 0;
-         if (this.currentImage === 0) {
-            ENEMY_MOVES_UP_SOUND.currentTime = 0;
-            ENEMY_MOVES_UP_SOUND.play();
-         }
-      }
+      this.startDeadAnimation();
       this.animateObject(imageArray);
       this.deadImage++;
+      this.finishDeathAnimation(imageArray, stopY);
+   }
 
-      if (this.deadImage === imageArray.length) {
-         this.lastHit = 0;
-         this.deadImage = 0;
-         this.stopAnimation(this.PLAYED_ANIMATION);
-         this.moveToTopByDead(stopY);
+   startDeadAnimation() {
+      if (this.deadImage === 0) {
+         this.currentImage = 0;
+         this.playDeathSound();
       }
    }
 
-   moveToTopByDead(stopY) {
+   finishDeathAnimation(imageArray, stopY) {
+      if (this.deadImage === imageArray.length) {
+         this.lastHit = 0;
+         this.deadImage = 0;
+         this.stopAnimation(this.animationIntervalId);
+         this.handleDeathAscent(stopY);
+      }
+   }
+
+   playDeathSound() {
+      if (this.currentImage === 0) {
+         ENEMY_MOVES_UP_SOUND.currentTime = 0;
+         ENEMY_MOVES_UP_SOUND.play();
+      }
+   }
+
+   handleDeathAscent(stopY) {
       this.speedY = 0;
       const interval = setInterval(() => {
          if (this.y > stopY) {
             this.moveUp();
          } else {
             this.stopAnimation(interval);
-            if ((this instanceof Character && lose) || (this instanceof Endboss && win)) showEndscreen();
+            if ((this instanceof Character && lose) || (this instanceof EndBoss && win)) showEndScreen();
          }
       }, 20);
    }

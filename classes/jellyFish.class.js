@@ -5,21 +5,16 @@ class Jelly extends MovableObject {
    collisionOffsetX = 5;
    collisionOffsetY = 14;
    collisionOffsetWidth = 20;
-   collisionOffseHeight = 30;
+   collisionOffsetHeight = 30;
 
    world;
    hp = 150;
 
    JELLY_IMAGES = ['img/2_enemy/2_jelly_fish/Regular damage/lila 1.png', 'img/2_enemy/2_jelly_fish/Regular damage/lila 2.png', 'img/2_enemy/2_jelly_fish/Regular damage/lila 3.png', 'img/2_enemy/2_jelly_fish/Regular damage/lila 4.png'];
 
-   JELLY_IMAGES_HURT_IMAGES = [
-      'img/2_enemy/2_jelly_fish/Regular damage/yellow 1.png',
-      'img/2_enemy/2_jelly_fish/Regular damage/yellow 2.png',
-      'img/2_enemy/2_jelly_fish/Regular damage/yellow 3.png',
-      'img/2_enemy/2_jelly_fish/Regular damage/yellow 4.png'
-   ];
+   JELLY_HURT_IMAGES = ['img/2_enemy/2_jelly_fish/Regular damage/yellow 1.png', 'img/2_enemy/2_jelly_fish/Regular damage/yellow 2.png', 'img/2_enemy/2_jelly_fish/Regular damage/yellow 3.png', 'img/2_enemy/2_jelly_fish/Regular damage/yellow 4.png'];
 
-   JELLY_IMAGES_AFTER_HURT_IMAGES = [];
+   JELLY_AFTER_HURT_IMAGES = [];
 
    JELLY_DEAD_IMAGES = ['img/2_enemy/2_jelly_fish/Dead/Lila/l1.png', 'img/2_enemy/2_jelly_fish/Dead/Lila/l2.png', 'img/2_enemy/2_jelly_fish/Dead/Lila/l3.png', 'img/2_enemy/2_jelly_fish/Dead/Lila/l4.png'];
 
@@ -27,7 +22,7 @@ class Jelly extends MovableObject {
       super().loadImage('img/2_enemy/2_jelly_fish/Regular damage/lila 1.png');
       this.loadImages(this.JELLY_IMAGES);
       this.loadImages(this.JELLY_DEAD_IMAGES);
-      this.loadImages(this.JELLY_IMAGES_HURT_IMAGES);
+      this.loadImages(this.JELLY_HURT_IMAGES);
       this.x = 850 + x + Math.random() * 500;
       this.y = y + Math.random() * 300;
       this.speed = 0.3 + Math.random() * 0.6;
@@ -36,20 +31,28 @@ class Jelly extends MovableObject {
    }
 
    animate() {
-      this.MOVEMENT_INTERVAL = setInterval(() => {
-         this.moveLeft(true);
-      }, 1000 / 60);
+      this.startMovementTimer();
+      this.startAnimationTimer();
+   }
 
-      this.PLAYED_ANIMATION = setInterval(() => {
+   startMovementTimer() {
+      this.movementIntervalId = setInterval(() => {
+         this.moveLeft();
+      }, 1000 / 60);
+   }
+
+   startAnimationTimer() {
+      this.animationIntervalId = setInterval(() => {
          if (this.isDead()) {
-            this.stopAnimation(this.MOVEMENT_INTERVAL);
+            this.stopAnimation(this.movementIntervalId);
             this.playDeadAnimation(this.JELLY_DEAD_IMAGES, this.stopY);
          } else if (this.isHurt()) {
-            this.playHurtAnimation(this.JELLY_IMAGES_HURT_IMAGES);
-            this.isPuffedUp = true;
-         } else {
-            this.animateObject(this.JELLY_IMAGES);
-         }
+            this.playHurtAnimation(this.JELLY_HURT_IMAGES);
+         } else this.playSwimAnimation();
       }, 160);
+   }
+
+   playSwimAnimation() {
+      this.animateObject(this.JELLY_IMAGES);
    }
 }

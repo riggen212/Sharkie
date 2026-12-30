@@ -1,4 +1,4 @@
-class StatusBar extends DrawbleObject {
+class StatusBar extends DrawableObject {
     height = 100;
     width = 100;
 

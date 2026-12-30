@@ -1,4 +1,4 @@
-class Endboss extends MovableObject {
+class EndBoss extends MovableObject {
    x = 4800;
    y = 0;
    height = 300;
@@ -12,7 +12,7 @@ class Endboss extends MovableObject {
    collisionOffsetX = 18;
    collisionOffsetY = 140;
    collisionOffsetWidth = 40;
-   collisionOffseHeight = 190;
+   collisionOffsetHeight = 190;
    displayed = false;
    introPassed = false;
    attack = false;
@@ -47,20 +47,9 @@ class Endboss extends MovableObject {
       'img/2_enemy/3_final_enemy/2.floating/13.png',
    ];
 
-   END_BOSS_HURT_IMAGES = [
-      'img/2_enemy/3_final_enemy/Hurt/1.png',
-      'img/2_enemy/3_final_enemy/Hurt/2.png',
-      'img/2_enemy/3_final_enemy/Hurt/3.png',
-      'img/2_enemy/3_final_enemy/Hurt/4.png',
-   ]
+   END_BOSS_HURT_IMAGES = ['img/2_enemy/3_final_enemy/Hurt/1.png', 'img/2_enemy/3_final_enemy/Hurt/2.png', 'img/2_enemy/3_final_enemy/Hurt/3.png', 'img/2_enemy/3_final_enemy/Hurt/4.png'];
 
-   END_BOSS_DEAD_IMAGES = [
-      'img/2_enemy/3_final_enemy/Dead/dead1.png',
-      'img/2_enemy/3_final_enemy/Dead/dead2.png',
-      'img/2_enemy/3_final_enemy/Dead/dead3.png',
-      'img/2_enemy/3_final_enemy/Dead/dead4.png',
-      'img/2_enemy/3_final_enemy/Dead/dead5.png'
-   ]
+   END_BOSS_DEAD_IMAGES = ['img/2_enemy/3_final_enemy/Dead/dead1.png', 'img/2_enemy/3_final_enemy/Dead/dead2.png', 'img/2_enemy/3_final_enemy/Dead/dead3.png', 'img/2_enemy/3_final_enemy/Dead/dead4.png', 'img/2_enemy/3_final_enemy/Dead/dead5.png'];
 
    END_BOSS_ATTACK_IMAGES = ['img/2_enemy/3_final_enemy/Attack/1.png', 'img/2_enemy/3_final_enemy/Attack/2.png', 'img/2_enemy/3_final_enemy/Attack/3.png', 'img/2_enemy/3_final_enemy/Attack/4.png', 'img/2_enemy/3_final_enemy/Attack/5.png', 'img/2_enemy/3_final_enemy/Attack/6.png'];
 
@@ -76,27 +65,23 @@ class Endboss extends MovableObject {
    }
 
    animate() {
-      this.PLAYED_ANIMATION = setInterval(() => {
-         if (!this.displayed && !this.introPassed) {
-            this.playIntro();
-         } else if (this.isDead()) {
-            this.playDeadAnimation(this.END_BOSS_DEAD_IMAGES, this.stopY);
-            win = true;
-            stopAllIntervalls(win, lose);
-         } else if (this.isHurt()) {
-            this.playHurtAnimation(this.END_BOSS_HURT_IMAGES);
-         } else if (this.attack) {
-            this.currentIndex = this.animateObject(this.END_BOSS_ATTACK_IMAGES);
-            if (this.currentIndex === 0 && this.attack){
-               BOSS_ATTACK_SOUND.currentTime = 0;
-               BOSS_ATTACK_SOUND.play();   
-            }
-            if (this.currentIndex === 3 && this.world.character.isColliding(this, 20)) this.world.character.hit(this.damage);
-            this.attack = false;
-         } else if (this.introPassed) {
-            this.animateObject(this.END_BOSS_SWIM_IMAGES);
-         }
+      this.animationIntervalId = setInterval(() => {
+         this.handleAnimation();
       }, 160);
+   }
+
+   handleAnimation() {
+      if (!this.displayed && !this.introPassed) {
+         this.playIntro();
+      } else if (this.isDead()) {
+         this.handleDeadAnimation();
+      } else if (this.isHurt()) {
+         this.playHurtAnimation(this.END_BOSS_HURT_IMAGES);
+      } else if (this.attack) {
+         this.playAttackAnimation();
+      } else if (this.introPassed) {
+         this.playSwimAnimation();
+      }
    }
 
    playIntro() {
@@ -110,5 +95,25 @@ class Endboss extends MovableObject {
             this.stopAnimation(interval);
          }
       }, 160);
+   }
+
+   handleDeadAnimation() {
+      this.playDeadAnimation(this.END_BOSS_DEAD_IMAGES, this.stopY);
+      win = true;
+      stopAllIntervals(win, lose);
+   }
+
+   playAttackAnimation() {
+      this.currentIndex = this.animateObject(this.END_BOSS_ATTACK_IMAGES);
+      if (this.currentIndex === 0 && this.attack) {
+         BOSS_ATTACK_SOUND.currentTime = 0;
+         BOSS_ATTACK_SOUND.play();
+      }
+      if (this.currentIndex === 3 && this.world.character.isColliding(this, 20)) this.world.character.hit(this.damage);
+      this.attack = false;
+   }
+
+   playSwimAnimation() {
+      this.animateObject(this.END_BOSS_SWIM_IMAGES);
    }
 }

@@ -4,9 +4,9 @@ class PoisonBottle extends MovableObject {
    collisionOffsetX = 2.5;
    collisionOffsetY = 5;
    collisionOffsetWidth = 5;
-   collisionOffseHeight = 10;
+   collisionOffsetHeight = 10;
 
-   COIN_Images = [
+   POISON_BOTTLE_IMAGES = [
     'img/4_marcadores/posión/dark - right.png'
    ];
 

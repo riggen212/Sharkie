@@ -1,24 +1,8 @@
 document.addEventListener('keydown', (e) => {
    if (!world || gameSection.classList.contains('isHidden')) return;
-   if (e.code === 'Space') {
-      if (e.repeat) return;
-      keyboard.SPACE = true;
-      world.character.startAttack(e);
-   }
-   if (e.code === 'ArrowLeft') keyboard.LEFT = true;
-   if (e.code === 'ArrowRight') keyboard.RIGHT = true;
-   if (e.code === 'ArrowUp') keyboard.UP = true;
-   if (e.code === 'ArrowDown') keyboard.DOWN = true;
-   if (e.code === 'KeyD') {
-      if (e.repeat) return;
-      keyboard.D = true;
-      if (world.character.poison > 0) world.character.startAttack(e);
-   }
-   if (e.code === 'KeyS') {
-      if (e.repeat) return;
-      keyboard.S = true;
-      world.character.startAttack(e);
-   }
+   handleMovementKeyDown(e);
+   handleBubbleAttackKeyDown(e);
+   handleSlapAttackKeyDown(e);
 });
 
 document.addEventListener('keyup', (e) => {
@@ -30,3 +14,31 @@ document.addEventListener('keyup', (e) => {
    if (e.code === 'KeyD') keyboard.D = false;
    if (e.code === 'KeyS') keyboard.S = false;
 });
+
+function handleMovementKeyDown(e) {
+   if (e.code === 'ArrowLeft') keyboard.LEFT = true;
+   if (e.code === 'ArrowRight') keyboard.RIGHT = true;
+   if (e.code === 'ArrowUp') keyboard.UP = true;
+   if (e.code === 'ArrowDown') keyboard.DOWN = true; 
+}
+
+function handleBubbleAttackKeyDown(e) {
+   if (e.code === 'KeyD') {
+      if (e.repeat) return;
+      keyboard.D = true;
+      if (world.character.poison > 0) world.character.startAttack(e);
+   }
+   if (e.code === 'Space') {
+      if (e.repeat) return;
+      keyboard.SPACE = true;
+      world.character.startAttack(e);
+   }
+}
+
+function handleSlapAttackKeyDown(e) {
+   if (e.code === 'KeyS') {
+      if (e.repeat) return;
+      keyboard.S = true;
+      world.character.startAttack(e);
+   }
+}

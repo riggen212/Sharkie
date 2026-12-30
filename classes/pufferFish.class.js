@@ -5,7 +5,7 @@ class Puffer extends MovableObject {
    collisionOffsetX = 5;
    collisionOffsetY = 14;
    collisionOffsetWidth = 20;
-   collisionOffseHeight = 50;
+   collisionOffsetHeight = 50;
 
    world;
    isPuffedUp = false;
@@ -32,22 +32,39 @@ class Puffer extends MovableObject {
    }
 
    animate() {
-      this.MOVEMENT_INTERVAL = setInterval(() => {
-         this.moveLeft(true);
-      }, 1000 / 60);
+      this.startMovementTimer();
+      this.startAnimationTimer();
+   }
 
-      this.PLAYED_ANIMATION = setInterval(() => {
+   startMovementTimer() {
+      this.movementIntervalId = setInterval(() => {
+         this.moveLeft();
+      }, 1000 / 60);
+   }
+
+   startAnimationTimer() {
+      this.animationIntervalId = setInterval(() => {
          if (this.isDead()) {
-            this.stopAnimation(this.MOVEMENT_INTERVAL);
+            this.stopAnimation(this.movementIntervalId);
             this.playDeadAnimation(this.DEAD_IMAGES, this.stopY);
          } else if (this.isHurt()) {
-            this.playHurtAnimation(this.PUFFER_HURT_IMAGES);
-            this.isPuffedUp = true;
+            this.handleHurtAnimation();
          } else if (this.isPuffedUp) {
-            this.animateObject(this.PUFFER_AFTER_HURT_IMAGES);
-         } else {
-            this.animateObject(this.PUFFER_IMAGES);
-         }
+            this.playPuffedSwimAnimation();
+         } else this.playSwimAnimation();
       }, 160);
+   }
+
+   handleHurtAnimation() {
+      this.playHurtAnimation(this.PUFFER_HURT_IMAGES);
+      this.isPuffedUp = true;
+   }
+
+   playPuffedSwimAnimation() {
+      this.animateObject(this.PUFFER_AFTER_HURT_IMAGES);
+   }
+
+   playSwimAnimation() {
+      this.animateObject(this.PUFFER_IMAGES);
    }
 }

@@ -22,7 +22,6 @@ const endScreen = document.getElementById('endScreen');
 const endScreenActions = document.getElementById('endScreenActions');
 const buttonBackToMenu = document.getElementById('backToMenu');
 const buttonTryAgain = document.getElementById('tryAgain');
-const buttenContainer = document.getElementById('endScreenActions');
 const buttonMuteMusic = document.getElementById('muteMusic');
 const buttonMuteImage = document.getElementById('buttonMuteImage');
 
@@ -65,37 +64,53 @@ function initGame() {
 }
 
 function playTryAgainAnimation() {
-   const image = document.getElementById('endImage');
    let index = 0;
    const interval = setInterval(() => {
       if (index < TRY_AGAIN_IMAGES.length) {
-         image.src = TRY_AGAIN_IMAGES[index];
+         showTryAgainFrame(index);
          index++;
       }
       if (index >= TRY_AGAIN_IMAGES.length) {
          clearInterval(interval);
-         endScreen.classList.toggle('isHidden');
-         gameSection.classList.toggle('isHidden');
-         buttenContainer.classList.toggle('isHidden');
+         switchFromEndScreenToGame();
          startGame();
       }
    }, 700);
+}
+
+function showTryAgainFrame(index) {
+   const image = document.getElementById('endImage');
+   image.src = TRY_AGAIN_IMAGES[index];
+}
+
+function switchFromEndScreenToGame() {
+   endScreen.classList.toggle('isHidden');
+   gameSection.classList.toggle('isHidden');
+   endScreenActions.classList.toggle('isHidden');
 }
 
 function playStartAnimation() {
    let index = 0;
    const interval = setInterval(() => {
       if (index < START_IMAGES.length) {
-         imageRef.src = START_IMAGES[index];
+         showStartFrame(index);
          index++;
       }
       if (index >= START_IMAGES.length) {
          clearInterval(interval);
-         landingSection.classList.toggle('isHidden');
-         gameSection.classList.toggle('isHidden');
+         switchFromLandingScreenToGame();
          startGame();
       }
    }, 700);
+}
+
+function switchFromLandingScreenToGame() {
+   landingSection.classList.toggle('isHidden');
+   gameSection.classList.toggle('isHidden');
+}
+
+function showStartFrame(index) {
+   imageRef.src = START_IMAGES[index];
 }
 
 function startGame() {
@@ -109,47 +124,47 @@ function startGame() {
    buttonBackToMenu.disabled = false;
 }
 
-function stopAllIntervalls(win, lose) {
+function stopAllIntervals(win, lose) {
    if (win || lose) {
       stopAllImageAnimations();
       stopAllMovementAnimations();
-      stopAllCharacterIntervalls(lose);
-      stopAllWorldIntervalls();
+      stopAllCharacterIntervals(lose);
+      stopAllWorldIntervals();
    }
-   if (lose) stopAllEndbossAnimations();
+   if (lose) stopAllEndBossAnimations();
 }
 
-function stopAllCharacterIntervalls(lose) {
-   if (!lose) clearInterval(world.character.PLAYED_ANIMATION);
+function stopAllCharacterIntervals(lose) {
+   if (!lose) clearInterval(world.character.animationIntervalId);
 
-   clearInterval(world.character.IDLE_TIMER_INTERVAL);
-   clearInterval(world.character.MOVEMENT_INTERVAL);
-   clearInterval(world.character.GRAVITY_INTERVAL);
+   clearInterval(world.character.idleIntervalId);
+   clearInterval(world.character.movementIntervalId);
+   clearInterval(world.character.gravityIntervalId);
 }
 
 function stopAllImageAnimations() {
-   world.currentLevel.pufferFish.forEach((puffer) => clearInterval(puffer.PLAYED_ANIMATION));
-   world.currentLevel.jellyfish.forEach((jellys) => clearInterval(jellys.PLAYED_ANIMATION));
+   world.currentLevel.pufferFish.forEach((puffer) => clearInterval(puffer.animationIntervalId));
+   world.currentLevel.jellyfish.forEach((jellys) => clearInterval(jellys.animationIntervalId));
 }
 
 function stopAllMovementAnimations() {
-   world.currentLevel.pufferFish.forEach((puffers) => clearInterval(puffers.MOVEMENT_INTERVAL));
-   world.currentLevel.jellyfish.forEach((jellys) => clearInterval(jellys.MOVEMENT_INTERVAL));
-   world.bubbleAttack.forEach((bubbleAttacks) => clearInterval(bubbleAttacks.MOVEMENT_INTERVAL));
-   world.poisonAttack.forEach((poisonAttacks) => clearInterval(poisonAttacks.MOVEMENT_INTERVAL));
+   world.currentLevel.pufferFish.forEach((puffers) => clearInterval(puffers.movementIntervalId));
+   world.currentLevel.jellyfish.forEach((jellys) => clearInterval(jellys.movementIntervalId));
+   world.bubbleAttack.forEach((bubbleAttacks) => clearInterval(bubbleAttacks.movementIntervalId));
+   world.poisonAttack.forEach((poisonAttacks) => clearInterval(poisonAttacks.movementIntervalId));
 }
 
-function stopAllEndbossAnimations() {
-   world.currentLevel.endBoss.forEach((endBoss) => clearInterval(endBoss.PLAYED_ANIMATION));
+function stopAllEndBossAnimations() {
+   world.currentLevel.endBoss.forEach((endBoss) => clearInterval(endBoss.animationIntervalId));
 }
 
-function stopAllWorldIntervalls() {
-   clearInterval(world.COLLISION_INTERVAL);
-   clearInterval(world.BOSS_APEARANCE_INTERVAL);
-   clearInterval(world.OUTSIDE_LEVEL_INTERVAL);
+function stopAllWorldIntervals() {
+   clearInterval(world.collisionIntervalId);
+   clearInterval(world.bossAppearanceIntervalId);
+   clearInterval(world.outsideLevelIntervalId);
 }
 
-function showEndscreen() {
+function showEndScreen() {
    cancelAnimationFrame(world.drawFrameId);
    if (win) showWinnerScreen();
    if (lose) showLoserScreen();
@@ -173,9 +188,13 @@ function showLoserScreen() {
 
 function playEndAnimation(imageArray, sound) {
    const imageRef = document.getElementById('endImage');
+   sound.play();
+   startEndAnimationTimer(imageRef, imageArray);
+}
+
+function startEndAnimationTimer(imageRef, imageArray) {
    let index = 0;
    imageRef.src = imageArray[index];
-   sound.play();
    const interval = setInterval(() => {
       index++;
       if (index < imageArray.length) {
@@ -183,19 +202,23 @@ function playEndAnimation(imageArray, sound) {
       }
       if (index >= imageArray.length) {
          clearInterval(interval);
-         setTimeout(() => {
-            buttenContainer.classList.toggle('isHidden');
-         }, 300);
+         showEndActionsAfterDelay();
       }
    }, 500);
 }
 
+function showEndActionsAfterDelay() {
+   setTimeout(() => {
+      endScreenActions.classList.toggle('isHidden');
+   }, 300);
+}
+
 function playBackgroundMusic() {
-      BACKGROUND_SOUND.loop = true;
-      BACKGROUND_SOUND.volume = 0.3;
-      BACKGROUND_SOUND.play().catch((error) => {
-         if (error.name !== 'NotAllowedError') throw error;
-      });
+   BACKGROUND_SOUND.loop = true;
+   BACKGROUND_SOUND.volume = 0.3;
+   BACKGROUND_SOUND.play().catch((error) => {
+      if (error.name !== 'NotAllowedError') throw error;
+   });
 }
 
 function toggleAllSounds() {
@@ -213,7 +236,7 @@ function toggleBackgroundMusic() {
    }
 }
 
-function toggleAllCharaterSounds() {
+function toggleAllCharacterSounds() {
    BUBBLE_ATTACK_SOUND.muted = muteStatus;
    POISON_ATTACK_SOUND.muted = muteStatus;
    SLAP_ATTACK_SOUND.muted = muteStatus;
@@ -239,7 +262,7 @@ function toggleEndScreenSounds() {
 
 function applyMuteStatus() {
    toggleBackgroundMusic();
-   toggleAllCharaterSounds();
+   toggleAllCharacterSounds();
    toggleEnemySounds();
    toggleEndScreenSounds();
 }

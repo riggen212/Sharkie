@@ -11,7 +11,7 @@ class Character extends MovableObject {
    collisionOffsetX = 65;
    collisionOffsetY = 145;
    collisionOffsetWidth = 130;
-   collisionOffseHeight = 210;
+   collisionOffsetHeight = 210;
 
    CHARACTER_IDLE_IMAGES = [
       'img/1_sharkie/1_idle/1.png',
@@ -34,7 +34,7 @@ class Character extends MovableObject {
       'img/1_sharkie/1_idle/18.png',
    ];
 
-   CHARACKTER_LONG_IDLE_IMAGES = [
+   CHARACTER_LONG_IDLE_IMAGES = [
       'img/1_sharkie/2_long_idle/i1.png',
       'img/1_sharkie/2_long_idle/i2.png',
       'img/1_sharkie/2_long_idle/i3.png',
@@ -108,79 +108,120 @@ class Character extends MovableObject {
       this.loadImages(this.CHARACTER_HURT_IMAGES);
       this.loadImages(this.CHARACTER_BUBBLE_ATTACK_IMAGES);
       this.loadImages(this.CHARACTER_POISON_ATTACK_IMAGES);
-      this.loadImages(this.CHARACKTER_LONG_IDLE_IMAGES);
+      this.loadImages(this.CHARACTER_LONG_IDLE_IMAGES);
       this.loadImages(this.CHARACTER_SLAP_ATTACK_IMAGES);
       this.animate();
    }
 
    animate() {
-      this.MOVEMENT_INTERVAL = setInterval(() => {
+      this.startMovementTimer();
+      this.startAnimationTimer();
+      this.startIdleTimer();
+   }
+
+   startAnimationTimer() {
+      this.animationIntervalId = setInterval(() => {
+         this.handleAnimation();
+      }, 120);
+   }
+
+   handleAnimation() {
+      if (this.isDead()) {
+         this.handleDeadAnimation();
+      } else if (this.isHurt()) {
+         this.playHurtAnimation(this.CHARACTER_HURT_IMAGES);
+      } else if (this.bubbleAttacking || this.poisonAttacking || this.slapAttacking) {
+         this.handleAttackAnimation(this.bubbleAttacking, this.poisonAttacking, this.slapAttacking);
+      } else if (this.isSwimming()) {
+         this.handleSwimAnimation();
+      } else this.handleIdleAnimation();
+   }
+
+   handleDeadAnimation() {
+      this.playDeadAnimation(this.CHARACTER_DEAD_IMAGES, this.stopY);
+      lose = true;
+      stopAllIntervals(win, lose);
+   }
+
+   handleSwimAnimation() {
+      this.resetIdleProperties();
+      this.animateObject(this.CHARACTER_SWIM_IMAGES);
+   }
+
+   handleAttackAnimation(bubbleAttack, poisonAttack, slapAttack) {
+      if (bubbleAttack) {
+         this.handleBubbleAttack();
+      } else if (poisonAttack) {
+         this.handlePoisonAttack();
+      } else if (slapAttack) {
+         this.handleSlapAttackAnimation();
+         if (this.currentIndex == 4) this.checkSlapHits();
+      }
+   }
+
+   handleIdleAnimation() {
+      if (this.idleTime == 5) {
+         this.playLongIdleAnimation();
+      } else {
+         this.playLowIdleAnimation();
+      }
+   }
+
+   playLowIdleAnimation() {
+      this.animateObject(this.CHARACTER_IDLE_IMAGES);
+      this.isIdle = true;
+   }
+
+   startMovementTimer() {
+      this.movementIntervalId = setInterval(() => {
          if (!this.isDead()) {
-            this.isMoveRightAllowed();
-            this.isMoveLeftAllowed();
-            this.isMoveUpAllowed();
-            this.isMoveDownAllowed();
+            this.handleHorizontalMovement();
+            this.handleVerticalMovement();
          }
       }, 1000 / 60);
+   }
 
-      this.PLAYED_ANIMATION = setInterval(() => {
-         if (this.isDead()) {
-            this.playDeadAnimation(this.CHARACTER_DEAD_IMAGES, this.stopY);
-            lose = true;
-            stopAllIntervalls(win, lose);
-         } else if (this.isHurt()) {
-            this.playHurtAnimation(this.CHARACTER_HURT_IMAGES);
-         } else if (this.bubbleAttacking) {
-            this.playBubbleAttackAnimation();
-         } else if (this.poisonAttacking) {
-            this.playPoisonAttackAnimation();
-         } else if (this.slapAttacking) {
-            this.playSlapAttackAnimation();
-            if (this.currentIndex == 4) this.checkSlapHits();
-         } else if (this.isSwimming()) {
-            this.resetIdleProperties();
-            this.animateObject(this.CHARACTER_SWIM_IMAGES);
-         } else if (this.idleTime == 5) {
-            this.playLongIdleAnimation();
-         } else {
-            this.animateObject(this.CHARACTER_IDLE_IMAGES);
-            this.isIdle = true;
-         }
-      }, 120);
-
-      this.IDLE_TIMER_INTERVAL = setInterval(() => {
+   startIdleTimer() {
+      this.idleIntervalId = setInterval(() => {
          if (this.isIdle && this.idleTime < 5) this.idleTime++;
       }, 1000);
    }
 
-   isMoveRightAllowed() {
-      if (this.world.keyboard.RIGHT && this.x + this.speed <= this.world.currentLevel.levelWidth * 1800 - (this.world.canvas.width - 100)) {
+   handleHorizontalMovement() {
+      if (this.isMoveRightAllowed()) {
          this.otherDirection = false;
          this.moveRight();
+         this.world.cameraOffsetX = -this.x + 100;
+      }
+      if (this.isMoveLeftAllowed()) {
+         this.otherDirection = true;
+         this.moveLeft();
+         this.world.cameraOffsetX = -this.x + 100;
       }
    }
 
+   handleVerticalMovement() {
+      if (this.isMoveUpAllowed()) this.moveUp();
+      if (this.isMoveDownAllowed()) this.moveDown();
+   }
+
+   isMoveRightAllowed() {
+      return this.world.keyboard.RIGHT && this.x + this.speed <= this.world.currentLevel.levelWidth * 1800 - (this.world.canvas.width - 100);
+   }
    isMoveLeftAllowed() {
-      if (this.world.keyboard.LEFT && this.x - this.speed >= 100) {
-         this.otherDirection = true;
-         this.moveLeft(false);
-      }
+      return this.world.keyboard.LEFT && this.x - this.speed >= 100;
    }
 
    isMoveUpAllowed() {
-      if (this.world.keyboard.UP && this.y + this.speed >= 0 - 130) {
-         this.moveUp();
-      }
+      return this.world.keyboard.UP && this.y + this.speed >= 0 - 130;
    }
 
    isMoveDownAllowed() {
-      if (this.world.keyboard.DOWN && this.y + this.speed <= this.world.canvas.height - this.height + 60) {
-         this.moveDown();
-      }
+      return this.world.keyboard.DOWN && this.y + this.speed <= this.world.canvas.height - this.height + 60;
    }
 
    playLongIdleAnimation() {
-      let index = this.animateObject(this.CHARACKTER_LONG_IDLE_IMAGES);
+      let index = this.animateObject(this.CHARACTER_LONG_IDLE_IMAGES);
       if (index == 0) {
          SNORE_SOUND.currentTime = 0;
          SNORE_SOUND.play();
@@ -204,7 +245,7 @@ class Character extends MovableObject {
       }
    }
 
-   playBubbleAttackAnimation() {
+   handleBubbleAttack() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
       this.animateObject(this.CHARACTER_BUBBLE_ATTACK_IMAGES);
@@ -218,7 +259,7 @@ class Character extends MovableObject {
       }
    }
 
-   playPoisonAttackAnimation() {
+   handlePoisonAttack() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
       this.animateObject(this.CHARACTER_POISON_ATTACK_IMAGES);
@@ -233,7 +274,7 @@ class Character extends MovableObject {
       }
    }
 
-   playSlapAttackAnimation() {
+   handleSlapAttackAnimation() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
       if (this.attackImage === 2) SLAP_ATTACK_SOUND.play();
@@ -258,7 +299,7 @@ class Character extends MovableObject {
    }
 
    isSlapCollided(e) {
-      return this.x + 220 + (this.width - 270) > e.x + e.collisionOffsetX && this.y + 135 + (this.height - 210) > e.y + e.collisionOffsetY && this.x + 220 < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) && this.y + 135 < e.y + e.collisionOffsetY + (e.height - e.collisionOffseHeight);
+      return this.x + 220 + (this.width - 270) > e.x + e.collisionOffsetX && this.y + 135 + (this.height - 210) > e.y + e.collisionOffsetY && this.x + 220 < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) && this.y + 135 < e.y + e.collisionOffsetY + (e.height - e.collisionOffsetHeight);
    }
 
    startAttack(e) {

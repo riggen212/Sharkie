@@ -1,4 +1,4 @@
-class DrawbleObject {
+class DrawableObject {
    x;
    y;
    height;
@@ -30,11 +30,11 @@ class DrawbleObject {
    }
 
    drawFrame(ctx) {
-      if (this instanceof Character || this instanceof Puffer || this instanceof BubbleAttack || this instanceof Coin || this instanceof Jelly || this instanceof PoisonBottle || this instanceof Endboss) {
+      if (this instanceof Character || this instanceof Puffer || this instanceof BubbleAttack || this instanceof Coin || this instanceof Jelly || this instanceof PoisonBottle || this instanceof EndBoss) {
          ctx.beginPath();
          ctx.lineWidth = '2';
-         ctx.strokeStyle = 'blue';
-         ctx.rect(this.x + this.collisionOffsetX, this.y + this.collisionOffsetY, this.width - this.collisionOffsetWidth, this.height - this.collisionOffseHeight);
+         ctx.strokeStyle = 'transparent';
+         ctx.rect(this.x + this.collisionOffsetX, this.y + this.collisionOffsetY, this.width - this.collisionOffsetWidth, this.height - this.collisionOffsetHeight);
          ctx.stroke();
       }
    }

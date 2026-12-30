@@ -6,7 +6,7 @@ const SETTINGS = {
    slapDamage: 150,
    coinPairValue: 6,
    pufferFishPerLevelPart: 2,
-   jellyFishPerLevelPart: 1,
+   jellyfishPerLevelPart: 1,
    coinYPosition: [0, -40, -75, -80, -40, 5],
    poisonBottlePerLevelPair: 2,
    bossTriggerX: 4400,
