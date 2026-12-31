@@ -196,7 +196,7 @@
 
       img {
          grid-row: auto;
-         width: min(100%, 92px);
+         width: min(100%, 64px);
       }
 
       p {
@@ -226,13 +226,20 @@
    }
 
    .instructionsGoal {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      padding: 6px 8px;
+      display: block;
+      padding: 4px 8px;
 
       img {
          display: none;
+      }
+
+      h3,
+      p {
+         display: inline;
+      }
+
+      h3 {
+         margin-inline-end: 6px;
       }
 
       p {
