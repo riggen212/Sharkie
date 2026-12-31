@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
    <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Sharkie</title>
 
-      <link rel="icon" type="image/svg+xml" sizes="any" href="./img/0_landing/favicon.svg" />
+      <link rel="icon" type="image/svg+xml" sizes="any" href="./img/landing/favicon.svg" />
       <link rel="stylesheet" href="style.css" />
       <link rel="stylesheet" href="styles/stage.css" />
       <link rel="stylesheet" href="styles/landing.css" />
-      <link rel="stylesheet" href="styles/end-screen.css" />
+      <link rel="stylesheet" href="styles/endScreen.css" />
       <link rel="stylesheet" href="styles/dialog.css" />
       <link rel="stylesheet" href="styles/instructions.css" />
-      <link rel="stylesheet" href="styles/touch-controls.css" />
+      <link rel="stylesheet" href="styles/touchControls.css" />
       <link rel="stylesheet" href="styles/orientation.css" />
       <link rel="stylesheet" href="styles/legal.css" />
-      <link rel="preload" as="image" href="./img/6_botones/Tittles/You win/win5.png" />
+      <link rel="preload" as="image" href="./img/botones/titles/youWin/win5.png" />
 
       <script src="./classes/keyboard.class.js"></script>
       <script src="./scripts/game.js"></script>
@@ -31,6 +31,7 @@
       <script src="./classes/coin.class.js"></script>
       <script src="./classes/poisonBottle.class.js"></script>
       <script src="./classes/endBoss.class.js"></script>
+      <script src="./classes/bubble.class.js"></script>
       <script src="./classes/bubbleAttack.class.js"></script>
       <script src="./classes/poisonAttack.class.js"></script>
       <script src="./scripts/levels/levelOne.js"></script>
@@ -46,9 +47,11 @@
             <h1 class="highline">Sharkie</h1>
 
             <div class="game-header-actions">
-               <a class="imprintShortcut" href="./legal.html#imprint">Imprint</a>
+               <button id="leaveGame" type="button" aria-label="Back to menu">
+                  <img src="./img/botones/tryAgain/backToMenu.png" alt="" />
+               </button>
                <button id="muteMusic" type="button">
-                  <img id="buttonMuteImage" src="./img/6_botones/soundOn.png" alt="" />
+                  <img id="buttonMuteImage" src="./img/botones/soundOn.png" alt="" />
                </button>
             </div>
          </div>
@@ -56,17 +59,17 @@
          <section id="landing" class="landingSection flexDisplay">
             <div class="landingContent">
                <div class="landingContentLeft flexDisplay">
-                  <img id="animationPicture" src="./img/0_landing/landingSharkie.png" alt="" />
+                  <img id="animationPicture" src="./img/landing/landingSharkie.png" alt="" />
                </div>
 
                <div class="landingContentRight flexDisplay">
                   <div class="landingActions flexDisplay">
                      <button id="startGame">
-                        <img src="./img/6_botones/Start/1.png" alt="" />
+                        <img src="./img/botones/start/frame1.png" alt="" />
                      </button>
 
                      <button id="showInstructions" type="button" aria-haspopup="dialog">
-                        <img src="./img/0_landing/howToPlay.png" alt="How to play" />
+                        <img src="./img/landing/howToPlay.png" alt="How to play" />
                      </button>
                   </div>
                </div>
@@ -83,14 +86,14 @@
                <div class="touch-actions" role="group" aria-label="Touch attacks">
                   <button id="touchBubble" class="touch-action" type="button" aria-label="Blow a bubble">
                      <span class="touch-action-icon" aria-hidden="true">
-                        <img src="./img/1_sharkie/4_attack/bubble_trap/bubble.png" alt="" />
+                        <img src="./img/sharkie/attack/bubbleTrap/bubble.png" alt="" />
                      </span>
                      <span>Bubble</span>
                   </button>
 
                   <button id="touchPoison" class="touch-action" type="button" aria-label="Blow a poison bubble">
                      <span class="touch-action-icon" aria-hidden="true">
-                        <img src="./img/1_sharkie/4_attack/bubble_trap/poisonedBubble.png" alt="" />
+                        <img src="./img/sharkie/attack/bubbleTrap/poisonedBubble.png" alt="" />
                      </span>
                      <span>Poison</span>
                   </button>
@@ -103,17 +106,36 @@
                   </button>
                </div>
             </div>
+
+            <dl class="desktopControls" aria-label="Keyboard controls">
+               <div>
+                  <dt><img src="./img/botones/key/arrowKeys.png" alt="Arrow keys" /></dt>
+                  <dd>Swim</dd>
+               </div>
+               <div>
+                  <dt><img src="./img/botones/key/spaceBarKey.png" alt="Space bar" /></dt>
+                  <dd>Blow a bubble</dd>
+               </div>
+               <div>
+                  <dt><img src="./img/botones/key/dKey.png" alt="D" /></dt>
+                  <dd>Poison bubble</dd>
+               </div>
+               <div>
+                  <dt><img src="./img/landing/sKey.png" alt="S" /></dt>
+                  <dd>Tail slap</dd>
+               </div>
+            </dl>
          </section>
 
          <section id="endScreen" class="landingSection isHidden" data-result="">
             <div class="endScreenContent">
                <div id="endScreenActions" class="endScreenActions isHidden">
                   <button id="tryAgain">
-                     <img src="img/6_botones/Try again/recurso1.png" alt="" />
+                     <img src="img/botones/tryAgain/recurso1.png" alt="" />
                   </button>
 
                   <button id="backToMenu">
-                     <img src="img/6_botones/Try again/backToMenu.png" alt="" />
+                     <img src="img/botones/tryAgain/backToMenu.png" alt="" />
                   </button>
                </div>
                <img id="endImage" class="endScreenImage" alt="" />
@@ -124,7 +146,6 @@
       <div class="rotateHint">
          <section class="rotateHintPanel dialogPanel" aria-labelledby="rotateHintTitle">
             <h2 id="rotateHintTitle">Switch to landscape to play.</h2>
-            <a class="imprintShortcut" href="./legal.html#imprint">Imprint</a>
          </section>
       </div>
 
@@ -146,32 +167,67 @@
 
          <div class="instructionsContent">
             <section class="instructionsGoal" aria-labelledby="instructionsGoalTitle">
-               <img src="./img/0_landing/landingSharkie.png" alt="" width="1595" height="986" />
+               <img src="./img/landing/landingSharkie.png" alt="" width="1595" height="986" />
                <h3 id="instructionsGoalTitle">Your Goal</h3>
                <p>Dodge enemies, collect poison bottles, and defeat the end boss.</p>
             </section>
 
             <section class="instructionsControls" aria-labelledby="instructionsControlsTitle">
                <h3 id="instructionsControlsTitle">Controls</h3>
-               <dl class="instructionsKeys">
+               <dl class="instructionsKeys instructionsKeyboard">
                   <div>
-                     <dt><img class="instructionsKeyArrows" src="./img/6_botones/Key/arrow keys.png" alt="Arrow keys" /></dt>
+                     <dt><img class="instructionsKeyArrows" src="./img/botones/key/arrowKeys.png" alt="Arrow keys" /></dt>
                      <dd>Swim</dd>
                   </div>
 
                   <div>
-                     <dt><img class="instructionsKeySpace" src="./img/6_botones/Key/space bar key.png" alt="Space bar" /></dt>
+                     <dt><img class="instructionsKeySpace" src="./img/botones/key/spaceBarKey.png" alt="Space bar" /></dt>
                      <dd>Blow a bubble</dd>
                   </div>
 
                   <div>
-                     <dt><img src="./img/6_botones/Key/d key.png" alt="D" /></dt>
+                     <dt><img src="./img/botones/key/dKey.png" alt="D" /></dt>
                      <dd>Blow a poison bubble <span>Uses one dose of poison</span></dd>
                   </div>
 
                   <div>
-                     <dt><img src="./img/0_landing/sKey.png" alt="S" /></dt>
+                     <dt><img src="./img/landing/sKey.png" alt="S" /></dt>
                      <dd>Tail slap</dd>
+                  </div>
+               </dl>
+
+               <dl class="instructionsKeys instructionsTouch">
+                  <div>
+                     <dt>
+                        <span class="touch-joystick" aria-hidden="true"><span class="touch-joystick-knob"></span></span>
+                        <span class="instructionsTouchName">Joystick</span>
+                     </dt>
+                     <dd>Drag to swim.</dd>
+                  </div>
+                  <div>
+                     <dt>
+                        <span class="touch-action-icon" aria-hidden="true">
+                           <img src="./img/sharkie/attack/bubbleTrap/bubble.png" alt="" />
+                        </span>
+                        <span class="instructionsTouchName">Bubble</span>
+                     </dt>
+                     <dd>Tap to blow a bubble.</dd>
+                  </div>
+                  <div>
+                     <dt>
+                        <span class="touch-action-icon" aria-hidden="true">
+                           <img src="./img/sharkie/attack/bubbleTrap/poisonedBubble.png" alt="" />
+                        </span>
+                        <span class="instructionsTouchName">Poison</span>
+                     </dt>
+                     <dd>Tap to fire. <span>Uses one dose.</span></dd>
+                  </div>
+                  <div>
+                     <dt>
+                        <span class="touch-action-icon" aria-hidden="true"><span class="touch-fin-icon"></span></span>
+                        <span class="instructionsTouchName">Slap</span>
+                     </dt>
+                     <dd>Tap to swing your tail.</dd>
                   </div>
                </dl>
             </section>

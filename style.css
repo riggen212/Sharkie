@@ -12,7 +12,7 @@
 
 @font-face {
    font-family: 'Luckiest Guy';
-   src: url('fonts/luckiest_guy/LuckiestGuy-Regular.ttf') format('truetype');
+   src: url('font/luckiestGuyRegular.ttf') format('truetype');
 }
 
 body {
@@ -22,7 +22,7 @@ body {
    min-height: 100dvh;
 
    background-color: #061b49;
-   background-image: url('img/3_background/landing-reef-extended.png');
+   background-image: url('img/background/landingReefExtended.png');
    background-size: cover;
    background-position: center 56%;
    background-repeat: no-repeat;

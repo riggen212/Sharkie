@@ -35,6 +35,7 @@ class DrawableObject {
 
    /**
     * Loads images into the cache so animations can reuse them.
+    * The list callback loads one animation frame and stores it in the image cache.
     * @param {string[]} arr - Paths to the images to load.
     */
    loadImages(arr) {

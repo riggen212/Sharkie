@@ -29,9 +29,9 @@ class Level {
    layerStartOne = 0;
    layerStartTwo = 900;
 
-   backgroundFolderPath = 'img/3_background/legacy/layers/';
-   backgroundImages = ['_water/d', '_fondo_2/d', '_fondo_1/d', '_floor/d', '_light/'];
-   symbols = ['img/4_marcadores/green/100_copia_5.png', 'img/4_marcadores/green/100_copia_3.png', 'img/4_marcadores/green/100_copia_6.png'];
+   backgroundFolderPath = 'img/background/legacy/layers/';
+   backgroundImages = ['Water', 'Fondo2', 'Fondo1', 'Floor', 'Light'];
+   symbols = ['img/marcadores/green/copia100Variant5.png', 'img/marcadores/green/copia100Variant3.png', 'img/marcadores/green/copia100Variant6.png'];
 
    /**
     * Creates the level sections and the status bar using the supplied settings.
@@ -147,7 +147,7 @@ class Level {
     */
    createBackgroundPart(numb, layer, layerStart, otherDirection) {
       for (let i = 0; i < 5; i++) {
-         let path = this.backgroundFolderPath + numb + this.backgroundImages[i] + layer + '.png';
+         let path = this.backgroundFolderPath + 'layer' + numb + this.backgroundImages[i] + '/frame' + layer + '.png';
          this.backgroundObjects.push(new BackgroundObject(path, layerStart, otherDirection));
          numb--;
       }

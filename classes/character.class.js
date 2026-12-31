@@ -14,85 +14,85 @@ class Character extends MovableObject {
    collisionOffsetHeight = 210;
 
    CHARACTER_IDLE_IMAGES = [
-      'img/1_sharkie/1_idle/1.png',
-      'img/1_sharkie/1_idle/2.png',
-      'img/1_sharkie/1_idle/3.png',
-      'img/1_sharkie/1_idle/4.png',
-      'img/1_sharkie/1_idle/5.png',
-      'img/1_sharkie/1_idle/6.png',
-      'img/1_sharkie/1_idle/7.png',
-      'img/1_sharkie/1_idle/8.png',
-      'img/1_sharkie/1_idle/9.png',
-      'img/1_sharkie/1_idle/10.png',
-      'img/1_sharkie/1_idle/11.png',
-      'img/1_sharkie/1_idle/12.png',
-      'img/1_sharkie/1_idle/13.png',
-      'img/1_sharkie/1_idle/14.png',
-      'img/1_sharkie/1_idle/15.png',
-      'img/1_sharkie/1_idle/16.png',
-      'img/1_sharkie/1_idle/17.png',
-      'img/1_sharkie/1_idle/18.png',
+      'img/sharkie/idle/frame1.png',
+      'img/sharkie/idle/frame2.png',
+      'img/sharkie/idle/frame3.png',
+      'img/sharkie/idle/frame4.png',
+      'img/sharkie/idle/frame5.png',
+      'img/sharkie/idle/frame6.png',
+      'img/sharkie/idle/frame7.png',
+      'img/sharkie/idle/frame8.png',
+      'img/sharkie/idle/frame9.png',
+      'img/sharkie/idle/frame10.png',
+      'img/sharkie/idle/frame11.png',
+      'img/sharkie/idle/frame12.png',
+      'img/sharkie/idle/frame13.png',
+      'img/sharkie/idle/frame14.png',
+      'img/sharkie/idle/frame15.png',
+      'img/sharkie/idle/frame16.png',
+      'img/sharkie/idle/frame17.png',
+      'img/sharkie/idle/frame18.png',
    ];
 
    CHARACTER_LONG_IDLE_IMAGES = [
-      'img/1_sharkie/2_long_idle/i1.png',
-      'img/1_sharkie/2_long_idle/i2.png',
-      'img/1_sharkie/2_long_idle/i3.png',
-      'img/1_sharkie/2_long_idle/i4.png',
-      'img/1_sharkie/2_long_idle/i5.png',
-      'img/1_sharkie/2_long_idle/i6.png',
-      'img/1_sharkie/2_long_idle/i7.png',
-      'img/1_sharkie/2_long_idle/i8.png',
-      'img/1_sharkie/2_long_idle/i9.png',
-      'img/1_sharkie/2_long_idle/i10.png',
-      'img/1_sharkie/2_long_idle/i11.png',
-      'img/1_sharkie/2_long_idle/i12.png',
-      'img/1_sharkie/2_long_idle/i13.png',
-      'img/1_sharkie/2_long_idle/i14.png',
+      'img/sharkie/longIdle/i1.png',
+      'img/sharkie/longIdle/i2.png',
+      'img/sharkie/longIdle/i3.png',
+      'img/sharkie/longIdle/i4.png',
+      'img/sharkie/longIdle/i5.png',
+      'img/sharkie/longIdle/i6.png',
+      'img/sharkie/longIdle/i7.png',
+      'img/sharkie/longIdle/i8.png',
+      'img/sharkie/longIdle/i9.png',
+      'img/sharkie/longIdle/i10.png',
+      'img/sharkie/longIdle/i11.png',
+      'img/sharkie/longIdle/i12.png',
+      'img/sharkie/longIdle/i13.png',
+      'img/sharkie/longIdle/i14.png',
    ];
 
-   CHARACTER_SWIM_IMAGES = ['img/1_sharkie/3_swim/1.png', 'img/1_sharkie/3_swim/2.png', 'img/1_sharkie/3_swim/3.png', 'img/1_sharkie/3_swim/4.png', 'img/1_sharkie/3_swim/5.png', 'img/1_sharkie/3_swim/6.png'];
+   CHARACTER_SWIM_IMAGES = ['img/sharkie/swim/frame1.png', 'img/sharkie/swim/frame2.png', 'img/sharkie/swim/frame3.png', 'img/sharkie/swim/frame4.png', 'img/sharkie/swim/frame5.png', 'img/sharkie/swim/frame6.png'];
 
    CHARACTER_DEAD_IMAGES = [
-      'img/1_sharkie/6.dead/1_poisoned/1.png',
-      'img/1_sharkie/6.dead/1_poisoned/2.png',
-      'img/1_sharkie/6.dead/1_poisoned/3.png',
-      'img/1_sharkie/6.dead/1_poisoned/4.png',
-      'img/1_sharkie/6.dead/1_poisoned/5.png',
-      'img/1_sharkie/6.dead/1_poisoned/6.png',
-      'img/1_sharkie/6.dead/1_poisoned/7.png',
-      'img/1_sharkie/6.dead/1_poisoned/8.png',
-      'img/1_sharkie/6.dead/1_poisoned/9.png',
-      'img/1_sharkie/6.dead/1_poisoned/10.png',
-      'img/1_sharkie/6.dead/1_poisoned/11.png',
-      'img/1_sharkie/6.dead/1_poisoned/12.png',
+      'img/sharkie/dead/poisoned/frame1.png',
+      'img/sharkie/dead/poisoned/frame2.png',
+      'img/sharkie/dead/poisoned/frame3.png',
+      'img/sharkie/dead/poisoned/frame4.png',
+      'img/sharkie/dead/poisoned/frame5.png',
+      'img/sharkie/dead/poisoned/frame6.png',
+      'img/sharkie/dead/poisoned/frame7.png',
+      'img/sharkie/dead/poisoned/frame8.png',
+      'img/sharkie/dead/poisoned/frame9.png',
+      'img/sharkie/dead/poisoned/frame10.png',
+      'img/sharkie/dead/poisoned/frame11.png',
+      'img/sharkie/dead/poisoned/frame12.png',
    ];
 
-   CHARACTER_HURT_IMAGES = ['img/1_sharkie/5_hurt/2_electric_shock/1.png', 'img/1_sharkie/5_hurt/2_electric_shock/2.png', 'img/1_sharkie/5_hurt/2_electric_shock/3.png'];
+   CHARACTER_HURT_IMAGES = ['img/sharkie/hurt/electricShock/frame1.png', 'img/sharkie/hurt/electricShock/frame2.png', 'img/sharkie/hurt/electricShock/frame3.png'];
 
    CHARACTER_BUBBLE_ATTACK_IMAGES = [
-      'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/1.png',
-      'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/2.png',
-      'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/3.png',
-      'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/4.png',
-      'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/5.png',
-      'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/6.png',
-      'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/7.png',
-      'img/1_sharkie/4_attack/bubble_trap/op1_(with_bubble_formation)/8.png',
+      'img/sharkie/attack/bubbleTrap/op1WithBubbleFormation/frame1.png',
+      'img/sharkie/attack/bubbleTrap/op1WithBubbleFormation/frame2.png',
+      'img/sharkie/attack/bubbleTrap/op1WithBubbleFormation/frame3.png',
+      'img/sharkie/attack/bubbleTrap/op1WithBubbleFormation/frame4.png',
+      'img/sharkie/attack/bubbleTrap/op1WithBubbleFormation/frame5.png',
+      'img/sharkie/attack/bubbleTrap/op1WithBubbleFormation/frame6.png',
+      'img/sharkie/attack/bubbleTrap/op1WithBubbleFormation/frame7.png',
+      'img/sharkie/attack/bubbleTrap/op1WithBubbleFormation/frame8.png',
    ];
 
    CHARACTER_POISON_ATTACK_IMAGES = [
-      'img/1_sharkie/4_attack/bubble_trap/for_whale/1.png',
-      'img/1_sharkie/4_attack/bubble_trap/for_whale/2.png',
-      'img/1_sharkie/4_attack/bubble_trap/for_whale/3.png',
-      'img/1_sharkie/4_attack/bubble_trap/for_whale/4.png',
-      'img/1_sharkie/4_attack/bubble_trap/for_whale/5.png',
-      'img/1_sharkie/4_attack/bubble_trap/for_whale/6.png',
-      'img/1_sharkie/4_attack/bubble_trap/for_whale/7.png',
-      'img/1_sharkie/4_attack/bubble_trap/for_whale/8.png',
+      'img/sharkie/attack/bubbleTrap/forWhale/frame1.png',
+      'img/sharkie/attack/bubbleTrap/forWhale/frame2.png',
+      'img/sharkie/attack/bubbleTrap/forWhale/frame3.png',
+      'img/sharkie/attack/bubbleTrap/forWhale/frame4.png',
+      'img/sharkie/attack/bubbleTrap/forWhale/frame5.png',
+      'img/sharkie/attack/bubbleTrap/forWhale/frame6.png',
+      'img/sharkie/attack/bubbleTrap/forWhale/frame7.png',
+      'img/sharkie/attack/bubbleTrap/forWhale/frame8.png',
    ];
 
-   CHARACTER_SLAP_ATTACK_IMAGES = ['img/1_sharkie/4_attack/fin_slap/1.png', 'img/1_sharkie/4_attack/fin_slap/2.png', 'img/1_sharkie/4_attack/fin_slap/3.png', 'img/1_sharkie/4_attack/fin_slap/4.png', 'img/1_sharkie/4_attack/fin_slap/5.png', 'img/1_sharkie/4_attack/fin_slap/6.png', 'img/1_sharkie/4_attack/fin_slap/7.png', 'img/1_sharkie/4_attack/fin_slap/8.png'];
+   CHARACTER_SLAP_ATTACK_IMAGES = ['img/sharkie/attack/finSlap/frame1.png', 'img/sharkie/attack/finSlap/frame2.png', 'img/sharkie/attack/finSlap/frame3.png', 'img/sharkie/attack/finSlap/frame4.png', 'img/sharkie/attack/finSlap/frame5.png', 'img/sharkie/attack/finSlap/frame6.png', 'img/sharkie/attack/finSlap/frame7.png', 'img/sharkie/attack/finSlap/frame8.png'];
 
    world;
    attackImage = 0;
@@ -102,7 +102,7 @@ class Character extends MovableObject {
 
    /** Loads Sharkie's images and starts the character timers. */
    constructor() {
-      super().loadImage('img/1_sharkie/1_idle/1.png');
+      super().loadImage('img/sharkie/idle/frame1.png');
       this.loadImages(this.CHARACTER_IDLE_IMAGES);
       this.loadImages(this.CHARACTER_SWIM_IMAGES);
       this.loadImages(this.CHARACTER_DEAD_IMAGES);
@@ -121,11 +121,12 @@ class Character extends MovableObject {
       this.startIdleTimer();
    }
 
-   /** Starts the timer that updates Sharkie's animation. */
+   /**
+    * Starts the timer that updates Sharkie's animation.
+    * The timer callback updates Sharkie’s animation.
+    */
    startAnimationTimer() {
-      this.animationIntervalId = setInterval(() => {
-         this.handleAnimation();
-      }, 120);
+      this.animationIntervalId = setInterval(() => this.handleAnimation(), 120);
    }
 
    /** Chooses Sharkie's animation based on the current state. */
@@ -186,7 +187,10 @@ class Character extends MovableObject {
       this.isIdle = true;
    }
 
-   /** Starts the timer that moves Sharkie while alive. */
+   /**
+    * Starts the timer that moves Sharkie while alive.
+    * The timer callback moves Sharkie while he is alive.
+    */
    startMovementTimer() {
       this.movementIntervalId = setInterval(() => {
          if (!this.isDead()) {
@@ -196,7 +200,10 @@ class Character extends MovableObject {
       }, 1000 / 60);
    }
 
-   /** Counts how long Sharkie has been idle, up to five seconds. */
+   /**
+    * Counts how long Sharkie has been idle, up to five seconds.
+    * The timer callback adds one second while Sharkie is idle, up to five seconds.
+    */
    startIdleTimer() {
       this.idleIntervalId = setInterval(() => {
          if (this.isIdle && this.idleTime < 5) this.idleTime++;
@@ -208,12 +215,12 @@ class Character extends MovableObject {
       if (this.isMoveRightAllowed()) {
          this.otherDirection = false;
          this.moveRight();
-         this.world.cameraOffsetX = -this.x + 100;
+         this.updateCameraPosition();
       }
       if (this.isMoveLeftAllowed()) {
          this.otherDirection = true;
          this.moveLeft();
-         this.world.cameraOffsetX = -this.x + 100;
+         this.updateCameraPosition();
       }
    }
 
@@ -228,14 +235,16 @@ class Character extends MovableObject {
     * @returns {boolean} True when Sharkie can move right.
     */
    isMoveRightAllowed() {
-      return this.world.keyboard.RIGHT && this.x + this.speed <= this.world.currentLevel.levelWidth * 1800 - (this.world.canvas.width - 100);
+      let levelWidth = this.world.currentLevel.levelWidth * 1800;
+      return this.world.keyboard.RIGHT && this.x + this.speed + this.width <= levelWidth;
    }
+
    /**
     * Checks the left key and the level's left boundary.
     * @returns {boolean} True when Sharkie can move left.
     */
    isMoveLeftAllowed() {
-      return this.world.keyboard.LEFT && this.x - this.speed >= 100;
+      return this.world.keyboard.LEFT && this.x - this.speed >= 0;
    }
 
    /**
@@ -243,7 +252,7 @@ class Character extends MovableObject {
     * @returns {boolean} True when Sharkie can move up.
     */
    isMoveUpAllowed() {
-      return this.world.keyboard.UP && this.y + this.speed >= 0 - 130;
+      return this.world.keyboard.UP && this.y - this.speed >= -130;
    }
 
    /**
@@ -254,26 +263,29 @@ class Character extends MovableObject {
       return this.world.keyboard.DOWN && this.y + this.speed <= this.world.canvas.height - this.height + 60;
    }
 
+   /** Keeps the camera within the level as Sharkie swims. */
+   updateCameraPosition() {
+      let levelWidth = this.world.currentLevel.levelWidth * 1800;
+      let minCameraOffset = this.world.canvas.width - levelWidth;
+      let cameraOffset = -this.x + 100;
+
+      this.world.cameraOffsetX = Math.max(minCameraOffset, Math.min(0, cameraOffset));
+   }
+
    /** Advances the sleep animation and plays a snore at the start of each loop. */
    playLongIdleAnimation() {
       let index = this.animateObject(this.CHARACTER_LONG_IDLE_IMAGES);
       if (index == 0) {
          SNORE_SOUND.currentTime = 0;
-         SNORE_SOUND.play();
+         playGameSound(SNORE_SOUND);
       }
-   }
-
-   /** Clears Sharkie's idle flag and resets the idle timer count. */
-   resetIdleProperties() {
-      this.idleTime = 0;
-      this.isIdle = false;
    }
 
    /** Advances Sharkie's hurt animation and plays the damage sound. */
    playHurtAnimation() {
       this.resetIdleProperties();
       if (this.hurtImage === 0) this.currentImage = 0;
-      CHARACTER_DAMAGE_SOUND.play();
+      playGameSound(CHARACTER_DAMAGE_SOUND);
       this.animateObject(this.CHARACTER_HURT_IMAGES);
       this.hurtImage++;
       if (this.hurtImage === this.CHARACTER_HURT_IMAGES.length) {
@@ -290,9 +302,9 @@ class Character extends MovableObject {
       this.attackImage++;
       if (this.attackImage === this.CHARACTER_BUBBLE_ATTACK_IMAGES.length) {
          this.attackImage = 0;
-         let bubble = new BubbleAttack(this.x, this.y);
+         let bubble = new BubbleAttack(this.x, this.y, this.otherDirection);
          this.world.bubbleAttack.push(bubble);
-         BUBBLE_ATTACK_SOUND.play();
+         playGameSound(BUBBLE_ATTACK_SOUND);
          this.bubbleAttacking = false;
       }
    }
@@ -305,19 +317,25 @@ class Character extends MovableObject {
       this.attackImage++;
       if (this.attackImage === this.CHARACTER_POISON_ATTACK_IMAGES.length) {
          this.attackImage = 0;
-         let bubble = new PoisonAttack(this.x, this.y);
+         let bubble = new PoisonAttack(this.x, this.y, this.otherDirection);
          this.world.poisonAttack.push(bubble);
-         POISON_ATTACK_SOUND.play();
+         this.playAttackSound();
          this.poison -= 1;
          this.poisonAttacking = false;
       }
+   }
+
+   /** Sets the poison bubble sound to half volume and plays it. */
+   playAttackSound() {
+      POISON_ATTACK_SOUND.volume = 0.5;
+      playGameSound(POISON_ATTACK_SOUND);
    }
 
    /** Advances the tail slap animation and plays the slap sound on the third frame. */
    handleSlapAttackAnimation() {
       this.resetIdleProperties();
       if (this.attackImage === 0) this.currentImage = 0;
-      if (this.attackImage === 2) SLAP_ATTACK_SOUND.play();
+      if (this.attackImage === 2) playGameSound(SLAP_ATTACK_SOUND);
       this.currentIndex = this.animateObject(this.CHARACTER_SLAP_ATTACK_IMAGES);
       this.attackImage++;
       if (this.attackImage === this.CHARACTER_SLAP_ATTACK_IMAGES.length) {
@@ -341,11 +359,18 @@ class Character extends MovableObject {
 
    /**
     * Checks whether Sharkie's tail slap overlaps an enemy's collision area.
-    * @param {MovableObject} e - The enemy to check.
+    * @param {MovableObject} enemy - The enemy to check.
     * @returns {boolean} True when the tail slap overlaps the enemy.
     */
-   isSlapCollided(e) {
-      return this.x + 220 + (this.width - 270) > e.x + e.collisionOffsetX && this.y + 135 + (this.height - 210) > e.y + e.collisionOffsetY && this.x + 220 < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) && this.y + 135 < e.y + e.collisionOffsetY + (e.height - e.collisionOffsetHeight);
+   isSlapCollided(enemy) {
+      const slapWidth = this.width - 270;
+      const leftSlapShift = 30;
+      const slapOffsetX = this.otherDirection ? this.width - 220 - slapWidth - leftSlapShift : 220;
+      const slapLeft = this.x + slapOffsetX;
+      const slapTop = this.y + 135;
+      const enemyLeft = enemy.x + enemy.collisionOffsetX;
+      const enemyTop = enemy.y + enemy.collisionOffsetY;
+      return slapLeft + slapWidth > enemyLeft && slapLeft < enemyLeft + (enemy.width - enemy.collisionOffsetWidth) && slapTop + (this.height - 210) > enemyTop && slapTop < enemyTop + (enemy.height - enemy.collisionOffsetHeight);
    }
 
    /**

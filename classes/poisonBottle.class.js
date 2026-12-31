@@ -7,7 +7,7 @@ class PoisonBottle extends MovableObject {
    collisionOffsetHeight = 10;
 
    POISON_BOTTLE_IMAGES = [
-    'img/4_marcadores/posión/dark - right.png'
+    'img/marcadores/posion/darkRight.png'
    ];
 
    /**
@@ -16,7 +16,7 @@ class PoisonBottle extends MovableObject {
     * @param {number} y - Vertical position in the level, in pixels.
     */
    constructor(x, y) {
-      super().loadImage('img/4_marcadores/posión/dark - right.png');
+      super().loadImage('img/marcadores/posion/darkRight.png');
       this.x = x;
       this.y = y;
    }

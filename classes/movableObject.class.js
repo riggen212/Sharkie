@@ -11,11 +11,18 @@ class MovableObject extends DrawableObject {
    movementIntervalId;
    animationIntervalId;
    gravityIntervalId;
+   deathAscentIntervalId;
+   deathResultTimeoutId;
 
    hurtImage = 0;
    deadImage = 0;
    idleTime = 0;
    isIdle = false;
+
+   /** Starts the timer that moves the object to the left. */
+   startLeftMovementTimer() {
+      this.movementIntervalId = setInterval(() => this.moveLeft(), 1000 / 60);
+   }
 
    /** Moves the object left by its current speed. */
    moveLeft() {
@@ -40,14 +47,14 @@ class MovableObject extends DrawableObject {
    /**
     * Checks whether this object's collision area overlaps another object's collision area.
     * @param {DrawableObject} e - The object whose collision area is checked.
-    * @param {number} range - Extra horizontal reach toward the other object's left edge, in pixels.
+    * @param {number} range - Extra horizontal reach on either side, in pixels.
     * @returns {boolean} True when the collision areas overlap within the given reach.
     */
    isColliding(e, range) {
       return (
          this.x + this.collisionOffsetX + (this.width - this.collisionOffsetWidth) > e.x + e.collisionOffsetX - range &&
          this.y + this.collisionOffsetY + (this.height - this.collisionOffsetHeight) > e.y + e.collisionOffsetY &&
-         this.x + this.collisionOffsetX < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) &&
+         this.x + this.collisionOffsetX < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) + range &&
          this.y + this.collisionOffsetY < e.y + e.collisionOffsetY + (e.height - e.collisionOffsetHeight)
       );
    }
@@ -87,6 +94,7 @@ class MovableObject extends DrawableObject {
 
    /**
     * Starts a timer that makes the object sink while the up input is released.
+    * The timer callback applies one gravity step while the character is alive.
     * @param {World} world - The game world that provides the movement inputs.
     */
    applyGravity(world) {
@@ -115,13 +123,12 @@ class MovableObject extends DrawableObject {
 
    /**
     * Starts a timer that loops through the supplied animation frames.
+    * The timer callback shows the next frame of the animation.
     * @param {string[]} images - Paths to the frames in display order.
     */
    animate(images) {
       this.currentImage = 0;
-      setInterval(() => {
-         this.animateObject(images);
-      }, 160);
+      this.animationIntervalId = setInterval(() => this.animateObject(images), 160);
    }
 
    /** Clears the idle flag and resets the idle timer count. */
@@ -139,7 +146,7 @@ class MovableObject extends DrawableObject {
       if (this.hurtImage === 0) this.currentImage = 0;
       if (this.currentImage === 0 && this instanceof Puffer) {
          PUFFER_INFLATE_SOUND.currentTime = 0;
-         PUFFER_INFLATE_SOUND.play();
+         playGameSound(PUFFER_INFLATE_SOUND);
       }
       this.animateObject(imageArray);
       this.hurtImage++;
@@ -171,7 +178,7 @@ class MovableObject extends DrawableObject {
    }
 
    /**
-    * Stops the animation timer and starts the ascent once the last death frame is shown.
+    * Ends Sharkie's death animation or starts an enemy's ascent after the last frame.
     * @param {string[]} imageArray - Paths to the death frames in display order.
     * @param {(number|undefined)} stopY - The vertical position at which the ascent stops, if set.
     */
@@ -180,7 +187,9 @@ class MovableObject extends DrawableObject {
          this.lastHit = 0;
          this.deadImage = 0;
          this.stopAnimation(this.animationIntervalId);
-         this.handleDeathAscent(stopY);
+         if (this instanceof Character) {
+            this.deathResultTimeoutId = setTimeout(showEndScreen, 120);
+         } else this.handleDeathAscent(stopY);
       }
    }
 
@@ -188,23 +197,23 @@ class MovableObject extends DrawableObject {
    playDeathSound() {
       if (this.currentImage === 0) {
          ENEMY_MOVES_UP_SOUND.currentTime = 0;
-         ENEMY_MOVES_UP_SOUND.play();
+         playGameSound(ENEMY_MOVES_UP_SOUND);
       }
    }
 
    /**
-    * Moves the defeated object upward and shows the result screen when Sharkie or the boss
-    * finishes.
+    * Moves a defeated enemy upward and shows the victory screen when the boss finishes.
+    * The timer callback moves the defeated object up or finishes its ascent.
     * @param {(number|undefined)} stopY - The vertical position at which the ascent stops, if set.
     */
    handleDeathAscent(stopY) {
       this.speedY = 0;
-      const interval = setInterval(() => {
+      this.deathAscentIntervalId = setInterval(() => {
          if (this.y > stopY) {
             this.moveUp();
          } else {
-            this.stopAnimation(interval);
-            if ((this instanceof Character && lose) || (this instanceof EndBoss && win)) showEndScreen();
+            this.stopAnimation(this.deathAscentIntervalId);
+            if (this instanceof EndBoss && win) showEndScreen();
          }
       }, 20);
    }

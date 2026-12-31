@@ -110,3 +110,187 @@
       }
    }
 }
+
+.instructionsTouch {
+   display: none;
+}
+
+@media (orientation: landscape) and (pointer: coarse) and (hover: none) {
+   .instructionsKeyboard {
+      display: none;
+   }
+
+   .instructionsTouch {
+      display: grid;
+
+      & > div {
+         grid-template-columns: 92px minmax(0, 1fr);
+         min-height: 32px;
+      }
+
+      dt {
+         display: flex;
+         align-items: center;
+         gap: 8px;
+         font-size: 13px;
+         font-weight: 600;
+      }
+
+      :is(.touch-joystick, .touch-action-icon) {
+         flex: none;
+         width: 32px;
+         height: 32px;
+         pointer-events: none;
+      }
+
+      .touch-joystick::before {
+         inset: 3px;
+      }
+
+      .touch-action-icon img,
+      .touch-fin-icon {
+         width: 18px;
+         height: 18px;
+      }
+   }
+}
+
+@media (orientation: landscape) and (pointer: coarse) and (hover: none) and (max-height: 360px) {
+   .instructionsTouch {
+      font-size: 14px;
+
+      & > div {
+         grid-template-columns: 82px minmax(0, 1fr);
+         gap: 8px;
+      }
+
+      dt {
+         gap: 5px;
+      }
+
+      :is(.touch-joystick, .touch-action-icon) {
+         width: 28px;
+         height: 28px;
+      }
+   }
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+   #gameInstructions {
+      padding-block: 10px;
+   }
+
+   #gameInstructions .page-dialog-header {
+      margin-bottom: 4px;
+   }
+
+   .instructionsContent {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 8px;
+   }
+
+   .instructionsGoal {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 10px;
+
+      img {
+         grid-row: auto;
+         width: min(100%, 92px);
+      }
+
+      p {
+         font-size: 14px;
+         line-height: 1.35;
+      }
+   }
+
+   .instructionsKeyboard > div {
+      min-height: 32px;
+
+      img {
+         max-height: 26px;
+         object-fit: contain;
+      }
+   }
+}
+
+@media (orientation: landscape) and (max-height: 300px) {
+   #gameInstructions {
+      padding-block: 8px;
+   }
+
+   .instructionsContent {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+   }
+
+   .instructionsGoal {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 8px;
+
+      img {
+         display: none;
+      }
+
+      p {
+         font-size: 12px;
+         line-height: 1.25;
+      }
+   }
+
+   #gameInstructions h3 {
+      flex: none;
+      font-size: 17px;
+   }
+
+   .instructionsKeys {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-block-start: 4px;
+
+      & > div {
+         grid-template-columns: 48px minmax(0, 1fr);
+         gap: 5px;
+         min-height: 0;
+         padding: 4px 5px;
+         font-size: 12px;
+      }
+   }
+
+   .instructionsKeyboard img {
+      max-width: 48px;
+      max-height: 24px;
+   }
+
+   .instructionsTouch {
+      & > div {
+         grid-template-columns: 32px minmax(0, 1fr);
+      }
+
+      dt {
+         justify-content: center;
+      }
+
+      .instructionsTouchName {
+         position: absolute;
+         width: 1px;
+         height: 1px;
+         overflow: hidden;
+         clip-path: inset(50%);
+         white-space: nowrap;
+      }
+
+      :is(.touch-joystick, .touch-action-icon) {
+         width: 22px;
+         height: 22px;
+      }
+
+      .touch-action-icon img,
+      .touch-fin-icon {
+         width: 14px;
+         height: 14px;
+      }
+   }
+}

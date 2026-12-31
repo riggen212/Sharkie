@@ -32,7 +32,10 @@ class World {
       this.checkBossAppearance();
    }
 
-   /** Starts checking Sharkie's position and spawns the boss at the trigger point. */
+   /**
+    * Starts checking Sharkie's position and spawns the boss at the trigger point.
+    * The timer callback spawns the boss when Sharkie reaches its trigger point.
+    */
    checkBossAppearance() {
       this.bossAppearanceIntervalId = setInterval(() => {
          if (this.character.x + this.character.width >= this.currentLevel.bossTriggerX) {
@@ -40,13 +43,16 @@ class World {
             this.bossAvailable = true;
             boss.world = this;
             this.currentLevel.endBoss.push(boss);
-            BOSS_INTRO_SOUND.play();
+            playGameSound(BOSS_INTRO_SOUND);
             clearInterval(this.bossAppearanceIntervalId);
          }
       }, 1000 / 60);
    }
 
-   /** Starts a timer that removes enemies and bubbles outside their level limits. */
+   /**
+    * Starts a timer that removes enemies and bubbles outside their level limits.
+    * The timer callback checks for enemies and bubbles that have left the level.
+    */
    isObjectOutsideLevel() {
       this.outsideLevelIntervalId = setInterval(() => {
          this.isFishOutside(this.currentLevel.pufferFish);
@@ -66,37 +72,30 @@ class World {
          if (enemy.x + enemy.width <= 0 || enemy.y + enemy.height < 0) {
             enemy.stopAnimation(enemy.movementIntervalId);
             enemy.stopAnimation(enemy.animationIntervalId);
+            enemy.stopAnimation(enemy.deathAscentIntervalId);
             this.deleteObject(enemyArray, i);
          }
       }
    }
 
-   /** Removes jellyfish that have moved off the left or top edge. */
-   isJellyOutside() {
-      for (let i = this.currentLevel.jellyfish.length - 1; i >= 0; i--) {
-         const enemy = this.currentLevel.jellyfish[i];
-         if (enemy.x + enemy.width <= 0 || enemy.y + enemy.height < 0) {
-            enemy.stopAnimation(enemy.movementIntervalId);
-            enemy.stopAnimation(enemy.animationIntervalId);
-            this.deleteObject(this.currentLevel.jellyfish, i);
-         }
-      }
-   }
-
    /**
-    * Removes bubbles that have reached the right edge of the level.
+    * Removes bubbles that have left the level on either side.
     * @param {(BubbleAttack|PoisonAttack)[]} bubbleArray - The bubble list to check and update.
     */
    isBubbleOutside(bubbleArray) {
       for (let i = bubbleArray.length - 1; i >= 0; i--) {
-         if (bubbleArray[i].x >= this.currentLevel.levelWidth * 1800) {
-            bubbleArray[i].stopAnimation(bubbleArray[i].movementIntervalId);
+         const bubble = bubbleArray[i];
+         if (bubble.x + bubble.width <= 0 || bubble.x >= this.currentLevel.levelWidth * 1800) {
+            bubble.stopAnimation(bubble.movementIntervalId);
             this.deleteObject(bubbleArray, i);
          }
       }
    }
 
-   /** Starts the timer that checks enemy, bubble, and collectible collisions. */
+   /**
+    * Starts the timer that checks enemy, bubble, and collectible collisions.
+    * The timer callback checks for collisions once per timer tick.
+    */
    startCollisionTimer() {
       this.collisionIntervalId = setInterval(() => {
          this.handleCharacterEnemyCollisions();
@@ -105,7 +104,12 @@ class World {
       }, 120);
    }
 
-   /** Checks Sharkie's collisions with living regular enemies and the boss. */
+   /**
+    * Checks Sharkie's collisions with living regular enemies and the boss.
+    * The list callback checks Sharkie’s contact with one living pufferfish.
+    * The list callback checks Sharkie’s contact with one living jellyfish.
+    * The list callback checks whether Sharkie is within reach of one boss.
+    */
    handleCharacterEnemyCollisions() {
       this.currentLevel.pufferFish.forEach((enemy) => {
          if (enemy instanceof Puffer && !enemy.isDead()) this.handleCharacterEnemyCollision(enemy);
@@ -128,7 +132,11 @@ class World {
       }
    }
 
-   /** Checks whether Sharkie has picked up a coin or a poison bottle. */
+   /**
+    * Checks whether Sharkie has picked up a coin or a poison bottle.
+    * The list callback checks whether Sharkie collects one coin.
+    * The list callback checks whether Sharkie collects one poison bottle.
+    */
    handleCollectibleCollisions() {
       this.currentLevel.coins.forEach((coin, index) => {
          if (coin instanceof Coin) this.handleCoinCollision(coin, index);
@@ -192,7 +200,10 @@ class World {
       this.drawStatusBarValues();
    }
 
-   /** Schedules the next canvas frame and stores its request ID. */
+   /**
+    * Schedules the next canvas frame and stores its request ID.
+    * The frame callback draws the next frame of the game.
+    */
    repeatDrawWorld() {
       let self = this;
       this.drawFrameId = requestAnimationFrame(function () {
@@ -243,6 +254,7 @@ class World {
 
    /**
     * Draws each object in the supplied list.
+    * The list callback draws one object on the map.
     * @param {DrawableObject[]} obj - The objects to draw.
     */
    addObjectsToMap(obj) {
@@ -278,12 +290,10 @@ class World {
    handleCharacterEnemyCollision(e) {
       if (e instanceof EndBoss) {
          if (this.character.isColliding(e, e.range)) e.attack = true;
+      } else if (e instanceof Jelly) {
+         if (e.checkCharacterContact(this.character.isColliding(e, 0))) this.character.hit(this.currentLevel.enemyDamage);
       } else if (this.character.isColliding(e, 0)) {
          this.character.hit(this.currentLevel.enemyDamage);
-      }
-      if (e instanceof Jelly && this.character.isColliding(e, 0)) {
-         JELLY_STING_SOUND.currentTime = 0;
-         JELLY_STING_SOUND.play();
       }
    }
 
@@ -321,7 +331,7 @@ class World {
          if (enemy.isColliding(bubble, 0) && !enemy.isDead()) {
             enemy.hit(damage);
             ENEMY_DAMAGE_SOUND.currentTime = 0;
-            ENEMY_DAMAGE_SOUND.play();
+            playGameSound(ENEMY_DAMAGE_SOUND);
             this.deleteObject(bubbleArray, bubbleIndex);
             bubble.stopAnimation(bubble.movementIntervalId);
             return true;
@@ -338,7 +348,7 @@ class World {
    handleCoinCollision(coin, coinIndex) {
       if (this.character.isColliding(coin, 0)) {
          COLLECT_COIN_SOUND.currentTime = 0;
-         COLLECT_COIN_SOUND.play();
+         playGameSound(COLLECT_COIN_SOUND);
          this.character.coins += 1;
          this.deleteObject(this.currentLevel.coins, coinIndex);
       }
@@ -352,7 +362,7 @@ class World {
    handlePoisonBottleCollision(poisonBottle, bottleIndex) {
       if (this.character.isColliding(poisonBottle, 0)) {
          COLLECT_POISON_SOUND.currentTime = 0;
-         COLLECT_POISON_SOUND.play();
+         playGameSound(COLLECT_POISON_SOUND);
          this.character.poison += 1;
          this.deleteObject(this.currentLevel.poisonBottle, bottleIndex);
       }

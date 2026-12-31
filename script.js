@@ -5,12 +5,12 @@ let win = false;
 let lose = false;
 let muteStatus = localStorage.getItem('mute') === 'true';
 
-const START_IMAGES = ['img/6_botones/Start/1.png', 'img/6_botones/Start/2.png', 'img/6_botones/Start/3.png', 'img/6_botones/Start/4.png'];
-const WINNER_IMAGES = ['img/6_botones/Tittles/You win/win1.png', 'img/6_botones/Tittles/You win/win2.png', 'img/6_botones/Tittles/You win/win3.png', 'img/6_botones/Tittles/You win/win4.png', 'img/6_botones/Tittles/You win/win5.png'];
+const START_IMAGES = ['img/botones/start/frame1.png', 'img/botones/start/frame2.png', 'img/botones/start/frame3.png', 'img/botones/start/frame4.png'];
+const WINNER_IMAGES = ['img/botones/titles/youWin/win1.png', 'img/botones/titles/youWin/win2.png', 'img/botones/titles/youWin/win3.png', 'img/botones/titles/youWin/win4.png', 'img/botones/titles/youWin/win5.png'];
 
-const TRY_AGAIN_IMAGES = ['img/6_botones/Try again/recurso1.png', 'img/6_botones/Try again/recurso2.png', 'img/6_botones/Try again/recurso3.png', 'img/6_botones/Try again/recurso4.png'];
+const TRY_AGAIN_IMAGES = ['img/botones/tryAgain/recurso1.png', 'img/botones/tryAgain/recurso2.png', 'img/botones/tryAgain/recurso3.png', 'img/botones/tryAgain/recurso4.png'];
 
-const GAME_OVER_IMAGES = ['img/6_botones/Tittles/Game Over/recurso1.png', 'img/6_botones/Tittles/Game Over/recurso2.png', 'img/6_botones/Tittles/Game Over/recurso3.png', 'img/6_botones/Tittles/Game Over/recurso4.png', 'img/6_botones/Tittles/Game Over/recurso5.png'];
+const GAME_OVER_IMAGES = ['img/botones/titles/gameOver/recurso1.png', 'img/botones/titles/gameOver/recurso2.png', 'img/botones/titles/gameOver/recurso3.png', 'img/botones/titles/gameOver/recurso4.png', 'img/botones/titles/gameOver/recurso5.png'];
 
 let imageRef = document.getElementById('animationPicture');
 const buttonStartGame = document.getElementById('startGame');
@@ -21,16 +21,17 @@ const gameSection = document.getElementById('game');
 const endScreen = document.getElementById('endScreen');
 const endScreenActions = document.getElementById('endScreenActions');
 const buttonBackToMenu = document.getElementById('backToMenu');
+const buttonLeaveGame = document.getElementById('leaveGame');
 const buttonTryAgain = document.getElementById('tryAgain');
 const buttonMuteMusic = document.getElementById('muteMusic');
 const buttonMuteImage = document.getElementById('buttonMuteImage');
 
-// Opens the game instructions.
+/** Opens the game instructions. */
 buttonShowInstructions.addEventListener('click', () => {
    dialogInstructions.showModal();
 });
 
-// Starts the menu animation and disables its buttons during the transition.
+/** Starts the menu animation and disables its buttons during the transition. */
 buttonStartGame.addEventListener('click', () => {
    if (BACKGROUND_SOUND.paused === true) playBackgroundMusic();
    buttonStartGame.disabled = true;
@@ -38,26 +39,40 @@ buttonStartGame.addEventListener('click', () => {
    playStartAnimation();
 });
 
-// Returns to the main menu and restores its starting image.
-buttonBackToMenu.addEventListener('click', () => {
+/** Returns to the main menu from the result screen. */
+buttonBackToMenu.addEventListener('click', returnToMenu);
+
+/** Ends the current round and returns to the main menu. */
+buttonLeaveGame.addEventListener('click', returnToMenu);
+
+/** Stops the current round and opens the main menu. */
+function returnToMenu() {
+   if (world) stopRound();
+   showLandingScreen();
+}
+
+/** Restores the main menu, its buttons, and the starting image. */
+function showLandingScreen() {
+   gameSection.classList.add('isHidden');
+   endScreen.classList.add('isHidden');
+   endScreenActions.classList.add('isHidden');
+   landingSection.classList.remove('isHidden');
    buttonStartGame.disabled = false;
    buttonShowInstructions.disabled = false;
    buttonBackToMenu.disabled = true;
-   endScreen.classList.toggle('isHidden');
-   landingSection.classList.toggle('isHidden');
-   endScreenActions.classList.toggle('isHidden');
    imageRef = document.getElementById('animationPicture');
-   imageRef.src = './img/0_landing/landingSharkie.png';
-});
+   imageRef.src = './img/landing/landingSharkie.png';
+   buttonStartGame.focus();
+}
 
-// Disables the result buttons and starts the retry animation.
+/** Disables the result buttons and starts the retry animation. */
 buttonTryAgain.addEventListener('click', () => {
    buttonTryAgain.disabled = true;
    buttonBackToMenu.disabled = true;
    playTryAgainAnimation();
 });
 
-// Toggles sound and saves the choice for the next visit.
+/** Toggles sound and saves the choice for the next visit. */
 buttonMuteMusic.addEventListener('click', () => {
    toggleAllSounds();
    if (BACKGROUND_SOUND.paused === true) playBackgroundMusic();
@@ -71,31 +86,10 @@ function initGame() {
    playStartAnimation();
 }
 
-/**
- * Plays the retry animation, then starts a new game.
- */
+/** Plays the retry animation before starting a fresh game. */
 function playTryAgainAnimation() {
-   let index = 0;
-   const interval = setInterval(() => {
-      if (index < TRY_AGAIN_IMAGES.length) {
-         showTryAgainFrame(index);
-         index++;
-      }
-      if (index >= TRY_AGAIN_IMAGES.length) {
-         clearInterval(interval);
-         switchFromEndScreenToGame();
-         startGame();
-      }
-   }, 700);
-}
-
-/**
- * Shows one frame of the retry animation on the result screen.
- * @param {number} index - The frame position, starting at zero.
- */
-function showTryAgainFrame(index) {
    const image = document.getElementById('endImage');
-   image.src = TRY_AGAIN_IMAGES[index];
+   playGameTransition(image, TRY_AGAIN_IMAGES, switchFromEndScreenToGame);
 }
 
 /**
@@ -107,19 +101,27 @@ function switchFromEndScreenToGame() {
    endScreenActions.classList.toggle('isHidden');
 }
 
-/**
- * Plays the start animation, then opens and starts the game.
- */
+/** Plays the start animation before opening the game. */
 function playStartAnimation() {
+   playGameTransition(imageRef, START_IMAGES, switchFromLandingScreenToGame);
+}
+
+/**
+ * Shows the transition frames, opens the game screen, and starts a fresh game.
+ * @param {HTMLImageElement} image - The element that shows the frames.
+ * @param {string[]} frames - The image paths in the order they are shown.
+ * @param {Function} showGameSection - The function that switches to the game screen.
+ */
+function playGameTransition(image, frames, showGameSection) {
    let index = 0;
    const interval = setInterval(() => {
-      if (index < START_IMAGES.length) {
-         showStartFrame(index);
+      if (index < frames.length) {
+         image.src = frames[index];
          index++;
       }
-      if (index >= START_IMAGES.length) {
+      if (index >= frames.length) {
          clearInterval(interval);
-         switchFromLandingScreenToGame();
+         showGameSection();
          startGame();
       }
    }, 700);
@@ -131,14 +133,6 @@ function playStartAnimation() {
 function switchFromLandingScreenToGame() {
    landingSection.classList.toggle('isHidden');
    gameSection.classList.toggle('isHidden');
-}
-
-/**
- * Shows one frame of the start animation on the main menu.
- * @param {number} index - The frame position, starting at zero.
- */
-function showStartFrame(index) {
-   imageRef.src = START_IMAGES[index];
 }
 
 /**
@@ -161,21 +155,46 @@ function startGame() {
  * @param {boolean} lose - Whether the player lost the game.
  */
 function stopAllIntervals(win, lose) {
-   if (win || lose) {
-      stopAllImageAnimations();
-      stopAllMovementAnimations();
-      stopAllCharacterIntervals(lose);
-      stopAllWorldIntervals();
-   }
+   if (win || lose) stopGameplayTimers(lose);
    if (lose) stopAllEndBossAnimations();
 }
 
+/** Stops drawing, timers, sounds, and input before discarding the current round. */
+function stopRound() {
+   cancelAnimationFrame(world.drawFrameId);
+   stopGameplayTimers(false);
+   stopAllEndBossAnimations();
+   stopDeathTimers();
+   stopGameSounds();
+   resetTouchControls();
+   keyboard = new Keyboard();
+   world = null;
+}
+
 /**
- * Stops Sharkie’s movement, idle, and gravity timers. Keeps the animation running after a loss so the death animation can finish.
- * @param {boolean} lose - Whether the player lost the game.
+ * Stops movement, collision checks, and regular enemy animations.
+ * @param {boolean} keepDeathAnimation - Whether Sharkie should finish his death animation.
  */
-function stopAllCharacterIntervals(lose) {
-   if (!lose) clearInterval(world.character.animationIntervalId);
+function stopGameplayTimers(keepDeathAnimation) {
+   stopAllImageAnimations();
+   stopAllMovementAnimations();
+   stopAllCharacterIntervals(keepDeathAnimation);
+   stopAllWorldIntervals();
+}
+
+/** Stops the pending loss screen and the timers that move defeated enemies upward. */
+function stopDeathTimers() {
+   clearTimeout(world.character.deathResultTimeoutId);
+   const { pufferFish, jellyfish, endBoss } = world.currentLevel;
+   [...pufferFish, ...jellyfish, ...endBoss].forEach((enemy) => clearInterval(enemy.deathAscentIntervalId));
+}
+
+/**
+ * Stops Sharkie’s movement, idle, and gravity timers.
+ * @param {boolean} keepDeathAnimation - Whether Sharkie should finish his death animation.
+ */
+function stopAllCharacterIntervals(keepDeathAnimation) {
+   if (!keepDeathAnimation) clearInterval(world.character.animationIntervalId);
 
    clearInterval(world.character.idleIntervalId);
    clearInterval(world.character.movementIntervalId);
@@ -184,6 +203,8 @@ function stopAllCharacterIntervals(lose) {
 
 /**
  * Stops the timers that animate pufferfish and jellyfish.
+ * The list callback stops one pufferfish animation timer.
+ * The list callback stops one jellyfish animation timer.
  */
 function stopAllImageAnimations() {
    world.currentLevel.pufferFish.forEach((puffer) => clearInterval(puffer.animationIntervalId));
@@ -191,17 +212,22 @@ function stopAllImageAnimations() {
 }
 
 /**
- * Stops movement timers for pufferfish, jellyfish, and both kinds of bubbles.
+ * Stops movement timers for enemies and bubbles, including the boss entrance.
  */
 function stopAllMovementAnimations() {
    world.currentLevel.pufferFish.forEach((puffers) => clearInterval(puffers.movementIntervalId));
    world.currentLevel.jellyfish.forEach((jellys) => clearInterval(jellys.movementIntervalId));
    world.bubbleAttack.forEach((bubbleAttacks) => clearInterval(bubbleAttacks.movementIntervalId));
    world.poisonAttack.forEach((poisonAttacks) => clearInterval(poisonAttacks.movementIntervalId));
+   world.currentLevel.endBoss.forEach((endBoss) => {
+      clearInterval(endBoss.movementIntervalId);
+      clearInterval(endBoss.introIntervalId);
+   });
 }
 
 /**
  * Stops the animation timer for each boss in the level.
+ * The list callback stops one boss animation timer.
  */
 function stopAllEndBossAnimations() {
    world.currentLevel.endBoss.forEach((endBoss) => clearInterval(endBoss.animationIntervalId));
@@ -216,35 +242,25 @@ function stopAllWorldIntervals() {
    clearInterval(world.outsideLevelIntervalId);
 }
 
-/**
- * Stops drawing the game and shows the result screen for a win or a loss.
- */
+/** Stops drawing the game and shows the result screen for a win or a loss. */
 function showEndScreen() {
+   if (!world || gameSection.classList.contains('isHidden')) return;
    cancelAnimationFrame(world.drawFrameId);
-   if (win) showWinnerScreen();
-   if (lose) showLoserScreen();
+   if (win) showGameResult('win', WINNER_IMAGES, VICTORY_SOUND);
+   else if (lose) showGameResult('lose', GAME_OVER_IMAGES, GAME_OVER_SOUND);
 }
 
 /**
- * Shows the victory screen and plays its animation and sound.
+ * Opens the result screen and plays its animation and sound.
+ * @param {string} result - The round result, either win or lose.
+ * @param {string[]} images - The frames for the result animation.
+ * @param {HTMLAudioElement} sound - The sound for the round result.
  */
-function showWinnerScreen() {
+function showGameResult(result, images, sound) {
    gameSection.classList.toggle('isHidden');
    endScreen.classList.toggle('isHidden');
-   endScreen.dataset.result = 'win';
-
-   playEndAnimation(WINNER_IMAGES, VICTORY_SOUND);
-}
-
-/**
- * Shows the game-over screen and plays its animation and sound.
- */
-function showLoserScreen() {
-   gameSection.classList.toggle('isHidden');
-   endScreen.classList.toggle('isHidden');
-   endScreen.dataset.result = 'lose';
-
-   playEndAnimation(GAME_OVER_IMAGES, GAME_OVER_SOUND);
+   endScreen.dataset.result = result;
+   playEndAnimation(images, sound);
 }
 
 /**
@@ -254,12 +270,13 @@ function showLoserScreen() {
  */
 function playEndAnimation(imageArray, sound) {
    const imageRef = document.getElementById('endImage');
-   sound.play();
+   playGameSound(sound);
    startEndAnimationTimer(imageRef, imageArray);
 }
 
 /**
- * Shows the first result frame immediately, then advances the animation every 500 milliseconds.
+ * Shows the first result frame immediately. The timer callback advances the
+ * animation every 500 milliseconds and reveals the buttons after the last frame.
  * @param {HTMLImageElement} imageRef - The image element that displays the frames.
  * @param {string[]} imageArray - The image paths in the order they are shown.
  */
@@ -280,6 +297,7 @@ function startEndAnimationTimer(imageRef, imageArray) {
 
 /**
  * Shows the result screen buttons after a short delay.
+ * The timer callback shows the result screen buttons after the delay.
  */
 function showEndActionsAfterDelay() {
    setTimeout(() => {
@@ -288,14 +306,12 @@ function showEndActionsAfterDelay() {
 }
 
 /**
- * Starts looping the background music at 30 percent volume if the browser allows playback.
+ * Starts looping the background music at 30 percent volume.
  */
 function playBackgroundMusic() {
    BACKGROUND_SOUND.loop = true;
    BACKGROUND_SOUND.volume = 0.3;
-   BACKGROUND_SOUND.play().catch((error) => {
-      if (error.name !== 'NotAllowedError') throw error;
-   });
+   playGameSound(BACKGROUND_SOUND);
 }
 
 /**
@@ -306,60 +322,16 @@ function toggleAllSounds() {
    applyMuteStatus();
 }
 
-/**
- * Applies the mute setting to the background music and updates the sound icon.
- */
-function toggleBackgroundMusic() {
-   if (muteStatus) {
-      BACKGROUND_SOUND.muted = muteStatus;
-      buttonMuteImage.src = './img/6_botones/soundOff.png';
-   } else {
-      BACKGROUND_SOUND.muted = muteStatus;
-      buttonMuteImage.src = './img/6_botones/soundOn.png';
-   }
+/** Shows the icon for the current mute setting. */
+function updateMuteIcon() {
+   if (muteStatus) buttonMuteImage.src = './img/botones/soundOff.png';
+   else buttonMuteImage.src = './img/botones/soundOn.png';
 }
 
-/**
- * Applies the mute setting to Sharkie’s sounds and item collection sounds.
- */
-function toggleAllCharacterSounds() {
-   BUBBLE_ATTACK_SOUND.muted = muteStatus;
-   POISON_ATTACK_SOUND.muted = muteStatus;
-   SLAP_ATTACK_SOUND.muted = muteStatus;
-   CHARACTER_DAMAGE_SOUND.muted = muteStatus;
-   COLLECT_COIN_SOUND.muted = muteStatus;
-   COLLECT_POISON_SOUND.muted = muteStatus;
-   SNORE_SOUND.muted = muteStatus;
-}
-
-/**
- * Applies the mute setting to the enemy and boss sounds.
- */
-function toggleEnemySounds() {
-   PUFFER_INFLATE_SOUND.muted = muteStatus;
-   JELLY_STING_SOUND.muted = muteStatus;
-   ENEMY_DAMAGE_SOUND.muted = muteStatus;
-   ENEMY_MOVES_UP_SOUND.muted = muteStatus;
-   BOSS_INTRO_SOUND.muted = muteStatus;
-   BOSS_ATTACK_SOUND.muted = muteStatus;
-}
-
-/**
- * Applies the mute setting to the victory and game-over sounds.
- */
-function toggleEndScreenSounds() {
-   GAME_OVER_SOUND.muted = muteStatus;
-   VICTORY_SOUND.muted = muteStatus;
-}
-
-/**
- * Applies the current mute setting to all sound groups.
- */
+/** Applies the mute setting to all game sounds and updates the icon. */
 function applyMuteStatus() {
-   toggleBackgroundMusic();
-   toggleAllCharacterSounds();
-   toggleEnemySounds();
-   toggleEndScreenSounds();
+   GAME_SOUNDS.forEach((sound) => sound.muted = muteStatus);
+   updateMuteIcon();
 }
 
 applyMuteStatus();

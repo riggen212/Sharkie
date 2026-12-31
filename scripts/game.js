@@ -1,4 +1,7 @@
-// Handles movement and attack keys while the game screen is open.
+/**
+ * Handles movement and attack keys while the game screen is open.
+ * @param {KeyboardEvent} e - The key that was pressed.
+ */
 document.addEventListener('keydown', (e) => {
    if (!world || gameSection.classList.contains('isHidden')) return;
    handleMovementKeyDown(e);
@@ -6,7 +9,10 @@ document.addEventListener('keydown', (e) => {
    handleSlapAttackKeyDown(e);
 });
 
-// Clears the matching key state when the player releases a key.
+/**
+ * Clears the matching key state when the player releases a key.
+ * @param {KeyboardEvent} e - The key that was released.
+ */
 document.addEventListener('keyup', (e) => {
    if (e.code === 'Space') keyboard.SPACE = false;
    if (e.code === 'ArrowLeft') keyboard.LEFT = false;

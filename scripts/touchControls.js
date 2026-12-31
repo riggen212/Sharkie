@@ -17,36 +17,45 @@ let activePointerId = null;
 let maxGap = null;
 let joystickPosition = null;
 
-// Prevents the context menu from opening on the touch attack controls.
+/**
+ * Prevents the context menu from opening on the touch attack controls.
+ * @param {MouseEvent} event - The context menu event.
+ */
 TOUCH_ACTIONS.addEventListener('contextmenu', (event)=> {
     event.preventDefault();
 })
 
-// Starts a regular bubble attack when the Bubble button is pressed.
+/** Starts a regular bubble attack when the Bubble button is pressed. */
 TOUCH_BUBBLE_ATTACK.addEventListener('click', () => {
-   world.character.bubbleAttacking = true;
+   if (world) world.character.bubbleAttacking = true;
 });
 
-// Starts a poison bubble attack when the Poison button is pressed and Sharkie has poison.
+/** Starts a poison bubble attack when the Poison button is pressed and Sharkie has poison. */
 TOUCH_POISON_ATTACK.addEventListener('click', () => {
-   if (world.character.poison > 0) world.character.poisonAttacking = true;
+   if (world && world.character.poison > 0) world.character.poisonAttacking = true;
 });
 
-// Starts a tail slap when the Slap button is pressed.
+/** Starts a tail slap when the Slap button is pressed. */
 TOUCH_SLAP_ATTACK.addEventListener('click', () => {
-   world.character.slapAttacking = true;
+   if (world) world.character.slapAttacking = true;
 });
 
-// Tracks the first pointer to touch the joystick and stores the joystick centre.
+/**
+ * Tracks the first pointer to touch the joystick and stores the joystick centre.
+ * @param {PointerEvent} event - The pointer that touched the joystick.
+ */
 TOUCH_JOYSTICK.addEventListener('pointerdown', (event) => {
-   if (activePointerId === null) {
+   if (world && activePointerId === null) {
       activePointerId = event.pointerId;
       joystickPosition = TOUCH_JOYSTICK.getBoundingClientRect();
       getCentreOfJoystick(joystickPosition);
    }
 });
 
-// Updates the joystick knob and movement controls as the tracked pointer moves.
+/**
+ * Updates the joystick knob and movement controls as the tracked pointer moves.
+ * @param {PointerEvent} event - The pointer and its current position.
+ */
 TOUCH_JOYSTICK.addEventListener('pointermove', (event) => {
    if (event.pointerId === activePointerId) {
       getTouchPosition(event);
@@ -58,23 +67,26 @@ TOUCH_JOYSTICK.addEventListener('pointermove', (event) => {
    }
 });
 
-// Centres the joystick and clears movement when the tracked pointer is lifted.
-TOUCH_JOYSTICK.addEventListener('pointerup', (event) => {
-   if (event.pointerId === activePointerId) {
-      activePointerId = null;
-      setJoystickKnobOffset(0, 0);
-      resetArrowKeyStates();
-   }
-});
+/** Resets the joystick when the tracked pointer is lifted. */
+TOUCH_JOYSTICK.addEventListener('pointerup', releaseJoystick);
 
-// Centres the joystick and clears movement if the browser cancels the tracked touch.
-TOUCH_JOYSTICK.addEventListener('pointercancel', (event) => {
-   if (event.pointerId === activePointerId) {
-      activePointerId = null;
-      setJoystickKnobOffset(0, 0);
-      resetArrowKeyStates();
-   }
-});
+/** Resets the joystick when the tracked touch is cancelled. */
+TOUCH_JOYSTICK.addEventListener('pointercancel', releaseJoystick);
+
+/**
+ * Centres the joystick and clears movement when the tracked pointer ends.
+ * @param {PointerEvent} event - The pointer that was lifted or cancelled.
+ */
+function releaseJoystick(event) {
+   if (event.pointerId === activePointerId) resetTouchControls();
+}
+
+/** Centers the touch joystick and clears movement input. */
+function resetTouchControls() {
+   activePointerId = null;
+   setJoystickKnobOffset(0, 0);
+   resetArrowKeyStates();
+}
 
 /**
  * Stores the centre of the joystick in viewport coordinates.
@@ -126,8 +138,8 @@ function setArrowKeyStates() {
  * Clears all four movement key states when joystick input ends.
  */
 function resetArrowKeyStates() {
-   world.keyboard.LEFT = false;
-   world.keyboard.RIGHT = false;
-   world.keyboard.UP = false;
-   world.keyboard.DOWN = false;
+   keyboard.LEFT = false;
+   keyboard.RIGHT = false;
+   keyboard.UP = false;
+   keyboard.DOWN = false;
 }

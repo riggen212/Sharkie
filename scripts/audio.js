@@ -22,3 +22,40 @@ const ENEMY_DAMAGE_SOUND = new Audio('audio/enemyDamageSound.wav');
 const ENEMY_MOVES_UP_SOUND = new Audio('audio/enemyMovesUpSound.wav');
 const BOSS_INTRO_SOUND = new Audio('audio/bossIntroSound.wav');
 const BOSS_ATTACK_SOUND = new Audio('audio/bossAttackSound.wav');
+
+const GAME_SOUNDS = [
+   BACKGROUND_SOUND,
+   GAME_OVER_SOUND,
+   VICTORY_SOUND,
+   BUBBLE_ATTACK_SOUND,
+   POISON_ATTACK_SOUND,
+   SLAP_ATTACK_SOUND,
+   CHARACTER_DAMAGE_SOUND,
+   COLLECT_COIN_SOUND,
+   COLLECT_POISON_SOUND,
+   SNORE_SOUND,
+   PUFFER_INFLATE_SOUND,
+   JELLY_STING_SOUND,
+   ENEMY_DAMAGE_SOUND,
+   ENEMY_MOVES_UP_SOUND,
+   BOSS_INTRO_SOUND,
+   BOSS_ATTACK_SOUND,
+];
+
+/**
+ * Plays a sound when the browser allows it.
+ * @param {HTMLAudioElement} sound - The sound to play.
+ */
+function playGameSound(sound) {
+   sound.play().catch((error) => {
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') throw error;
+   });
+}
+
+/** Stops all game sounds and rewinds them for the next round. */
+function stopGameSounds() {
+   GAME_SOUNDS.forEach((sound) => {
+      sound.pause();
+      sound.currentTime = 0;
+   });
+}
