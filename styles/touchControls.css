@@ -17,6 +17,10 @@
       gap: 12px;
       color: #fff7ec;
       pointer-events: none;
+
+      @media (min-height: 500px) {
+         bottom: calc(25dvh - var(--mobile-stage-inset));
+      }
    }
 
    .touch-joystick,

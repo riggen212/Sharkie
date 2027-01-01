@@ -1,6 +1,7 @@
 class Jelly extends MovableObject {
    height = 120;
    width = 120;
+   healthBar = new EnemyHealthBar(60, 9, -10);
    stopY = -121;
    collisionOffsetX = 5;
    collisionOffsetY = 14;
@@ -11,7 +12,8 @@ class Jelly extends MovableObject {
    attackImage = 0;
 
    world;
-   hp = 150;
+   maxHp = 150;
+   hp = this.maxHp;
 
    JELLY_IMAGES = ['img/enemy/jellyFish/regularDamage/lila1.png', 'img/enemy/jellyFish/regularDamage/lila2.png', 'img/enemy/jellyFish/regularDamage/lila3.png', 'img/enemy/jellyFish/regularDamage/lila4.png'];
 

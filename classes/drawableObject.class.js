@@ -47,15 +47,29 @@ class DrawableObject {
    }
 
    /**
+    * Returns the collision rectangle from the object's position and offsets.
+    * @returns {{x: number, y: number, width: number, height: number}} The collision rectangle.
+    */
+   getCollisionBounds() {
+      return {
+         x: this.x + this.collisionOffsetX,
+         y: this.y + this.collisionOffsetY,
+         width: this.width - this.collisionOffsetWidth,
+         height: this.height - this.collisionOffsetHeight,
+      };
+   }
+
+   /**
     * Draws a transparent outline around the collision area of supported objects.
     * @param {CanvasRenderingContext2D} ctx - The canvas drawing context.
     */
    drawFrame(ctx) {
       if (this instanceof Character || this instanceof Puffer || this instanceof BubbleAttack || this instanceof Coin || this instanceof Jelly || this instanceof PoisonBottle || this instanceof EndBoss) {
+         const bounds = this.getCollisionBounds();
          ctx.beginPath();
          ctx.lineWidth = '2';
          ctx.strokeStyle = 'transparent';
-         ctx.rect(this.x + this.collisionOffsetX, this.y + this.collisionOffsetY, this.width - this.collisionOffsetWidth, this.height - this.collisionOffsetHeight);
+         ctx.rect(bounds.x, bounds.y, bounds.width, bounds.height);
          ctx.stroke();
       }
    }

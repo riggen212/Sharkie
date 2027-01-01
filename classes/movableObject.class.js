@@ -6,7 +6,8 @@ class MovableObject extends DrawableObject {
    stopY;
    acceleration = 0.04;
 
-   hp = 100;
+   maxHp = 100;
+   hp = this.maxHp;
    lastHit = 0;
    movementIntervalId;
    animationIntervalId;
@@ -51,11 +52,13 @@ class MovableObject extends DrawableObject {
     * @returns {boolean} True when the collision areas overlap within the given reach.
     */
    isColliding(e, range) {
+      const bounds = this.getCollisionBounds();
+      const otherBounds = e.getCollisionBounds();
       return (
-         this.x + this.collisionOffsetX + (this.width - this.collisionOffsetWidth) > e.x + e.collisionOffsetX - range &&
-         this.y + this.collisionOffsetY + (this.height - this.collisionOffsetHeight) > e.y + e.collisionOffsetY &&
-         this.x + this.collisionOffsetX < e.x + e.collisionOffsetX + (e.width - e.collisionOffsetWidth) + range &&
-         this.y + this.collisionOffsetY < e.y + e.collisionOffsetY + (e.height - e.collisionOffsetHeight)
+         bounds.x + bounds.width > otherBounds.x - range &&
+         bounds.y + bounds.height > otherBounds.y &&
+         bounds.x < otherBounds.x + otherBounds.width + range &&
+         bounds.y < otherBounds.y + otherBounds.height
       );
    }
 

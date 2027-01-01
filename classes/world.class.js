@@ -165,11 +165,21 @@ class World {
       this.drawStatusBar();
    }
 
-   /** Draws the pufferfish, jellyfish, and bosses in the current level. */
+   /** Draws the enemies and their health bars in the current level. */
    drawEnemies() {
       this.addObjectsToMap(this.currentLevel.pufferFish);
       this.addObjectsToMap(this.currentLevel.jellyfish);
       this.addObjectsToMap(this.currentLevel.endBoss);
+      this.drawEnemyHealthBars();
+   }
+
+   /** Draws health bars at the enemies' positions after their sprites have been drawn. */
+   drawEnemyHealthBars() {
+      this.currentLevel.pufferFish.forEach((enemy) => enemy.healthBar.draw(this.ctx, enemy));
+      this.currentLevel.jellyfish.forEach((enemy) => enemy.healthBar.draw(this.ctx, enemy));
+      this.currentLevel.endBoss.forEach((boss) => {
+         if (boss.introPassed) boss.healthBar.draw(this.ctx, boss);
+      });
    }
 
    /** Draws the remaining coins and poison bottles. */

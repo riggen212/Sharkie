@@ -1,11 +1,17 @@
 class Puffer extends MovableObject {
    height = 120;
    width = 120;
+   healthBar = new EnemyHealthBar(60, 9, -10);
    stopY = -121;
+
+   // Offsets read by the tail slap check.
    collisionOffsetX = 5;
    collisionOffsetY = 14;
    collisionOffsetWidth = 20;
    collisionOffsetHeight = 50;
+
+   collisionTop = 8;
+   collisionBottom = 88;
 
    world;
    isPuffedUp = false;
@@ -13,6 +19,9 @@ class Puffer extends MovableObject {
    PUFFER_IMAGES = ['img/enemy/pufferFish/swim/swim1.png', 'img/enemy/pufferFish/swim/swim2.png', 'img/enemy/pufferFish/swim/swim3.png', 'img/enemy/pufferFish/swim/swim4.png', 'img/enemy/pufferFish/swim/swim5.png'];
 
    PUFFER_HURT_IMAGES = ['img/enemy/pufferFish/transition/transition1.png', 'img/enemy/pufferFish/transition/transition2.png', 'img/enemy/pufferFish/transition/transition3.png', 'img/enemy/pufferFish/transition/transition4.png', 'img/enemy/pufferFish/transition/transition5.png'];
+
+   // Top and bottom edges in the order of the inflation frames.
+   PUFFER_HURT_COLLISION_EDGES = [[8, 88], [8, 88], [8, 88], [9, 96], [0, 110]];
 
    PUFFER_AFTER_HURT_IMAGES = ['img/enemy/pufferFish/bubbleSwim/bubbleswim1.png', 'img/enemy/pufferFish/bubbleSwim/bubbleswim2.png', 'img/enemy/pufferFish/bubbleSwim/bubbleswim3.png', 'img/enemy/pufferFish/bubbleSwim/bubbleswim4.png', 'img/enemy/pufferFish/bubbleSwim/bubbleswim5.png'];
 
@@ -54,15 +63,33 @@ class Puffer extends MovableObject {
       }, 160);
    }
 
-   /** Advances the hurt animation and marks the pufferfish as puffed up. */
+   /** Advances the hurt animation and updates the collision edges for that frame. */
    handleHurtAnimation() {
+      const [top, bottom] = this.PUFFER_HURT_COLLISION_EDGES[this.hurtImage];
       this.playHurtAnimation(this.PUFFER_HURT_IMAGES);
+      this.collisionTop = top;
+      this.collisionBottom = bottom;
       this.isPuffedUp = true;
    }
 
-   /** Advances the swimming animation for a puffed-up pufferfish. */
+   /** Advances the puffed-up swimming animation and sets its full collision height. */
    playPuffedSwimAnimation() {
       this.animateObject(this.PUFFER_AFTER_HURT_IMAGES);
+      this.collisionTop = 0;
+      this.collisionBottom = 120;
+   }
+
+   /**
+    * Returns the collision rectangle for the current inflation state.
+    * @returns {{x: number, y: number, width: number, height: number}} The collision rectangle.
+    */
+   getCollisionBounds() {
+      return {
+         x: this.x + 4,
+         y: this.y + this.collisionTop,
+         width: 107,
+         height: this.collisionBottom - this.collisionTop,
+      };
    }
 
    /** Advances the regular pufferfish swimming animation. */

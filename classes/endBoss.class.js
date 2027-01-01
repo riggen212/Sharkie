@@ -3,9 +3,11 @@ class EndBoss extends MovableObject {
    y = 0;
    height = 300;
    width = 300;
+   healthBar = new EnemyHealthBar(140, 13, 45);
    speed = 2;
    range = 50;
-   hp = 500;
+   maxHp = 500;
+   hp = this.maxHp;
    world;
    damage;
 
