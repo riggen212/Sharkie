@@ -1,20 +1,20 @@
 class Level {
-   pufferFish;
+   pufferFish = [];
    pufferFishPerLevelPart;
-   jellyfish;
+   jellyfish = [];
    jellyfishPerLevelPart;
-   endBoss;
-   poisonBottle;
-   backgroundObjects;
+   endBoss = [];
+   poisonBottle = [];
+   backgroundObjects = [];
    levelWidth;
-   statusObject;
+   statusObject = [];
    world;
    enemyDamage;
    bubbleDamage;
    poisonDamage;
    slapDamage;
    poisonBottlePerLevelPair;
-   coins;
+   coins = [];
    bossTriggerX;
 
    coinPairValue;
@@ -35,58 +35,14 @@ class Level {
 
    /**
     * Creates the level sections and the status bar using the supplied settings.
-    * @param {Puffer[]} pufferFish - List that holds the pufferfish.
-    * @param {Jelly[]} jellyfish - List that holds the jellyfish.
-    * @param {BackgroundObject[]} backgroundObjects - List that holds the background layers.
-    * @param {StatusBar[]} symbols - List that holds the status bar icons.
-    * @param {Coin[]} coins - List that holds the coins.
-    * @param {PoisonBottle[]} poisonBottle - List that holds the poison bottles.
-    * @param {EndBoss[]} endBoss - List that holds the bosses.
     * @param {object} settings - Level settings such as size, damage, and spawn counts.
     */
-   constructor(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss, settings) {
-      this.setLevelProperties(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss, settings);
+   constructor(settings) {
+      this.setLevelSettings(settings);
       for (let index = 1; index <= this.levelWidth; index++) {
-         let numb = 5;
-         this.createLevelPair(index, numb);
+         this.createLevelPair(index);
       }
       this.createStatusBar();
-   }
-
-   /**
-    * Stores the level object lists and applies the level settings.
-    * @param {Puffer[]} pufferFish - List that holds the pufferfish.
-    * @param {Jelly[]} jellyfish - List that holds the jellyfish.
-    * @param {BackgroundObject[]} backgroundObjects - List that holds the background layers.
-    * @param {StatusBar[]} symbols - List that holds the status bar icons.
-    * @param {Coin[]} coins - List that holds the coins.
-    * @param {PoisonBottle[]} poisonBottle - List that holds the poison bottles.
-    * @param {EndBoss[]} endBoss - List that holds the bosses.
-    * @param {object} settings - Level settings such as size, damage, and spawn counts.
-    */
-   setLevelProperties(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss, settings) {
-      this.setLevelObjects(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss);
-      this.setLevelSettings(settings);
-   }
-
-   /**
-    * Stores the object lists used to run and draw the level.
-    * @param {Puffer[]} pufferFish - List of pufferfish.
-    * @param {Jelly[]} jellyfish - List of jellyfish.
-    * @param {BackgroundObject[]} backgroundObjects - List of background layers.
-    * @param {StatusBar[]} symbols - List of status bar icons.
-    * @param {Coin[]} coins - List of coins.
-    * @param {PoisonBottle[]} poisonBottle - List of poison bottles.
-    * @param {EndBoss[]} endBoss - List of bosses.
-    */
-   setLevelObjects(pufferFish, jellyfish, backgroundObjects, symbols, coins, poisonBottle, endBoss) {
-      this.pufferFish = pufferFish;
-      this.jellyfish = jellyfish;
-      this.coins = coins;
-      this.backgroundObjects = backgroundObjects;
-      this.statusObject = symbols;
-      this.poisonBottle = poisonBottle;
-      this.endBoss = endBoss;
    }
 
    /**
@@ -112,26 +68,24 @@ class Level {
     * Creates two level sections and reverses the order of their image variants on every second
     * pair.
     * @param {number} index - The pair number, starting at one.
-    * @param {number} numb - The first background layer's folder number.
     */
-   createLevelPair(index, numb) {
+   createLevelPair(index) {
       let otherDirection = index % 2 === 0;
       let layer = otherDirection ? 2 : 1;
-      this.setLevelPart(numb, layer, otherDirection);
+      this.setLevelPart(layer, otherDirection);
       layer = otherDirection ? 1 : 2;
       this.startCoinX += 400;
-      this.setLevelPart(numb, layer, otherDirection);
+      this.setLevelPart(layer, otherDirection);
    }
 
    /**
     * Builds one section with its background, enemies, and collectibles.
-    * @param {number} numb - The first background layer's folder number.
     * @param {number} layer - The background image variant to use.
     * @param {boolean} otherDirection - Whether to mirror the background images.
     */
-   setLevelPart(numb, layer, otherDirection) {
-      this.createBackgroundPart(numb, layer, this.layerStartOne, otherDirection);
-      this.setEnemies(this.pufferFishPerLevelPart, this.jellyfishPerLevelPart, this.layerStartOne, 50);
+   setLevelPart(layer, otherDirection) {
+      this.createBackgroundPart(layer, this.layerStartOne, otherDirection);
+      this.setEnemies(this.layerStartOne, 50);
       this.setCoinPair();
       this.setPoisonBottle(this.layerStartOne + this.poisonBottleX, this.poisonBottleY);
       this.layerStartOne += 900;
@@ -140,31 +94,29 @@ class Level {
 
    /**
     * Loads the five image layers for one section of the background.
-    * @param {number} numb - The first background layer's folder number.
     * @param {number} layer - The background image variant to use.
     * @param {number} layerStart - The section's horizontal position in pixels.
     * @param {boolean} otherDirection - Whether to mirror the images.
     */
-   createBackgroundPart(numb, layer, layerStart, otherDirection) {
+   createBackgroundPart(layer, layerStart, otherDirection) {
+      let layerNumber = 5;
       for (let i = 0; i < 5; i++) {
-         let path = this.backgroundFolderPath + 'layer' + numb + this.backgroundImages[i] + '/frame' + layer + '.png';
+         let path = this.backgroundFolderPath + 'layer' + layerNumber + this.backgroundImages[i] + '/frame' + layer + '.png';
          this.backgroundObjects.push(new BackgroundObject(path, layerStart, otherDirection));
-         numb--;
+         layerNumber--;
       }
    }
 
    /**
-    * Adds the requested number of pufferfish and jellyfish.
-    * @param {number} pufferValue - Number of pufferfish to add.
-    * @param {number} jellyValue - Number of jellyfish to add.
+    * Adds the configured number of pufferfish and jellyfish.
     * @param {number} x - Base horizontal position in pixels.
     * @param {number} y - Base vertical position in pixels.
     */
-   setEnemies(pufferValue, jellyValue, x, y) {
-      for (let i = 1; i <= pufferValue; i++) {
+   setEnemies(x, y) {
+      for (let i = 1; i <= this.pufferFishPerLevelPart; i++) {
          this.pufferFish.push(new Puffer(x, y));
       }
-      for (let i = 1; i <= jellyValue; i++) {
+      for (let i = 1; i <= this.jellyfishPerLevelPart; i++) {
          this.jellyfish.push(new Jelly(x, y));
       }
    }

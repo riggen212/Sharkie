@@ -17,5 +17,5 @@ const SETTINGS = {
  * @returns {Level} The new level instance.
  */
 function newGame() {
-   return new Level([], [], [], [], [], [], [], SETTINGS);
+   return new Level(SETTINGS);
 }
