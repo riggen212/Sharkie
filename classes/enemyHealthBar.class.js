@@ -23,7 +23,7 @@ class EnemyHealthBar {
    draw(ctx, enemy) {
       if (enemy.isDead()) return;
       const x = enemy.x + (enemy.width - this.width) / 2;
-      const y = enemy.y + this.offsetY;
+      const y = Math.max(4, enemy.y + this.offsetY);
       const healthRatio = Math.min(enemy.hp / enemy.maxHp, 1);
       ctx.save();
       ctx.fillStyle = '#181329';

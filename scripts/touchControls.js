@@ -26,19 +26,33 @@ TOUCH_ACTIONS.addEventListener('contextmenu', (event)=> {
 })
 
 /** Starts a regular bubble attack when the Bubble button is pressed. */
-TOUCH_BUBBLE_ATTACK.addEventListener('click', () => {
+addTouchAttackListeners(TOUCH_BUBBLE_ATTACK, () => {
    if (world) world.character.bubbleAttacking = true;
 });
 
 /** Starts a poison bubble attack when the Poison button is pressed and Sharkie has poison. */
-TOUCH_POISON_ATTACK.addEventListener('click', () => {
+addTouchAttackListeners(TOUCH_POISON_ATTACK, () => {
    if (world && world.character.poison > 0) world.character.poisonAttacking = true;
 });
 
 /** Starts a tail slap when the Slap button is pressed. */
-TOUCH_SLAP_ATTACK.addEventListener('click', () => {
+addTouchAttackListeners(TOUCH_SLAP_ATTACK, () => {
    if (world) world.character.slapAttacking = true;
 });
+
+/**
+ * Starts the attack on pointer down and supports keyboard activation.
+ * @param {HTMLButtonElement} button - The touch attack button.
+ * @param {Function} startAttack - The action to start when the button is pressed.
+ */
+function addTouchAttackListeners(button, startAttack) {
+   button.addEventListener('pointerdown', (event) => {
+      if (event.button === 0) startAttack();
+   });
+   button.addEventListener('click', (event) => {
+      if (event.detail === 0) startAttack();
+   });
+}
 
 /**
  * Tracks the first pointer to touch the joystick and stores the joystick centre.

@@ -26,6 +26,7 @@
    .touch-joystick,
    .touch-action {
       pointer-events: auto;
+      touch-action: none;
    }
 
    .touch-joystick {
@@ -38,7 +39,6 @@
       border: var(--frame-line);
       border-radius: 50%;
       background: #10193db8;
-      touch-action: none;
    }
 
    .touch-joystick::before {

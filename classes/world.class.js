@@ -39,7 +39,7 @@ class World {
    checkBossAppearance() {
       this.bossAppearanceIntervalId = setInterval(() => {
          if (this.character.x + this.character.width >= this.currentLevel.bossTriggerX) {
-            const boss = new EndBoss(50);
+            const boss = new EndBoss(this.currentLevel.endBossDamage);
             this.bossAvailable = true;
             boss.world = this;
             this.currentLevel.endBoss.push(boss);
@@ -105,10 +105,9 @@ class World {
    }
 
    /**
-    * Checks Sharkie's collisions with living regular enemies and the boss.
+    * Checks Sharkie's collisions with living regular enemies.
     * The list callback checks Sharkie’s contact with one living pufferfish.
     * The list callback checks Sharkie’s contact with one living jellyfish.
-    * The list callback checks whether Sharkie is within reach of one boss.
     */
    handleCharacterEnemyCollisions() {
       this.currentLevel.pufferFish.forEach((enemy) => {
@@ -116,9 +115,6 @@ class World {
       });
       this.currentLevel.jellyfish.forEach((enemy) => {
          if (enemy instanceof Jelly && !enemy.isDead()) this.handleCharacterEnemyCollision(enemy);
-      });
-      this.currentLevel.endBoss.forEach((boss) => {
-         if (boss instanceof EndBoss) this.handleCharacterEnemyCollision(boss);
       });
    }
 
@@ -294,13 +290,11 @@ class World {
    }
 
    /**
-    * Handles enemy contact or triggers a boss attack when Sharkie is within reach.
+    * Handles Sharkie's contact with a regular enemy.
     * @param {MovableObject} e - The enemy to check against Sharkie.
     */
    handleCharacterEnemyCollision(e) {
-      if (e instanceof EndBoss) {
-         if (this.character.isColliding(e, e.range)) e.attack = true;
-      } else if (e instanceof Jelly) {
+      if (e instanceof Jelly) {
          if (e.checkCharacterContact(this.character.isColliding(e, 0))) this.character.hit(this.currentLevel.enemyDamage);
       } else if (this.character.isColliding(e, 0)) {
          this.character.hit(this.currentLevel.enemyDamage);

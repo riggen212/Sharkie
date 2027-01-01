@@ -1,6 +1,7 @@
 const SETTINGS = {
    levelWidth: 3,
    enemyDamage: 5,
+   endBossDamage: 34,
    bubbleDamage: 50,
    poisonDamage: 100,
    slapDamage: 150,

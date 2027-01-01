@@ -96,6 +96,7 @@ class Character extends MovableObject {
 
    world;
    attackImage = 0;
+   activeAttack;
    bubbleAttacking = false;
    poisonAttacking = false;
    slapAttacking = false;
@@ -121,25 +122,29 @@ class Character extends MovableObject {
       this.startIdleTimer();
    }
 
-   /**
-    * Starts the timer that updates Sharkie's animation.
-    * The timer callback updates Sharkie’s animation.
-    */
+   /** Updates attack frames every 60 ms and the other animations every 120 ms. */
    startAnimationTimer() {
-      this.animationIntervalId = setInterval(() => this.handleAnimation(), 120);
+      let regularFrame = false;
+      this.animationIntervalId = setInterval(() => {
+         this.handleAnimation(regularFrame);
+         regularFrame = !regularFrame;
+      }, 60);
    }
 
-   /** Chooses Sharkie's animation based on the current state. */
-   handleAnimation() {
+   /**
+    * Chooses Sharkie's animation based on the current state.
+    * @param {boolean} regularFrame - Whether this tick also advances regular animations.
+    */
+   handleAnimation(regularFrame) {
       if (this.isDead()) {
-         this.handleDeadAnimation();
+         if (regularFrame) this.handleDeadAnimation();
       } else if (this.isHurt()) {
-         this.playHurtAnimation(this.CHARACTER_HURT_IMAGES);
+         if (regularFrame) this.playHurtAnimation(this.CHARACTER_HURT_IMAGES);
       } else if (this.bubbleAttacking || this.poisonAttacking || this.slapAttacking) {
-         this.handleAttackAnimation(this.bubbleAttacking, this.poisonAttacking, this.slapAttacking);
-      } else if (this.isSwimming()) {
+         this.handleAttackAnimation();
+      } else if (regularFrame && this.isSwimming()) {
          this.handleSwimAnimation();
-      } else this.handleIdleAnimation();
+      } else if (regularFrame) this.handleIdleAnimation();
    }
 
    /** Advances Sharkie's death animation, marks the game as lost, and stops gameplay timers. */
@@ -155,21 +160,21 @@ class Character extends MovableObject {
       this.animateObject(this.CHARACTER_SWIM_IMAGES);
    }
 
-   /**
-    * Advances the active attack and checks for hits at the slap's impact frame.
-    * @param {boolean} bubbleAttack - Whether a regular bubble attack is active.
-    * @param {boolean} poisonAttack - Whether a poison bubble attack is active.
-    * @param {boolean} slapAttack - Whether a tail slap is active.
-    */
-   handleAttackAnimation(bubbleAttack, poisonAttack, slapAttack) {
-      if (bubbleAttack) {
-         this.handleBubbleAttack();
-      } else if (poisonAttack) {
-         this.handlePoisonAttack();
-      } else if (slapAttack) {
-         this.handleSlapAttackAnimation();
-         if (this.currentIndex == 4) this.checkSlapHits();
-      }
+   /** Advances the current attack before starting a pending one. */
+   handleAttackAnimation() {
+      if (this.attackImage === 0) this.activeAttack = this.getPendingAttack();
+      this.resetIdleProperties();
+      this.currentImage = this.attackImage;
+      if (this.activeAttack === 'bubble') this.handleBubbleAttack();
+      else if (this.activeAttack === 'poison') this.handlePoisonAttack();
+      else this.handleSlapAttackAnimation();
+   }
+
+   /** @returns {string} The pending attack with the highest priority. */
+   getPendingAttack() {
+      if (this.bubbleAttacking) return 'bubble';
+      if (this.poisonAttacking) return 'poison';
+      return 'slap';
    }
 
    /** Chooses between the short idle animation and the sleep animation. */
@@ -296,47 +301,49 @@ class Character extends MovableObject {
 
    /** Advances the attack animation and releases a regular bubble at the end. */
    handleBubbleAttack() {
-      this.resetIdleProperties();
-      if (this.attackImage === 0) this.currentImage = 0;
       this.animateObject(this.CHARACTER_BUBBLE_ATTACK_IMAGES);
       this.attackImage++;
       if (this.attackImage === this.CHARACTER_BUBBLE_ATTACK_IMAGES.length) {
          this.attackImage = 0;
          let bubble = new BubbleAttack(this.x, this.y, this.otherDirection);
          this.world.bubbleAttack.push(bubble);
-         playGameSound(BUBBLE_ATTACK_SOUND);
+         this.playAttackSound(BUBBLE_ATTACK_SOUND, 0.02);
          this.bubbleAttacking = false;
       }
    }
 
    /** Advances the attack animation, releases a poison bubble, and uses one dose of poison. */
    handlePoisonAttack() {
-      this.resetIdleProperties();
-      if (this.attackImage === 0) this.currentImage = 0;
       this.animateObject(this.CHARACTER_POISON_ATTACK_IMAGES);
       this.attackImage++;
       if (this.attackImage === this.CHARACTER_POISON_ATTACK_IMAGES.length) {
          this.attackImage = 0;
          let bubble = new PoisonAttack(this.x, this.y, this.otherDirection);
          this.world.poisonAttack.push(bubble);
-         this.playAttackSound();
+         POISON_ATTACK_SOUND.volume = 0.5;
+         this.playAttackSound(POISON_ATTACK_SOUND, 0.1);
          this.poison -= 1;
          this.poisonAttacking = false;
       }
    }
 
-   /** Sets the poison bubble sound to half volume and plays it. */
-   playAttackSound() {
-      POISON_ATTACK_SOUND.volume = 0.5;
-      playGameSound(POISON_ATTACK_SOUND);
+   /**
+    * Restarts an attack sound close to its audible onset.
+    * @param {HTMLAudioElement} sound - The attack sound to play.
+    * @param {number} startTime - Where to start the sound, in seconds.
+    */
+   playAttackSound(sound, startTime) {
+      sound.currentTime = startTime;
+      playGameSound(sound);
    }
 
-   /** Advances the tail slap animation and plays the slap sound on the third frame. */
+   /** Advances the tail slap and triggers its sound and hit check on impact. */
    handleSlapAttackAnimation() {
-      this.resetIdleProperties();
-      if (this.attackImage === 0) this.currentImage = 0;
-      if (this.attackImage === 2) playGameSound(SLAP_ATTACK_SOUND);
-      this.currentIndex = this.animateObject(this.CHARACTER_SLAP_ATTACK_IMAGES);
+      const index = this.animateObject(this.CHARACTER_SLAP_ATTACK_IMAGES);
+      if (index === 4) {
+         this.playAttackSound(SLAP_ATTACK_SOUND, 0.04);
+         this.checkSlapHits();
+      }
       this.attackImage++;
       if (this.attackImage === this.CHARACTER_SLAP_ATTACK_IMAGES.length) {
          this.attackImage = 0;

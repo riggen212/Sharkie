@@ -10,6 +10,7 @@ class Level {
    statusObject = [];
    world;
    enemyDamage;
+   endBossDamage;
    bubbleDamage;
    poisonDamage;
    slapDamage;
